@@ -3,7 +3,11 @@ resourceType: condition
 summary: "Cond-0050: 第二型糖尿病追蹤"
 fields:
   conditionCode: Cond-0050
-  conditionText: 第二型糖尿病追蹤
+  conditionText:
+    zh: 第二型糖尿病追蹤
+    en: Type 2 diabetes follow-up
   category: problem-list-item
   severity: "6736007"
-  note: HbA1c 偏高，調整糖尿病用藥。
+  note:
+    zh: HbA1c 偏高，調整糖尿病用藥。
+    en: Elevated HbA1c; diabetes medication adjusted.

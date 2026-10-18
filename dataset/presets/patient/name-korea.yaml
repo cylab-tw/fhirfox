@@ -1,0 +1,5 @@
+id: patient.name-korea
+resourceType: patient
+summary: 覆寫病人姓名為韓國漢字姓名（僅用於跨國範例展示）。
+fields:
+  name: 朴智勳

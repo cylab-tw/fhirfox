@@ -3,8 +3,12 @@ resourceType: condition
 summary: "Cond-0056: 頭部外傷"
 fields:
   conditionCode: Cond-0056
-  conditionText: 頭部外傷
+  conditionText:
+    zh: 頭部外傷
+    en: Head injury
   category: encounter-diagnosis
   severity: "24484000"
-  note: 跌倒外傷，頭部腫痛。
+  note:
+    zh: 跌倒外傷，頭部腫痛。
+    en: Fall injury with head swelling and pain.
   verificationStatus: provisional

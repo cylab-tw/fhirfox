@@ -3,6 +3,8 @@ resourceType: condition
 summary: "Cond-0054: 急診發燒"
 fields:
   conditionCode: Cond-0054
-  conditionText: 急診發燒
+  conditionText:
+    zh: 急診發燒
+    en: Emergency fever
   category: encounter-diagnosis
   severity: "255604002"

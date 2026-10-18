@@ -19,7 +19,12 @@ export interface SourceFieldDocRecord {
 	reference?: string | string[];
 }
 
-export type SourceCodeDisplayMap = Record<string, string>;
+export interface SourceCodeDisplayEntry {
+	zh: string;
+	en: string;
+}
+
+export type SourceCodeDisplayMap = Record<string, SourceCodeDisplayEntry>;
 
 export interface ScenarioRecord {
 	id: string;
@@ -67,7 +72,8 @@ export interface StaticAssetDataSourceConfig {
 	scenarioIndexUrl: string;
 	sourceFieldDocsUrl: string;
 	sourceCodeDisplayMapUrl: string;
-	scenarioAssetBaseUrl: string;
+	/** Per-language base URL for per-scenario source/bundle assets (`mapping.json` is locale-independent and always read from `zh`). */
+	scenarioAssetBaseUrl: { zh: string; en: string };
 }
 
 export type AppDataSourceConfig = BackendDataSourceConfig | StaticAssetDataSourceConfig;

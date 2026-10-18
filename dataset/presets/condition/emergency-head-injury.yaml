@@ -3,6 +3,8 @@ resourceType: condition
 summary: "Cond-0056: 急診頭部外傷"
 fields:
   conditionCode: Cond-0056
-  conditionText: 急診頭部外傷
+  conditionText:
+    zh: 急診頭部外傷
+    en: Emergency head injury
   category: encounter-diagnosis
   severity: "255604002"

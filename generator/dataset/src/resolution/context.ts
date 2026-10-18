@@ -3,7 +3,9 @@ import { createStableRandom } from '#/generators/index.js';
 import type { ResolveScenarioOptions } from './types.js';
 
 /** Resolve options after defaults have been applied. */
-export type NormalizedResolveScenarioOptions = Required<Pick<ResolveScenarioOptions, 'seed' | 'now' | 'generatedAt'>> &
+export type NormalizedResolveScenarioOptions = Required<
+	Pick<ResolveScenarioOptions, 'seed' | 'now' | 'generatedAt' | 'locale'>
+> &
 	Pick<ResolveScenarioOptions, 'includeExplanation' | 'codeMappings'>;
 
 /** Holds deterministic state shared by one scenario resolution run. */
@@ -37,6 +39,7 @@ export function createResolutionContext(options: ResolveScenarioOptions): Resolu
 		seed: options.seed,
 		now,
 		generatedAt: options.generatedAt ?? now.toISOString(),
+		locale: options.locale ?? 'zh',
 		includeExplanation: options.includeExplanation,
 		codeMappings: options.codeMappings,
 	});

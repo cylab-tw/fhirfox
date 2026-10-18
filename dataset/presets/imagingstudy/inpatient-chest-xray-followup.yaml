@@ -1,4 +1,6 @@
 id: imagingstudy.inpatient-chest-xray-followup
 resourceType: imagingstudy
 fields:
-  studyDescription: 住院胸部 X 光追蹤
+  studyDescription:
+    zh: 住院胸部 X 光追蹤
+    en: Inpatient chest X-ray follow-up

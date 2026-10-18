@@ -14,6 +14,8 @@ interface ResolveCliOptions {
 	now?: Date;
 	generatedAt?: string;
 	explain: boolean;
+	locale: 'zh' | 'en';
+	dump: boolean;
 }
 
 /** CLI entrypoint for resolving one authored scenario YAML file. */
@@ -32,9 +34,17 @@ export async function runResolve(args = process.argv.slice(3)): Promise<void> {
 		now: options.now,
 		generatedAt: options.generatedAt,
 		includeExplanation: options.explain,
+		locale: options.locale,
 	});
 
 	console.log(formatResolvedScenario(resolved));
+
+	if (options.dump) {
+		console.log('\nResolved source fields:');
+		for (const resource of resolved.resources) {
+			console.log(`- ${resource.key}:`, JSON.stringify(resource.resource));
+		}
+	}
 }
 
 function parseArgs(args: string[]): ResolveCliOptions {
@@ -48,6 +58,10 @@ function parseArgs(args: string[]): ResolveCliOptions {
 		}
 		if (arg === '--explain') {
 			flags.add('explain');
+			continue;
+		}
+		if (arg === '--dump') {
+			flags.add('dump');
 			continue;
 		}
 
@@ -74,6 +88,8 @@ function parseArgs(args: string[]): ResolveCliOptions {
 		now: now ? new Date(now) : undefined,
 		generatedAt: values.get('generated-at'),
 		explain: flags.has('explain'),
+		locale: values.get('locale') === 'en' ? 'en' : 'zh',
+		dump: flags.has('dump'),
 	};
 }
 

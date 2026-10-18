@@ -3,7 +3,11 @@ resourceType: condition
 summary: "Cond-0011: 肺炎伴呼吸喘"
 fields:
   conditionCode: Cond-0011
-  conditionText: 肺炎伴呼吸喘
+  conditionText:
+    zh: 肺炎伴呼吸喘
+    en: Pneumonia with dyspnea
   category: encounter-diagnosis
   severity: "24484000"
-  note: 住院診斷肺炎，伴隨發燒與呼吸喘。
+  note:
+    zh: 住院診斷肺炎，伴隨發燒與呼吸喘。
+    en: Admitted with a diagnosis of pneumonia, accompanied by fever and dyspnea.

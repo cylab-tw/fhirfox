@@ -3,5 +3,7 @@ resourceType: condition
 summary: "Cond-0019: 冠狀動脈疾病待支架治療"
 fields:
   conditionCode: Cond-0019
-  conditionText: 冠狀動脈疾病待支架治療
+  conditionText:
+    zh: 冠狀動脈疾病待支架治療
+    en: Coronary artery disease pending stent placement
   category: problem-list-item

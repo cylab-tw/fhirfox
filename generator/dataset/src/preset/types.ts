@@ -1,12 +1,19 @@
 import type { GeneratorInput } from '#/model/index.js';
 import type { ReferenceSelection } from '#/references/index.js';
 
+/** Literal text that resolves differently per UI/output language. */
+export interface BilingualText {
+	zh: string;
+	en: string;
+}
+
 /** Value a preset can apply to one field. */
 export type PresetFieldValue =
 	| string
 	| number
 	| boolean
 	| null
+	| BilingualText
 	| {
 			generator?: string;
 			input?: GeneratorInput;

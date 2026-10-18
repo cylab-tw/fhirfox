@@ -3,7 +3,11 @@ resourceType: condition
 summary: "Cond-0023: 突發胸痛"
 fields:
   conditionCode: Cond-0023
-  conditionText: 突發胸痛
+  conditionText:
+    zh: 突發胸痛
+    en: Sudden-onset chest pain
   category: encounter-diagnosis
   severity: "24484000"
-  note: 突發胸痛，伴隨冒冷汗。
+  note:
+    zh: 突發胸痛，伴隨冒冷汗。
+    en: Sudden-onset chest pain with cold sweating.

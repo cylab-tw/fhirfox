@@ -1,0 +1,5 @@
+id: patient.name-latin-america
+resourceType: patient
+summary: 覆寫病人姓名為拉丁美洲西班牙語姓名（僅用於跨國範例展示）。
+fields:
+  name: Carlos Fernández

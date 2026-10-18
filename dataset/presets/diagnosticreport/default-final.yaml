@@ -25,51 +25,125 @@ fields:
     generator: $case()
     input:
       source: reportCode
-      default: 實驗室檢驗
+      default:
+        zh: 實驗室檢驗
+        en: Laboratory examination
       cases:
-        Rep-0007: 放射影像檢查
-        Rep-0008: 放射影像檢查
-        Rep-0009: 放射影像檢查
-        Rep-0010: 放射影像檢查
-        Rep-0011: 放射影像檢查
-        Rep-0012: 放射影像檢查
-        Rep-0013: 放射影像檢查
-        Rep-0014: 放射影像檢查
-        Rep-0016: 放射影像檢查
+        Rep-0007:
+          zh: 放射影像檢查
+          en: Radiology imaging examination
+        Rep-0008:
+          zh: 放射影像檢查
+          en: Radiology imaging examination
+        Rep-0009:
+          zh: 放射影像檢查
+          en: Radiology imaging examination
+        Rep-0010:
+          zh: 放射影像檢查
+          en: Radiology imaging examination
+        Rep-0011:
+          zh: 放射影像檢查
+          en: Radiology imaging examination
+        Rep-0012:
+          zh: 放射影像檢查
+          en: Radiology imaging examination
+        Rep-0013:
+          zh: 放射影像檢查
+          en: Radiology imaging examination
+        Rep-0014:
+          zh: 放射影像檢查
+          en: Radiology imaging examination
+        Rep-0016:
+          zh: 放射影像檢查
+          en: Radiology imaging examination
   conclusion:
     generator: $case()
     input:
       source: reportCode
-      default: 檢查結果已完成，請結合臨床狀況評估。
+      default:
+        zh: 檢查結果已完成，請結合臨床狀況評估。
+        en: Examination completed; please correlate with clinical findings.
       cases:
-        Rep-0001: 血液常規檢查已完成，結果供臨床追蹤感染或貧血狀態。
-        Rep-0002: 血脂檢查已完成，建議配合心血管風險因子評估。
-        Rep-0004: 糖化血色素檢查已完成，結果供糖尿病控制追蹤。
-        Rep-0005: 血糖檢查已完成，建議配合症狀與用藥狀況判讀。
-        Rep-0006: 尿液常規檢查已完成，結果供泌尿道感染或脫水評估。
-        Rep-0007: 胸部 X 光檢查已完成，影像結論請結合臨床症狀評估。
-        Rep-0017: 上消化道內視鏡檢查已完成，建議依臨床症狀追蹤。
+        Rep-0001:
+          zh: 血液常規檢查已完成，結果供臨床追蹤感染或貧血狀態。
+          en: Complete blood count completed; results support clinical follow-up of infection or anemia.
+        Rep-0002:
+          zh: 血脂檢查已完成，建議配合心血管風險因子評估。
+          en: Lipid panel completed; recommend correlating with cardiovascular risk factor assessment.
+        Rep-0004:
+          zh: 糖化血色素檢查已完成，結果供糖尿病控制追蹤。
+          en: HbA1c test completed; results support diabetes control follow-up.
+        Rep-0005:
+          zh: 血糖檢查已完成，建議配合症狀與用藥狀況判讀。
+          en: Blood glucose test completed; recommend interpreting alongside symptoms and medication status.
+        Rep-0006:
+          zh: 尿液常規檢查已完成，結果供泌尿道感染或脫水評估。
+          en: Urinalysis completed; results support evaluation of urinary tract infection or dehydration.
+        Rep-0007:
+          zh: 胸部 X 光檢查已完成，影像結論請結合臨床症狀評估。
+          en: Chest X-ray completed; imaging conclusion should be correlated with clinical symptoms.
+        Rep-0017:
+          zh: 上消化道內視鏡檢查已完成，建議依臨床症狀追蹤。
+          en: Upper gastrointestinal endoscopy completed; recommend follow-up based on clinical symptoms.
   reportText:
     generator: $case()
     input:
       source: reportCode
-      default: 血液常規檢查報告
+      default:
+        zh: 血液常規檢查報告
+        en: Complete Blood Count Report
       cases:
-        Rep-0001: 血液常規檢查報告
-        Rep-0002: 血脂檢查報告
-        Rep-0003: 肝功能檢查報告
-        Rep-0004: 糖化血色素報告
-        Rep-0005: 空腹血糖報告
-        Rep-0006: 尿液常規檢查報告
-        Rep-0007: 胸部 X 光檢查報告
-        Rep-0008: 腹部 X 光檢查報告
-        Rep-0009: 腹部超音波檢查報告
-        Rep-0010: 頭部電腦斷層掃描報告
-        Rep-0011: 腹部電腦斷層掃描報告
-        Rep-0012: 腦部磁振造影報告
-        Rep-0013: 頸椎磁振造影報告
-        Rep-0014: 甲狀腺超音波檢查報告
-        Rep-0015: 12 導程心電圖報告
-        Rep-0016: 心臟超音波檢查報告
-        Rep-0017: 上消化道內視鏡報告
-        Rep-0018: 大腸鏡檢查報告
+        Rep-0001:
+          zh: 血液常規檢查報告
+          en: Complete Blood Count Report
+        Rep-0002:
+          zh: 血脂檢查報告
+          en: Lipid Panel Report
+        Rep-0003:
+          zh: 肝功能檢查報告
+          en: Liver Function Test Report
+        Rep-0004:
+          zh: 糖化血色素報告
+          en: HbA1c Report
+        Rep-0005:
+          zh: 空腹血糖報告
+          en: Fasting Blood Glucose Report
+        Rep-0006:
+          zh: 尿液常規檢查報告
+          en: Urinalysis Report
+        Rep-0007:
+          zh: 胸部 X 光檢查報告
+          en: Chest X-ray Report
+        Rep-0008:
+          zh: 腹部 X 光檢查報告
+          en: Abdominal X-ray Report
+        Rep-0009:
+          zh: 腹部超音波檢查報告
+          en: Abdominal Ultrasound Report
+        Rep-0010:
+          zh: 頭部電腦斷層掃描報告
+          en: Head CT Scan Report
+        Rep-0011:
+          zh: 腹部電腦斷層掃描報告
+          en: Abdominal CT Scan Report
+        Rep-0012:
+          zh: 腦部磁振造影報告
+          en: Brain MRI Report
+        Rep-0013:
+          zh: 頸椎磁振造影報告
+          en: Cervical Spine MRI Report
+        Rep-0014:
+          zh: 甲狀腺超音波檢查報告
+          en: Thyroid Ultrasound Report
+        Rep-0015:
+          zh: 12 導程心電圖報告
+          en: 12-Lead ECG Report
+        Rep-0016:
+          zh: 心臟超音波檢查報告
+          en: Echocardiogram Report
+        Rep-0017:
+          zh: 上消化道內視鏡報告
+          en: Upper GI Endoscopy Report
+        Rep-0018:
+          zh: 大腸鏡檢查報告
+          en: Colonoscopy Report

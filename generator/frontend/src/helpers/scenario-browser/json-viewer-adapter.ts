@@ -121,6 +121,7 @@ function getAnnotations(
 				ctx.parentValue,
 				options.pathPrefix,
 				options.sourceCodeDisplayMap,
+				options.locale,
 			)
 		: undefined;
 
@@ -227,6 +228,7 @@ export function getCodeDisplayValue(
 	parentValue: unknown,
 	pathPrefix: string | undefined,
 	sourceCodeDisplayMap: SourceCodeDisplayMap,
+	locale: Locale = 'zh-TW',
 ): string | undefined {
 	if (typeof keyName !== 'string') {
 		return undefined;
@@ -245,7 +247,13 @@ export function getCodeDisplayValue(
 	}
 
 	const fieldPath = getFieldPath(keys, keyName, pathPrefix);
-	return sourceCodeDisplayMap[`${fieldPath}:${value}`];
+	const entry = sourceCodeDisplayMap[`${fieldPath}:${value}`];
+
+	if (!entry) {
+		return undefined;
+	}
+
+	return (locale === 'en' ? entry.en : entry.zh) || undefined;
 }
 
 export function getSourceResourceLinkTarget(

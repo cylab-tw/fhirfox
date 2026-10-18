@@ -88,6 +88,7 @@ export default function ScenarioBrowserApp({
 		scenarioSeed,
 		showFhirOutput && activeTab === 'fhir',
 		allowedScenarioIds,
+		locale === 'en' ? 'en' : 'zh',
 	);
 	const localizedScenarios = useMemo(
 		() => scenarios.map((scenario) => localizeScenario(scenario, locale)),
@@ -102,12 +103,12 @@ export default function ScenarioBrowserApp({
 		[selectedScenarioResult, excludedSourceResourceTypes, excludedSourceReferenceFields],
 	);
 	const sourcePreviewResources = useMemo(
-		() => getSourcePreviewResourceItems(visibleScenarioResult, sourceCodeDisplayMap),
-		[visibleScenarioResult, sourceCodeDisplayMap],
+		() => getSourcePreviewResourceItems(visibleScenarioResult, sourceCodeDisplayMap, locale),
+		[visibleScenarioResult, sourceCodeDisplayMap, locale],
 	);
 	const bundlePreviewResources = useMemo(
-		() => getBundlePreviewResourceItemsWithDisplays(selectedBundle, sourceCodeDisplayMap),
-		[selectedBundle, sourceCodeDisplayMap],
+		() => getBundlePreviewResourceItemsWithDisplays(selectedBundle, sourceCodeDisplayMap, locale),
+		[selectedBundle, sourceCodeDisplayMap, locale],
 	);
 	const isSourceTab = activeTab === 'simplified';
 	const previewMode = isSourceTab ? sourcePreviewMode : bundlePreviewMode;

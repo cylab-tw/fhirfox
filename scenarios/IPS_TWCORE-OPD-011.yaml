@@ -15,6 +15,8 @@ resources:
     inputs:
       birthDate:
         gt: 18
+    with:
+      - patient.name-japan
     as:
       - subject
   - alias: encounter.hypertension-followup-visit-initial

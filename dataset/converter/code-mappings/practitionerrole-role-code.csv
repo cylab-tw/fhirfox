@@ -49,6 +49,6 @@ PR-0047,442867008,Respiratory therapist,http://snomed.info/sct,呼吸治療師,t
 PR-0048,159033005,Dietician,http://snomed.info/sct,營養師,true
 PR-0049,310191001,Clinical psychologist,http://snomed.info/sct,臨床心理師,true
 PR-0050,386626000,Medical technologist,http://snomed.info/sct,醫事技術員,true
-PR-0051,B,中醫師,https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/health-professional-tw,中醫師,true
-PR-0052,X,諮商心理師,https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/health-professional-tw,諮商心理師,true
-PR-0053,T,醫事放射士,https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/health-professional-tw,醫事放射士,true
+PR-0051,B,Traditional Chinese Medicine Physician,https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/health-professional-tw,中醫師,true
+PR-0052,X,Counseling Psychologist,https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/health-professional-tw,諮商心理師,true
+PR-0053,T,Radiologic Technologist,https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/health-professional-tw,醫事放射士,true
