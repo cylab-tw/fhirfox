@@ -1,0 +1,6 @@
+id: patient.name-taiwan
+resourceType: patient
+summary: 台灣病人的姓名與示範地址。
+fields:
+  name: 陳志明
+  address: 台灣台中市西屯區臺灣大道三段99號

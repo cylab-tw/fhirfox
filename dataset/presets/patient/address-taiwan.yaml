@@ -1,0 +1,5 @@
+id: patient.address-taiwan
+resourceType: patient
+summary: 台灣病人的示範地址。
+fields:
+  address: 台灣台北市信義區市府路1號

@@ -3,3 +3,4 @@ resourceType: patient
 summary: 覆寫病人姓名為美國英文姓名（僅用於跨國範例展示）。
 fields:
   name: John Anderson
+  address: 350 5th Ave, New York, NY 10118, USA

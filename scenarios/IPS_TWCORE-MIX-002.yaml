@@ -17,7 +17,7 @@ resources:
       birthDate:
         gt: 18
     with:
-      - patient.name-korea
+      - patient.name-taiwan
     as:
       - subject
   - alias: encounter.type-2-diabetes-followup-visit-initial
