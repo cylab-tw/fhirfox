@@ -36,6 +36,7 @@ export function useScenarioBrowser(
 	preferredScenarioId?: string | null,
 	preferredScenarioSeed?: string | null,
 	loadBundle?: boolean,
+	scenarioFilter?: (scenario: ScenarioRecord) => boolean,
 ): ScenarioBrowserState {
 	const [scenarios, setScenarios] = useState<ScenarioRecord[]>([]);
 	const [scenarioSource, setScenarioSource] = useState<'authored' | 'backend' | 'missing'>('missing');
@@ -72,10 +73,11 @@ export function useScenarioBrowser(
 					return;
 				}
 
-				setScenarios(index.scenarios);
+				const visibleScenarios = scenarioFilter ? index.scenarios.filter(scenarioFilter) : index.scenarios;
+				setScenarios(visibleScenarios);
 				setScenarioSource(index.scenarioSource);
 				setLevelDefinitions(index.levelDefinitions);
-				setSelectedScenarioId(resolveScenarioId(index.scenarios, preferredScenarioId));
+				setSelectedScenarioId(resolveScenarioId(visibleScenarios, preferredScenarioId));
 				setScenariosLoading(false);
 			} catch (loadError) {
 				if (!cancelled) {
@@ -90,7 +92,7 @@ export function useScenarioBrowser(
 		return () => {
 			cancelled = true;
 		};
-	}, [dataSource]);
+	}, [dataSource, scenarioFilter]);
 
 	useEffect(() => {
 		let cancelled = false;

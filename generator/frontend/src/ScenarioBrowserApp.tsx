@@ -25,13 +25,21 @@ import type {
 	ResourceJumpContext,
 	ResourceJumpScrollBehavior,
 	ResourceJumpTarget,
+	ScenarioRecord,
 	ViewContext,
 } from './types.js';
 
 const manifest = appManifest as AppManifest;
 const defaultBackendSeed = manifest.dataSource.kind === 'backend' ? (manifest.dataSource.defaultSeed ?? '1234') : null;
 
-export default function ScenarioBrowserApp() {
+interface ScenarioBrowserAppProps {
+	/** 只顯示符合條件的情境（例如 HAH 分頁只顯示 HAH- 開頭的情境）。請傳固定的函式，避免每次重繪都重新載入。 */
+	scenarioFilter?: (scenario: ScenarioRecord) => boolean;
+	/** 拿掉「來源資料／FHIR 輸出」切換，只顯示來源資料（跟 Plugathon 版一樣） */
+	hideOutputTabs?: boolean;
+}
+
+export default function ScenarioBrowserApp({ scenarioFilter, hideOutputTabs = false }: ScenarioBrowserAppProps = {}) {
 	const dataSource = useMemo(() => createScenarioBrowserDataSource(manifest), []);
 	const [routeState, setRouteState] = useState(() =>
 		getScenarioRouteState(
@@ -66,7 +74,7 @@ export default function ScenarioBrowserApp() {
 		scenarioError,
 		bundleError,
 		setSelectedScenarioId,
-	} = useScenarioBrowser(dataSource, routeState.scenarioId, scenarioSeed, activeTab === 'fhir');
+	} = useScenarioBrowser(dataSource, routeState.scenarioId, scenarioSeed, activeTab === 'fhir', scenarioFilter);
 	const sourcePreviewResources = useMemo(
 		() => getSourcePreviewResourceItems(selectedScenarioResult, sourceCodeDisplayMap),
 		[selectedScenarioResult, sourceCodeDisplayMap],
@@ -129,6 +137,7 @@ export default function ScenarioBrowserApp() {
 		scenarioName: selectedScenario?.displayName,
 		activeTab,
 		onTabChange: handleTabChange,
+		showOutputTabs: !hideOutputTabs,
 		previewMode,
 		onPreviewModeChange: handlePreviewModeChange,
 		helperText: previewHelperText,
