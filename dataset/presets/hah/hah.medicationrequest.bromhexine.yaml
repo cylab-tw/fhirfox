@@ -1,0 +1,8 @@
+id: hah.medicationrequest.bromhexine
+resourceType: hah-medicationrequest
+summary: Bromhexine 8 mg tablet，8 mg 口服 一天三次 飯後（化痰）。
+fields:
+  dosageText: 8 mg 口服 一天三次 飯後（化痰）
+  route: Route-0001
+  doseValue: 8
+  doseUnit: mg

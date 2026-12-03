@@ -1,0 +1,7 @@
+id: hah.medicationadministration.losartan
+resourceType: hah-medicationadministration
+summary: 護理師到府給 losartan 50 mg 口服。
+fields:
+  route: "26643006"
+  doseValue: 50
+  doseUnit: mg

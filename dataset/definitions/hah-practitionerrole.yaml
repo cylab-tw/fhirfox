@@ -1,0 +1,78 @@
+resourceType: hah-practitionerrole
+name: HAH PractitionerRole
+summary: 在宅急症醫事人員在機構中的角色（tw.iii.ltc LTCPractitionerRole），大會預載。
+
+bindings:
+  - practitionerrole-role-code
+  - contact-point-system
+  - contact-point-use
+
+references:
+  practitioner:
+    definition: 擔任此角色的醫事人員。
+    resourceTypes:
+      - hah-practitioner
+  organization:
+    key: provider
+    definition: 所屬機構。
+    resourceTypes:
+      - hah-organization
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-practitionerrole.id
+    default: $concat("role-", $id("hah-practitionerrole"))
+  - id: active
+    definition: 是否使用中。
+    type: boolean
+    required: true
+    path: hah-practitionerrole.active
+    default: true
+  - id: practitionerId
+    definition: 醫事人員 ID。
+    type: reference
+    reference: practitioner
+    required: true
+    path: hah-practitionerrole.practitionerId
+  - id: organizationId
+    definition: 所屬機構 ID。
+    type: reference
+    reference: organization
+    required: true
+    path: hah-practitionerrole.organizationId
+  - id: roleCode
+    definition: 角色（PR-0001 醫師、PR-0035 護理師）。
+    type: code
+    binding: practitionerrole-role-code
+    required: true
+    path: hah-practitionerrole.roleCode
+    default: $input()
+  - id: roleText
+    definition: 角色文字。
+    type: string
+    required: true
+    path: hah-practitionerrole.roleText
+    default: $input()
+  - id: telecomSystem
+    definition: 聯絡方式種類。
+    type: code
+    binding: contact-point-system
+    required: true
+    path: hah-practitionerrole.telecomSystem
+    default: phone
+  - id: telecomUse
+    definition: 聯絡方式用途。
+    type: code
+    binding: contact-point-use
+    required: true
+    path: hah-practitionerrole.telecomUse
+    default: work
+  - id: telecomValue
+    definition: 電話。
+    type: string
+    required: true
+    path: hah-practitionerrole.telecomValue
+    default: $input()

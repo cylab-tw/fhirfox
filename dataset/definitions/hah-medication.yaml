@@ -1,0 +1,28 @@
+resourceType: hah-medication
+name: HAH Medication
+summary: 在宅急症用藥品項：代碼與藥名都由劇本指定，避免 fhirfox 原本 Med-0001 藥名寫成 Acetaminophen 的問題。
+
+bindings:
+  - medication-code
+
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-medication.id
+    default: $concat("med-", $id("hah-medication"))
+  - id: code
+    definition: 藥品代碼（fhirfox medication-code 來源代碼，Med-0001 = SNOMED 372687004 Amoxicillin）。
+    type: code
+    binding: medication-code
+    required: true
+    path: hah-medication.code
+    default: $input()
+  - id: display
+    definition: 藥名。
+    type: string
+    required: true
+    path: hah-medication.display
+    default: $input()

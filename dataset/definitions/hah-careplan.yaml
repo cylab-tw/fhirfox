@@ -1,0 +1,102 @@
+resourceType: hah-careplan
+name: HAH CarePlan
+summary: 在宅後續照護計畫，用 activity.detail 寫出下次訪視（賽道 4 LTC-431）。
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  episode:
+    definition: 所屬照護期。
+    resourceTypes:
+      - hah-episodeofcare
+  encounter:
+    definition: 擬定計畫的訪視。
+    resourceTypes:
+      - hah-visit-encounter
+  performer:
+    definition: 預定執行人員。
+    resourceTypes:
+      - hah-practitioner
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-careplan.id
+    default: $concat("cp-", $id("hah-careplan"))
+  - id: episodeId
+    definition: 所屬照護期 ID（extension[episode]）。
+    type: reference
+    reference: episode
+    required: true
+    path: hah-careplan.episodeId
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-careplan.status
+    default: active
+  - id: intent
+    definition: 意圖。
+    type: string
+    required: true
+    path: hah-careplan.intent
+    default: plan
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-careplan.patientId
+  - id: encounterId
+    definition: 擬定計畫的訪視 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-careplan.encounterId
+  - id: periodStart
+    definition: 計畫開始。
+    type: dateTime
+    required: true
+    path: hah-careplan.periodStart
+    default: $input()
+  - id: periodEnd
+    definition: 計畫結束。
+    type: dateTime
+    required: false
+    path: hah-careplan.periodEnd
+    default: $input()
+  - id: activityStatus
+    definition: 下次活動狀態。
+    type: string
+    required: true
+    path: hah-careplan.activityStatus
+    default: scheduled
+  - id: activityDescription
+    definition: 下次訪視事項。
+    type: string
+    required: true
+    path: hah-careplan.activityDescription
+    default: 每日到府護理訪視：監測生命徵象、確認用藥並評估病情變化
+  - id: activityStart
+    definition: 預定下次到訪開始。
+    type: dateTime
+    required: true
+    path: hah-careplan.activityStart
+    default: $input()
+  - id: activityEnd
+    definition: 預定下次到訪結束。
+    type: dateTime
+    required: true
+    path: hah-careplan.activityEnd
+    default: $input()
+  - id: activityPerformerId
+    definition: 預定執行人員 ID。
+    type: reference
+    reference: performer
+    required: true
+    path: hah-careplan.activityPerformerId

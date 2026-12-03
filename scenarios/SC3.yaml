@@ -1,0 +1,171 @@
+id: SC3
+name: 後續照護安排與交班
+summary: 在宅急症肺炎案例，整合後續照護計畫、下次訪視派工與交班紀錄，驗證 CarePlan、Task 與 Communication 的串接。
+details: |
+  此情境用於驗證在宅急症訪視後，後續照護計畫、訪視派工與交班紀錄的轉出與串接。
+
+  - 1 次護理師到府訪視 Encounter（接續 SC2 的續訪；醫師初訪一併帶出，讓訪視 ID 與 SC2 一致）
+  - 2 筆後續照護計畫 CarePlan（activity.detail 記載下次訪視）：護理師每日續訪、醫師到府複診
+  - 2 筆訪視派工 Task（visit、requested），focus 各自指向對應的 CarePlan
+  - 2 筆交班 Communication（handover）：護理師交班給醫師、醫師回覆護理師
+
+  時間線（接續 SC2）：
+  2026-03-11 10:00 護理師續訪結束、擬定兩份照護計畫並派工 → 10:05 交班給醫師 → 10:30 醫師看完檢驗結果回覆
+  2026-03-12 09:00～12:00 預定護理師到府續訪
+  2026-03-13 14:00～16:00 預定醫師到府複診，評估是否結案
+level: 3
+scenarioType: inpatient
+# 病人、機構、醫事人員、照護期、在宅住院、兩次訪視：inputs 與出現順序要跟 SC1、SC2 一模一樣。
+resources:
+  - alias: hah-patient.current
+    resourceType: hah-patient
+    inputs:
+      name: 王佳君
+      idNumber: A223456781
+      gender: female
+      birthDate: "1944-12-15"
+      telecomValue: "0922333444"
+      address: 臺北市萬華區西園路二段100號3樓
+      contactName: 王美玲
+      contactTelecomValue: "0912345678"
+    as:
+      - subject
+  - alias: hah-organization.hah-hospital
+    resourceType: hah-organization
+    inputs:
+      identifierValue: "0132010014"
+      name: 臺北市立聯合醫院
+      telecomValue: "02-2555-3000"
+      address: 臺北市大同區鄭州路145號
+    as:
+      - provider
+  - alias: hah-practitioner.hah-physician
+    resourceType: hah-practitioner
+    inputs:
+      licenseNumber: 醫字第045678號
+      name: 陳建宏
+      telecomValue: "0911222333"
+      gender: male
+      birthDate: "1975-04-12"
+      qualificationCode: Qual-0001
+  - alias: hah-practitioner.hah-nurse
+    resourceType: hah-practitioner
+    inputs:
+      licenseNumber: 護字第012345號
+      name: 林雅婷
+      telecomValue: "0933444555"
+      gender: female
+      birthDate: "1990-08-20"
+      qualificationCode: Qual-0005
+  - alias: hah-practitionerrole.hah-physician
+    resourceType: hah-practitionerrole
+    references:
+      practitionerId: hah-practitioner.hah-physician
+    inputs:
+      roleCode: PR-0001
+      roleText: 在宅急症主治醫師
+      telecomValue: "0911222333"
+  - alias: hah-practitionerrole.hah-nurse
+    resourceType: hah-practitionerrole
+    references:
+      practitionerId: hah-practitioner.hah-nurse
+    inputs:
+      roleCode: PR-0035
+      roleText: 在宅急症護理師
+      telecomValue: "0933444555"
+  - alias: hah-episodeofcare.current
+    resourceType: hah-episodeofcare
+    inputs:
+      identifierValue: HAH-EP-2026-0001
+      periodStart: "2026-03-10T09:00:00+08:00"
+  - alias: hah-admission-encounter.current
+    resourceType: hah-admission-encounter
+    references:
+      episodeOfCareId: hah-episodeofcare.current
+      practitionerId: hah-practitioner.hah-physician
+    inputs:
+      periodStart: "2026-03-10T09:00:00+08:00"
+  - alias: hah-visit-encounter.initial
+    resourceType: hah-visit-encounter
+    references:
+      episodeOfCareId: hah-episodeofcare.current
+      partOfId: hah-admission-encounter.current
+      practitionerId: hah-practitioner.hah-physician
+    inputs:
+      periodStart: "2026-03-10T09:00:00+08:00"
+      periodEnd: "2026-03-10T10:00:00+08:00"
+  - alias: hah-visit-encounter.followup
+    resourceType: hah-visit-encounter
+    references:
+      episodeOfCareId: hah-episodeofcare.current
+      partOfId: hah-admission-encounter.current
+      practitionerId: hah-practitioner.hah-nurse
+    inputs:
+      periodStart: "2026-03-11T09:00:00+08:00"
+      periodEnd: "2026-03-11T10:00:00+08:00"
+  - alias: hah-careplan.followup
+    resourceType: hah-careplan
+    references:
+      episodeId: hah-episodeofcare.current
+      encounterId: hah-visit-encounter.followup
+      activityPerformerId: hah-practitioner.hah-nurse
+    inputs:
+      periodStart: "2026-03-11T10:00:00+08:00"
+      periodEnd: "2026-03-24T10:00:00+08:00"
+      activityStart: "2026-03-12T09:00:00+08:00"
+      activityEnd: "2026-03-12T12:00:00+08:00"
+  - alias: hah-careplan.physician-revisit
+    resourceType: hah-careplan
+    references:
+      episodeId: hah-episodeofcare.current
+      encounterId: hah-visit-encounter.followup
+      activityPerformerId: hah-practitioner.hah-physician
+    inputs:
+      periodStart: "2026-03-11T10:00:00+08:00"
+      periodEnd: "2026-03-24T10:00:00+08:00"
+      activityStart: "2026-03-13T14:00:00+08:00"
+      activityEnd: "2026-03-13T16:00:00+08:00"
+    with:
+      - hah.careplan.physician-revisit
+  - alias: hah-visit-task.next-visit
+    resourceType: hah-visit-task
+    references:
+      focusId: hah-careplan.followup
+      encounterId: hah-visit-encounter.followup
+      requesterId: hah-practitioner.hah-nurse
+      ownerId: hah-practitioner.hah-nurse
+    inputs:
+      authoredOn: "2026-03-11T10:00:00+08:00"
+      restrictionStart: "2026-03-12T09:00:00+08:00"
+      restrictionEnd: "2026-03-12T12:00:00+08:00"
+  - alias: hah-visit-task.physician-revisit
+    resourceType: hah-visit-task
+    references:
+      focusId: hah-careplan.physician-revisit
+      encounterId: hah-visit-encounter.followup
+      requesterId: hah-practitioner.hah-nurse
+      ownerId: hah-practitioner.hah-physician
+    inputs:
+      authoredOn: "2026-03-11T10:00:00+08:00"
+      restrictionStart: "2026-03-13T14:00:00+08:00"
+      restrictionEnd: "2026-03-13T16:00:00+08:00"
+  - alias: hah-communication.handover
+    resourceType: hah-communication
+    references:
+      basedOnId: hah-careplan.followup
+      encounterId: hah-visit-encounter.followup
+      senderId: hah-practitioner.hah-nurse
+      recipientId: hah-practitioner.hah-physician
+    inputs:
+      sent: "2026-03-11T10:05:00+08:00"
+  - alias: hah-communication.physician-reply
+    resourceType: hah-communication
+    references:
+      basedOnId: hah-careplan.physician-revisit
+      encounterId: hah-visit-encounter.followup
+      senderId: hah-practitioner.hah-physician
+      recipientId: hah-practitioner.hah-nurse
+    inputs:
+      sent: "2026-03-11T10:30:00+08:00"
+    with:
+      - hah.communication.physician-reply

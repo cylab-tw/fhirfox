@@ -1,0 +1,8 @@
+id: hah.medicationrequest.acetylcysteine
+resourceType: hah-medicationrequest
+summary: Acetylcysteine 600 mg effervescent tablet，600 mg 口服 一天一次 溶於水後服用（化痰）。
+fields:
+  dosageText: 600 mg 口服 一天一次 溶於水後服用（化痰）
+  route: Route-0001
+  doseValue: 600
+  doseUnit: mg

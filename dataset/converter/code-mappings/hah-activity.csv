@@ -1,0 +1,5 @@
+source_code,target_code,target_display,target_system,display_zh_tw,is_active
+acute-home,acute-home,Acute home care,http://ltc-ig.fhir.tw/CodeSystem/hah-activity,在宅急症照護,true
+visit,visit,Visit,http://ltc-ig.fhir.tw/CodeSystem/hah-activity,訪視,true
+nursing,nursing,Nursing,http://ltc-ig.fhir.tw/CodeSystem/hah-activity,護理處置,true
+handover,handover,Handover,http://ltc-ig.fhir.tw/CodeSystem/hah-activity,交班,true

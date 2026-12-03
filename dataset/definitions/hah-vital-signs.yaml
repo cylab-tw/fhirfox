@@ -1,0 +1,88 @@
+resourceType: hah-vital-signs
+name: HAH Vital Signs
+summary: 訪視時量的生命徵象，這裡是體溫（賽道 4 LTC-421，LOINC 8310-5）。
+
+bindings:
+  - observation-category
+  - observation-vital-signs-code
+  - unitsofmeasure
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  encounter:
+    definition: 當次訪視。
+    resourceTypes:
+      - hah-visit-encounter
+  performer:
+    definition: 量測人員。
+    resourceTypes:
+      - hah-practitioner
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-vital-signs.id
+    default: $concat("vs-", $id("hah-vital-signs"))
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-vital-signs.status
+    default: final
+  - id: category
+    definition: 類別。
+    type: code
+    binding: observation-category
+    required: true
+    path: hah-vital-signs.category
+    default: vital-signs
+  - id: code
+    definition: 量測項目（VS-0005 體溫）。
+    type: code
+    binding: observation-vital-signs-code
+    required: true
+    path: hah-vital-signs.code
+    default: VS-0005
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-vital-signs.patientId
+  - id: encounterId
+    definition: 當次訪視 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-vital-signs.encounterId
+  - id: effectiveDateTime
+    definition: 量測時間。
+    type: dateTime
+    required: true
+    path: hah-vital-signs.effectiveDateTime
+    default: $input()
+  - id: performerId
+    definition: 量測人員 ID。
+    type: reference
+    reference: performer
+    required: false
+    path: hah-vital-signs.performerId
+  - id: valueQuantity
+    definition: 體溫數值（沿用 fhirfox vital.body-temperature 範圍 37.8～38.5，肺炎發燒）。
+    type: number
+    required: true
+    path: hah-vital-signs.valueQuantity
+    default: $random(37.8, 38, 38.2, 38.5)
+  - id: valueUnit
+    definition: 單位（UCUM）。
+    type: code
+    binding: unitsofmeasure
+    required: true
+    path: hah-vital-signs.valueUnit
+    default: Cel

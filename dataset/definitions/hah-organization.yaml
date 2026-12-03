@@ -1,0 +1,74 @@
+resourceType: hah-organization
+name: HAH Organization
+summary: 在宅急症服務機構（tw.iii.ltc Organization-twltc），大會預載。
+
+bindings:
+  - organization-type
+  - contact-point-system
+  - contact-point-use
+
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-organization.id
+    default: $concat("org-", $id("hah-organization"))
+  - id: identifierValue
+    definition: 機構代碼（醫事機構代碼）。
+    type: identifier
+    required: true
+    path: hah-organization.identifierValue
+    default: $input()
+  - id: idSystem
+    definition: 機構代碼所屬系統。
+    type: string
+    required: true
+    path: hah-organization.idSystem
+    default: "https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/organization-identifier-tw"
+  - id: active
+    definition: 是否使用中。
+    type: boolean
+    required: true
+    path: hah-organization.active
+    default: true
+  - id: type
+    definition: 機構類型。
+    type: code
+    binding: organization-type
+    required: true
+    path: hah-organization.type
+    default: prov
+  - id: name
+    definition: 機構名稱。
+    type: string
+    required: true
+    path: hah-organization.name
+    default: $input()
+  - id: telecomSystem
+    definition: 聯絡方式種類。
+    type: code
+    binding: contact-point-system
+    required: true
+    path: hah-organization.telecomSystem
+    default: phone
+  - id: telecomUse
+    definition: 聯絡方式用途。
+    type: code
+    binding: contact-point-use
+    required: true
+    path: hah-organization.telecomUse
+    default: work
+  - id: telecomValue
+    definition: 電話。
+    type: string
+    required: true
+    path: hah-organization.telecomValue
+    default: $input()
+  - id: address
+    definition: 地址。
+    type: string
+    required: true
+    path: hah-organization.address
+    default: $input()

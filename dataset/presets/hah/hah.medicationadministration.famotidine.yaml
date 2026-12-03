@@ -1,0 +1,7 @@
+id: hah.medicationadministration.famotidine
+resourceType: hah-medicationadministration
+summary: 護理師到府給 famotidine 20 mg 口服。
+fields:
+  route: "26643006"
+  doseValue: 20
+  doseUnit: mg

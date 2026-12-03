@@ -1,0 +1,7 @@
+id: hah.medicationadministration.metformin-500-mg
+resourceType: hah-medicationadministration
+summary: 護理師到府給 Metformin 500 mg 口服。
+fields:
+  route: "26643006"
+  doseValue: 500
+  doseUnit: mg

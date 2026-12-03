@@ -1,0 +1,5 @@
+id: hah.report.cbc
+resourceType: hah-diagnosticreport
+summary: 血液常規檢查報告（Rep-0001，LOINC 57021-8）。
+fields:
+  code: Rep-0001

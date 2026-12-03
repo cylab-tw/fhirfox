@@ -1,0 +1,8 @@
+id: hah.medicationrequest.metformin-500-mg
+resourceType: hah-medicationrequest
+summary: 糖尿病續用 Metformin 500 mg 口服，一天兩次飯後。
+fields:
+  dosageText: 500 mg 口服 一天兩次 早晚飯後
+  route: Route-0001
+  doseValue: 500
+  doseUnit: mg

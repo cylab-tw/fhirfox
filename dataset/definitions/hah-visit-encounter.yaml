@@ -1,0 +1,107 @@
+resourceType: hah-visit-encounter
+name: HAH Visit Encounter
+summary: 在宅訪視：住院期間每一次到府或遠距訪視（賽道 4 LTC-413、LTC-421）。
+
+bindings:
+  - v3-ActCode
+  - hah-activity
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  episodeOfCare:
+    definition: 所屬照護期。
+    resourceTypes:
+      - hah-episodeofcare
+  partOf:
+    definition: 所屬在宅住院。
+    resourceTypes:
+      - hah-admission-encounter
+  practitioner:
+    definition: 訪視人員。
+    resourceTypes:
+      - hah-practitioner
+  serviceProvider:
+    key: provider
+    definition: 負責機構。
+    resourceTypes:
+      - hah-organization
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-visit-encounter.id
+    default: $concat("visit-", $id("hah-visit-encounter"))
+  - id: visitMode
+    definition: 訪視方式：in-person 實地、video 視訊、telephone 電話。
+    type: string
+    required: true
+    path: hah-visit-encounter.visitMode
+    default: in-person
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-visit-encounter.status
+    default: finished
+  - id: class
+    definition: 就醫分類，HH 居家。
+    type: code
+    binding: v3-ActCode
+    required: true
+    path: hah-visit-encounter.class
+    default: HH
+  - id: type
+    definition: 型態，固定 visit。
+    type: code
+    binding: hah-activity
+    required: true
+    path: hah-visit-encounter.type
+    default: visit
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-visit-encounter.patientId
+  - id: episodeOfCareId
+    definition: 所屬照護期 ID。
+    type: reference
+    reference: episodeOfCare
+    required: true
+    path: hah-visit-encounter.episodeOfCareId
+  - id: practitionerId
+    definition: 訪視人員 ID。
+    type: reference
+    reference: practitioner
+    required: true
+    path: hah-visit-encounter.practitionerId
+  - id: periodStart
+    definition: 訪視開始時間。
+    type: dateTime
+    required: true
+    path: hah-visit-encounter.periodStart
+    default: $input()
+  - id: periodEnd
+    definition: 訪視結束時間。
+    type: dateTime
+    required: true
+    path: hah-visit-encounter.periodEnd
+    default: $input()
+  - id: serviceProviderId
+    definition: 負責機構 ID。
+    type: reference
+    reference: serviceProvider
+    required: true
+    path: hah-visit-encounter.serviceProviderId
+  - id: partOfId
+    definition: 所屬在宅住院 ID。
+    type: reference
+    reference: partOf
+    required: true
+    path: hah-visit-encounter.partOfId

@@ -1,0 +1,7 @@
+id: hah.vital.body-temperature
+resourceType: hah-vital-signs
+summary: 在宅訪視體溫（VS-0005，LOINC 8310-5），數值由劇本 inputs.valueQuantity 給。
+fields:
+  code: VS-0005
+  valueQuantity: $input()
+  valueUnit: Cel

@@ -1,0 +1,69 @@
+resourceType: hah-episodeofcare
+name: HAH EpisodeOfCare
+summary: 在宅急症照護期：一位病人「這一次」在宅急症，從收案到結案（賽道 4 LTC-411）。
+
+bindings:
+  - hah-activity
+
+references:
+  patient:
+    key: subject
+    definition: 此照護期的病人。
+    resourceTypes:
+      - hah-patient
+  managingOrganization:
+    key: provider
+    definition: 負責此照護期的機構。
+    resourceTypes:
+      - hah-organization
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-episodeofcare.id
+    default: $concat("ep-", $id("hah-episodeofcare"))
+  - id: idSystem
+    definition: 照護期識別碼所屬系統。
+    type: string
+    required: true
+    path: hah-episodeofcare.idSystem
+    default: "https://www.tph.mohw.gov.tw/hah/episode"
+  - id: identifierValue
+    definition: 照護期編號。
+    type: identifier
+    required: true
+    path: hah-episodeofcare.identifierValue
+    default: $input()
+  - id: status
+    definition: 照護期狀態（active 進行中、finished 已結案）。
+    type: string
+    required: true
+    path: hah-episodeofcare.status
+    default: active
+  - id: type
+    definition: 照護型態，在宅急症固定為 acute-home。
+    type: code
+    binding: hah-activity
+    required: true
+    path: hah-episodeofcare.type
+    default: acute-home
+  - id: patientId
+    definition: 此照護期的病人 ID。
+    type: reference
+    reference: patient
+    required: true
+    path: hah-episodeofcare.patientId
+  - id: managingOrganizationId
+    definition: 負責機構 ID。
+    type: reference
+    reference: managingOrganization
+    required: true
+    path: hah-episodeofcare.managingOrganizationId
+  - id: periodStart
+    definition: 收案時間。
+    type: dateTime
+    required: true
+    path: hah-episodeofcare.periodStart
+    default: $input()

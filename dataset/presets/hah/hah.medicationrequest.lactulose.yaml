@@ -1,0 +1,8 @@
+id: hah.medicationrequest.lactulose
+resourceType: hah-medicationrequest
+summary: Lactulose 667 mg/mL oral solution，15 mL 口服 一天一次 睡前（便秘續用）。
+fields:
+  dosageText: 15 mL 口服 一天一次 睡前（便秘續用）
+  route: Route-0001
+  doseValue: 15
+  doseUnit: mL

@@ -14,6 +14,26 @@ const sourceResourceTypeDisplayNames: Record<string, string> = {
 	practitioner: 'Practitioner',
 	practitionerrole: 'PractitionerRole',
 	procedure: 'Procedure',
+	// HAH（在宅急症）來源資料類型：畫面上顯示對應的 FHIR 資源名稱
+	'hah-patient': 'Patient',
+	'hah-organization': 'Organization',
+	'hah-practitioner': 'Practitioner',
+	'hah-practitionerrole': 'PractitionerRole',
+	'hah-medication': 'Medication',
+	'hah-episodeofcare': 'EpisodeOfCare',
+	'hah-admission-encounter': 'Encounter',
+	'hah-visit-encounter': 'Encounter',
+	'hah-condition': 'Condition',
+	'hah-clinicalimpression': 'ClinicalImpression',
+	'hah-vital-signs': 'Observation',
+	'hah-observation-lab': 'Observation',
+	'hah-diagnosticreport': 'DiagnosticReport',
+	'hah-medicationrequest': 'MedicationRequest',
+	'hah-medicationadministration': 'MedicationAdministration',
+	'hah-procedure': 'Procedure',
+	'hah-careplan': 'CarePlan',
+	'hah-visit-task': 'Task',
+	'hah-communication': 'Communication',
 };
 
 const sourceResourceTypePluralNames: Record<string, string> = {

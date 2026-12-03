@@ -1,0 +1,8 @@
+id: hah.medicationrequest.aspirin
+resourceType: hah-medicationrequest
+summary: Aspirin 100 mg tablet，100 mg 口服 一天一次 早餐後（心血管預防續用）。
+fields:
+  dosageText: 100 mg 口服 一天一次 早餐後（心血管預防續用）
+  route: Route-0001
+  doseValue: 100
+  doseUnit: mg

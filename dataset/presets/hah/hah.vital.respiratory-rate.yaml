@@ -1,0 +1,7 @@
+id: hah.vital.respiratory-rate
+resourceType: hah-vital-signs
+summary: 在宅訪視呼吸速率（VS-0007，LOINC 9279-1），數值由劇本 inputs.valueQuantity 給。
+fields:
+  code: VS-0007
+  valueQuantity: $input()
+  valueUnit: /min

@@ -1,0 +1,7 @@
+id: hah.vital.heart-rate
+resourceType: hah-vital-signs
+summary: 在宅訪視心跳（VS-0006，LOINC 8867-4），數值由劇本 inputs.valueQuantity 給。
+fields:
+  code: VS-0006
+  valueQuantity: $input()
+  valueUnit: /min

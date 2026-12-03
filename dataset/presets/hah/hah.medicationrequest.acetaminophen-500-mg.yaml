@@ -1,0 +1,8 @@
+id: hah.medicationrequest.acetaminophen-500-mg
+resourceType: hah-medicationrequest
+summary: 退燒用 Acetaminophen 500 mg 口服，發燒超過 38.5 度時使用。
+fields:
+  dosageText: 500 mg 口服 發燒超過 38.5 度時使用，每 6 小時最多一次
+  route: Route-0001
+  doseValue: 500
+  doseUnit: mg

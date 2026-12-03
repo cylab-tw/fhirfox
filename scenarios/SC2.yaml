@@ -1,0 +1,342 @@
+id: SC2
+name: 持續訪視與治療
+summary: 在宅急症肺炎合併糖尿病案例，加入初訪與續訪的生命徵象、5 種藥的處方與給藥、呼吸道抽痰與 3 項抽血檢驗，驗證訪視 Encounter 與臨床資料的關聯。
+details: |
+  此情境用於驗證在宅急症持續訪視期間，生理量測、處方給藥、在宅處置與檢驗報告的轉出。
+
+  - 2 次到府訪視 Encounter（醫師初訪、護理師持續訪視），皆屬於同一在宅住院
+  - 2 筆 Condition（肺炎、第二型糖尿病，與 SC1 的前兩筆相同）
+  - 5 筆生命徵象 Observation：初訪量體溫、心跳、呼吸、血氧（與 SC1 相同），續訪再量體溫（比初訪改善）
+  - 5 筆 Medication 與 5 筆 MedicationRequest（醫師初訪開立）：
+    - 肺炎用藥：Amoxicillin（抗生素）、Acetaminophen（退燒，需要時用）、Acetylcysteine（化痰）
+    - 糖尿病續用：Metformin、Sitagliptin
+  - 3 筆 MedicationAdministration：初訪給第一劑 Amoxicillin；續訪給 Amoxicillin，抽血後再給 Metformin
+  - 1 筆呼吸道抽痰 Procedure（SNOMED CT 230040009）
+  - 3 筆檢驗 Observation：空腹血糖、白血球、CRP
+  - 2 筆 DiagnosticReport：空腹血糖報告、CBC 報告（白血球）
+
+  時間線（接續 SC1）：
+  2026-03-10 09:10 初訪量生命徵象 → 09:40 診斷 → 09:55 醫師開立 5 種藥 → 09:58 給第一劑 Amoxicillin
+  2026-03-11 09:00 護理師到府續訪 → 09:10 量體溫 → 09:20 給 Amoxicillin → 09:30 抽痰
+            → 09:40 抽血（3 項檢驗）→ 09:45 給 Metformin（抽血後才給）→ 10:10 報告發出
+level: 2
+scenarioType: inpatient
+# 病人、機構、醫事人員、照護期、在宅住院、初訪、診斷：inputs 與出現順序要跟 SC1、SC3 一模一樣。
+resources:
+  - alias: hah-patient.current
+    resourceType: hah-patient
+    inputs:
+      name: 王佳君
+      idNumber: A223456781
+      gender: female
+      birthDate: "1944-12-15"
+      telecomValue: "0922333444"
+      address: 臺北市萬華區西園路二段100號3樓
+      contactName: 王美玲
+      contactTelecomValue: "0912345678"
+    as:
+      - subject
+  - alias: hah-organization.hah-hospital
+    resourceType: hah-organization
+    inputs:
+      identifierValue: "0132010014"
+      name: 臺北市立聯合醫院
+      telecomValue: "02-2555-3000"
+      address: 臺北市大同區鄭州路145號
+    as:
+      - provider
+  - alias: hah-practitioner.hah-physician
+    resourceType: hah-practitioner
+    inputs:
+      licenseNumber: 醫字第045678號
+      name: 陳建宏
+      telecomValue: "0911222333"
+      gender: male
+      birthDate: "1975-04-12"
+      qualificationCode: Qual-0001
+  - alias: hah-practitioner.hah-nurse
+    resourceType: hah-practitioner
+    inputs:
+      licenseNumber: 護字第012345號
+      name: 林雅婷
+      telecomValue: "0933444555"
+      gender: female
+      birthDate: "1990-08-20"
+      qualificationCode: Qual-0005
+  - alias: hah-practitionerrole.hah-physician
+    resourceType: hah-practitionerrole
+    references:
+      practitionerId: hah-practitioner.hah-physician
+    inputs:
+      roleCode: PR-0001
+      roleText: 在宅急症主治醫師
+      telecomValue: "0911222333"
+  - alias: hah-practitionerrole.hah-nurse
+    resourceType: hah-practitionerrole
+    references:
+      practitionerId: hah-practitioner.hah-nurse
+    inputs:
+      roleCode: PR-0035
+      roleText: 在宅急症護理師
+      telecomValue: "0933444555"
+  - alias: hah-episodeofcare.current
+    resourceType: hah-episodeofcare
+    inputs:
+      identifierValue: HAH-EP-2026-0001
+      periodStart: "2026-03-10T09:00:00+08:00"
+  - alias: hah-admission-encounter.current
+    resourceType: hah-admission-encounter
+    references:
+      episodeOfCareId: hah-episodeofcare.current
+      practitionerId: hah-practitioner.hah-physician
+    inputs:
+      periodStart: "2026-03-10T09:00:00+08:00"
+  - alias: hah-visit-encounter.initial
+    resourceType: hah-visit-encounter
+    references:
+      episodeOfCareId: hah-episodeofcare.current
+      partOfId: hah-admission-encounter.current
+      practitionerId: hah-practitioner.hah-physician
+    inputs:
+      periodStart: "2026-03-10T09:00:00+08:00"
+      periodEnd: "2026-03-10T10:00:00+08:00"
+  - alias: hah-visit-encounter.followup
+    resourceType: hah-visit-encounter
+    references:
+      episodeOfCareId: hah-episodeofcare.current
+      partOfId: hah-admission-encounter.current
+      practitionerId: hah-practitioner.hah-nurse
+    inputs:
+      periodStart: "2026-03-11T09:00:00+08:00"
+      periodEnd: "2026-03-11T10:00:00+08:00"
+  - alias: hah-condition.pneumonia
+    resourceType: hah-condition
+    references:
+      encounterId: hah-visit-encounter.initial
+      asserterId: hah-practitioner.hah-physician
+      recorderId: hah-practitioner.hah-nurse
+    inputs:
+      recordedDate: "2026-03-10T09:40:00+08:00"
+  - alias: hah-condition.type-2-diabetes
+    resourceType: hah-condition
+    references:
+      encounterId: hah-visit-encounter.initial
+      asserterId: hah-practitioner.hah-physician
+      recorderId: hah-practitioner.hah-nurse
+    inputs:
+      recordedDate: "2026-03-10T09:40:00+08:00"
+    with:
+      - hah.condition.type-2-diabetes
+  # 初訪生命徵象：體溫 38.4、心跳 104、呼吸 24、血氧 92（發燒、喘、血氧偏低）
+  - alias: hah-vital-signs.initial-body-temperature
+    resourceType: hah-vital-signs
+    references:
+      encounterId: hah-visit-encounter.initial
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-10T09:10:00+08:00"
+      valueQuantity: 38.4
+    with:
+      - hah.vital.body-temperature
+  - alias: hah-vital-signs.initial-heart-rate
+    resourceType: hah-vital-signs
+    references:
+      encounterId: hah-visit-encounter.initial
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-10T09:10:00+08:00"
+      valueQuantity: 104
+    with:
+      - hah.vital.heart-rate
+  - alias: hah-vital-signs.initial-respiratory-rate
+    resourceType: hah-vital-signs
+    references:
+      encounterId: hah-visit-encounter.initial
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-10T09:10:00+08:00"
+      valueQuantity: 24
+    with:
+      - hah.vital.respiratory-rate
+  - alias: hah-vital-signs.initial-oxygen-saturation
+    resourceType: hah-vital-signs
+    references:
+      encounterId: hah-visit-encounter.initial
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-10T09:10:00+08:00"
+      valueQuantity: 92
+    with:
+      - hah.vital.oxygen-saturation
+  # 續訪體溫 37.6（比初訪 38.4 改善）
+  - alias: hah-vital-signs.followup-body-temperature
+    resourceType: hah-vital-signs
+    references:
+      encounterId: hah-visit-encounter.followup
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-11T09:10:00+08:00"
+      valueQuantity: 37.6
+    with:
+      - hah.vital.body-temperature
+  - alias: hah-medication.amoxicillin
+    resourceType: hah-medication
+    inputs:
+      code: Med-0001
+      display: Amoxicillin 500 mg capsule
+  - alias: hah-medication.acetaminophen
+    resourceType: hah-medication
+    inputs:
+      code: Med-0022
+      display: Acetaminophen 500 mg tablet
+  - alias: hah-medication.metformin
+    resourceType: hah-medication
+    inputs:
+      code: Med-0045
+      display: Metformin 500 mg tablet
+  - alias: hah-medication.acetylcysteine
+    resourceType: hah-medication
+    inputs:
+      code: Med-0072
+      display: Acetylcysteine 600 mg effervescent tablet
+  - alias: hah-medication.sitagliptin
+    resourceType: hah-medication
+    inputs:
+      code: Med-0052
+      display: Sitagliptin 100 mg tablet
+  - alias: hah-medicationrequest.amoxicillin
+    resourceType: hah-medicationrequest
+    references:
+      encounterId: hah-visit-encounter.initial
+      medicationId: hah-medication.amoxicillin
+      requesterId: hah-practitioner.hah-physician
+      reasonReferenceId: hah-condition.pneumonia
+    inputs:
+      authoredOn: "2026-03-10T09:55:00+08:00"
+  - alias: hah-medicationrequest.acetaminophen
+    resourceType: hah-medicationrequest
+    references:
+      encounterId: hah-visit-encounter.initial
+      medicationId: hah-medication.acetaminophen
+      requesterId: hah-practitioner.hah-physician
+      reasonReferenceId: hah-condition.pneumonia
+    inputs:
+      authoredOn: "2026-03-10T09:55:00+08:00"
+    with:
+      - hah.medicationrequest.acetaminophen-500-mg
+  - alias: hah-medicationrequest.metformin
+    resourceType: hah-medicationrequest
+    references:
+      encounterId: hah-visit-encounter.initial
+      medicationId: hah-medication.metformin
+      requesterId: hah-practitioner.hah-physician
+      reasonReferenceId: hah-condition.type-2-diabetes
+    inputs:
+      authoredOn: "2026-03-10T09:55:00+08:00"
+    with:
+      - hah.medicationrequest.metformin-500-mg
+  - alias: hah-medicationrequest.acetylcysteine
+    resourceType: hah-medicationrequest
+    references:
+      encounterId: hah-visit-encounter.initial
+      medicationId: hah-medication.acetylcysteine
+      requesterId: hah-practitioner.hah-physician
+      reasonReferenceId: hah-condition.pneumonia
+    inputs:
+      authoredOn: "2026-03-10T09:55:00+08:00"
+    with:
+      - hah.medicationrequest.acetylcysteine
+  - alias: hah-medicationrequest.sitagliptin
+    resourceType: hah-medicationrequest
+    references:
+      encounterId: hah-visit-encounter.initial
+      medicationId: hah-medication.sitagliptin
+      requesterId: hah-practitioner.hah-physician
+      reasonReferenceId: hah-condition.type-2-diabetes
+    inputs:
+      authoredOn: "2026-03-10T09:55:00+08:00"
+    with:
+      - hah.medicationrequest.sitagliptin
+  - alias: hah-medicationadministration.amoxicillin-first-dose
+    resourceType: hah-medicationadministration
+    references:
+      contextId: hah-visit-encounter.initial
+      medicationId: hah-medication.amoxicillin
+      performerId: hah-practitioner.hah-nurse
+      requestId: hah-medicationrequest.amoxicillin
+    inputs:
+      effectiveDateTime: "2026-03-10T09:58:00+08:00"
+  - alias: hah-medicationadministration.amoxicillin
+    resourceType: hah-medicationadministration
+    references:
+      contextId: hah-visit-encounter.followup
+      medicationId: hah-medication.amoxicillin
+      performerId: hah-practitioner.hah-nurse
+      requestId: hah-medicationrequest.amoxicillin
+    inputs:
+      effectiveDateTime: "2026-03-11T09:20:00+08:00"
+  - alias: hah-medicationadministration.metformin
+    resourceType: hah-medicationadministration
+    references:
+      contextId: hah-visit-encounter.followup
+      medicationId: hah-medication.metformin
+      performerId: hah-practitioner.hah-nurse
+      requestId: hah-medicationrequest.metformin
+    inputs:
+      effectiveDateTime: "2026-03-11T09:45:00+08:00"
+    with:
+      - hah.medicationadministration.metformin-500-mg
+  - alias: hah-procedure.airway-suction
+    resourceType: hah-procedure
+    references:
+      encounterId: hah-visit-encounter.followup
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      performedDateTime: "2026-03-11T09:30:00+08:00"
+  - alias: hah-observation-lab.fasting-glucose
+    resourceType: hah-observation-lab
+    references:
+      encounterId: hah-visit-encounter.followup
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-11T09:40:00+08:00"
+  - alias: hah-observation-lab.white-blood-cell
+    resourceType: hah-observation-lab
+    references:
+      encounterId: hah-visit-encounter.followup
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-11T09:40:00+08:00"
+      valueQuantity: 12.8
+    with:
+      - hah.lab.white-blood-cell
+  - alias: hah-observation-lab.crp
+    resourceType: hah-observation-lab
+    references:
+      encounterId: hah-visit-encounter.followup
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-11T09:40:00+08:00"
+      valueQuantity: 8.6
+    with:
+      - hah.lab.crp
+  - alias: hah-diagnosticreport.fasting-glucose
+    resourceType: hah-diagnosticreport
+    references:
+      encounterId: hah-visit-encounter.followup
+      performerId: hah-practitioner.hah-physician
+      resultId: hah-observation-lab.fasting-glucose
+    inputs:
+      effectiveDateTime: "2026-03-11T09:40:00+08:00"
+      issued: "2026-03-11T10:10:00+08:00"
+  - alias: hah-diagnosticreport.cbc
+    resourceType: hah-diagnosticreport
+    references:
+      encounterId: hah-visit-encounter.followup
+      performerId: hah-practitioner.hah-physician
+      resultId: hah-observation-lab.white-blood-cell
+    inputs:
+      effectiveDateTime: "2026-03-11T09:40:00+08:00"
+      issued: "2026-03-11T10:10:00+08:00"
+    with:
+      - hah.report.cbc

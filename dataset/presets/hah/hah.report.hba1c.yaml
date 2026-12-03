@@ -1,0 +1,5 @@
+id: hah.report.hba1c
+resourceType: hah-diagnosticreport
+summary: 糖化血色素報告（Rep-0004，LOINC 4548-4）。
+fields:
+  code: Rep-0004

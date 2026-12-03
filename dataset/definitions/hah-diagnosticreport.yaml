@@ -1,0 +1,108 @@
+resourceType: hah-diagnosticreport
+name: HAH DiagnosticReport
+summary: 在宅檢驗報告（賽道 4 LTC-425 選測）。
+
+bindings:
+  - diagnosticreport-category
+  - diagnosticreport-code
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  encounter:
+    definition: 當次訪視。
+    resourceTypes:
+      - hah-visit-encounter
+  performer:
+    definition: 報告人員。
+    resourceTypes:
+      - hah-practitioner
+  result:
+    definition: 檢驗結果。
+    resourceTypes:
+      - hah-observation-lab
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-diagnosticreport.id
+    default: $concat("rep-", $id("hah-diagnosticreport"))
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-diagnosticreport.status
+    default: final
+  - id: category
+    definition: 類別。
+    type: code
+    binding: diagnosticreport-category
+    required: true
+    path: hah-diagnosticreport.category
+    default: LAB
+  - id: code
+    definition: 報告項目（Rep-0005 空腹血糖報告）。
+    type: code
+    binding: diagnosticreport-code
+    required: true
+    path: hah-diagnosticreport.code
+    default: Rep-0005
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-diagnosticreport.patientId
+  - id: encounterId
+    definition: 當次訪視 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-diagnosticreport.encounterId
+  - id: effectiveDateTime
+    definition: 採檢時間。
+    type: dateTime
+    required: true
+    path: hah-diagnosticreport.effectiveDateTime
+    default: $input()
+  - id: issued
+    definition: 報告時間。
+    type: dateTime
+    required: true
+    path: hah-diagnosticreport.issued
+    default: $input()
+  - id: performerId
+    definition: 報告人員 ID。
+    type: reference
+    reference: performer
+    required: true
+    path: hah-diagnosticreport.performerId
+  - id: resultId
+    definition: 檢驗結果 ID。
+    type: reference
+    reference: result
+    required: true
+    path: hah-diagnosticreport.resultId
+  - id: result2Id
+    definition: 第 2 筆檢驗結果 ID（選填，例如 CBC 的血紅素）。
+    type: reference
+    reference: result
+    required: false
+    path: hah-diagnosticreport.result2Id
+  - id: result3Id
+    definition: 第 3 筆檢驗結果 ID（選填）。
+    type: reference
+    reference: result
+    required: false
+    path: hah-diagnosticreport.result3Id
+  - id: result4Id
+    definition: 第 4 筆檢驗結果 ID（選填）。
+    type: reference
+    reference: result
+    required: false
+    path: hah-diagnosticreport.result4Id

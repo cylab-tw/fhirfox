@@ -1,0 +1,8 @@
+id: hah.medicationrequest.sitagliptin
+resourceType: hah-medicationrequest
+summary: Sitagliptin 100 mg tablet，100 mg 口服 一天一次 早餐後（糖尿病續用）。
+fields:
+  dosageText: 100 mg 口服 一天一次 早餐後（糖尿病續用）
+  route: Route-0001
+  doseValue: 100
+  doseUnit: mg

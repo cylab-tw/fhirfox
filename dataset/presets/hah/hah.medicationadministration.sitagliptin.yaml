@@ -1,0 +1,7 @@
+id: hah.medicationadministration.sitagliptin
+resourceType: hah-medicationadministration
+summary: 護理師到府給 sitagliptin 100 mg 口服。
+fields:
+  route: "26643006"
+  doseValue: 100
+  doseUnit: mg

@@ -1,0 +1,66 @@
+resourceType: hah-procedure
+name: HAH Procedure
+summary: 在宅處置，指定案例為呼吸道抽痰（賽道 4 LTC-427）。
+
+bindings:
+  - hah-procedure-code
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  encounter:
+    definition: 當次訪視。
+    resourceTypes:
+      - hah-visit-encounter
+  performer:
+    definition: 執行人員。
+    resourceTypes:
+      - hah-practitioner
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-procedure.id
+    default: $concat("proc-", $id("hah-procedure"))
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-procedure.status
+    default: completed
+  - id: code
+    definition: 處置代碼（HAH-Proc-0001 呼吸道抽痰）。
+    type: code
+    binding: hah-procedure-code
+    required: true
+    path: hah-procedure.code
+    default: HAH-Proc-0001
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-procedure.patientId
+  - id: encounterId
+    definition: 當次訪視 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-procedure.encounterId
+  - id: performedDateTime
+    definition: 執行時間。
+    type: dateTime
+    required: true
+    path: hah-procedure.performedDateTime
+    default: $input()
+  - id: performerId
+    definition: 執行人員 ID。
+    type: reference
+    reference: performer
+    required: true
+    path: hah-procedure.performerId

@@ -1,0 +1,85 @@
+resourceType: hah-admission-encounter
+name: HAH Admission Encounter
+summary: 在宅住院：「在家住院」這件事本身，所有訪視都屬於它（賽道 4 LTC-411）。
+
+bindings:
+  - v3-ActCode
+  - hah-activity
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  episodeOfCare:
+    definition: 所屬照護期。
+    resourceTypes:
+      - hah-episodeofcare
+  practitioner:
+    definition: 主治醫師。
+    resourceTypes:
+      - hah-practitioner
+  serviceProvider:
+    key: provider
+    definition: 負責機構。
+    resourceTypes:
+      - hah-organization
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-admission-encounter.id
+    default: $concat("adm-", $id("hah-admission-encounter"))
+  - id: status
+    definition: 狀態，收案後為 in-progress。
+    type: string
+    required: true
+    path: hah-admission-encounter.status
+    default: in-progress
+  - id: class
+    definition: 就醫分類，固定 IMP（住院）。
+    type: code
+    binding: v3-ActCode
+    required: true
+    path: hah-admission-encounter.class
+    default: IMP
+  - id: type
+    definition: 型態，固定 acute-home。
+    type: code
+    binding: hah-activity
+    required: true
+    path: hah-admission-encounter.type
+    default: acute-home
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-admission-encounter.patientId
+  - id: episodeOfCareId
+    definition: 所屬照護期 ID。
+    type: reference
+    reference: episodeOfCare
+    required: true
+    path: hah-admission-encounter.episodeOfCareId
+  - id: practitionerId
+    definition: 主治醫師 ID。
+    type: reference
+    reference: practitioner
+    required: true
+    path: hah-admission-encounter.practitionerId
+  - id: periodStart
+    definition: 住院開始時間。
+    type: dateTime
+    required: true
+    path: hah-admission-encounter.periodStart
+    default: $input()
+  - id: serviceProviderId
+    definition: 負責機構 ID。
+    type: reference
+    reference: serviceProvider
+    required: true
+    path: hah-admission-encounter.serviceProviderId

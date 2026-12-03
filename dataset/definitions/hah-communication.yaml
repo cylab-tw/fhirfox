@@ -1,0 +1,92 @@
+resourceType: hah-communication
+name: HAH Communication
+summary: 照護交班紀錄（賽道 4 LTC-435，category = handover）。
+
+bindings:
+  - hah-activity
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  encounter:
+    definition: 當次訪視。
+    resourceTypes:
+      - hah-visit-encounter
+  sender:
+    definition: 交班人員。
+    resourceTypes:
+      - hah-practitioner
+  recipient:
+    definition: 接班人員。
+    resourceTypes:
+      - hah-practitioner
+  basedOn:
+    definition: 依據的照護計畫。
+    resourceTypes:
+      - hah-careplan
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-communication.id
+    default: $concat("comm-", $id("hah-communication"))
+  - id: basedOnId
+    definition: 照護計畫 ID。
+    type: reference
+    reference: basedOn
+    required: true
+    path: hah-communication.basedOnId
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-communication.status
+    default: completed
+  - id: category
+    definition: 類別，固定 handover。
+    type: code
+    binding: hah-activity
+    required: true
+    path: hah-communication.category
+    default: handover
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-communication.patientId
+  - id: encounterId
+    definition: 當次訪視 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-communication.encounterId
+  - id: sent
+    definition: 交班時間。
+    type: dateTime
+    required: true
+    path: hah-communication.sent
+    default: $input()
+  - id: recipientId
+    definition: 接班人員 ID。
+    type: reference
+    reference: recipient
+    required: true
+    path: hah-communication.recipientId
+  - id: senderId
+    definition: 交班人員 ID。
+    type: reference
+    reference: sender
+    required: true
+    path: hah-communication.senderId
+  - id: payload
+    definition: 交班摘要：病況摘要、本次已完成治療、下次訪視注意事項。
+    type: string
+    required: true
+    path: hah-communication.payload
+    default: 【病況摘要】仍有發燒（約 38°C），意識清楚，呼吸喘較前改善。【本次已完成治療】依醫囑給藥並完成呼吸道抽痰。【下次訪視注意事項】明日上午續訪，追蹤體溫與痰液量，如有發燒或呼吸喘請立即通報。

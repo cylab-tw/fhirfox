@@ -1,0 +1,5 @@
+id: hah.careplan.physician-revisit
+resourceType: hah-careplan
+summary: 醫師到府複診計畫：評估抗生素療效、血糖控制與是否可以結案。
+fields:
+  activityDescription: 醫師到府複診：評估抗生素療效、血糖控制，並決定是否可以結案

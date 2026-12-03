@@ -1,0 +1,7 @@
+id: hah.lab.hemoglobin
+resourceType: hah-observation-lab
+summary: 在宅抽血血紅素（Lab-0003，LOINC 718-7），數值由劇本 inputs.valueQuantity 給。
+fields:
+  code: Lab-0003
+  valueQuantity: $input()
+  valueUnit: g/dL

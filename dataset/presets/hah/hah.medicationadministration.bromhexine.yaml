@@ -1,0 +1,7 @@
+id: hah.medicationadministration.bromhexine
+resourceType: hah-medicationadministration
+summary: 護理師到府給 bromhexine 8 mg 口服。
+fields:
+  route: "26643006"
+  doseValue: 8
+  doseUnit: mg

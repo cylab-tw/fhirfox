@@ -1,0 +1,6 @@
+id: hah.condition.constipation
+resourceType: hah-condition
+summary: 共病：便秘（SNOMED CT 14760008）
+fields:
+  code: Cond-0029
+  category: problem-list-item

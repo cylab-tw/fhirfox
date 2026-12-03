@@ -1,0 +1,6 @@
+id: hah.condition.hyperlipidemia
+resourceType: hah-condition
+summary: 共病：高脂血症（SNOMED CT 55822004）
+fields:
+  code: Cond-0051
+  category: problem-list-item

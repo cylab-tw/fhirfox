@@ -1,0 +1,6 @@
+id: hah.condition.type-2-diabetes
+resourceType: hah-condition
+summary: 共病：第二型糖尿病（Cond-0050，SNOMED CT 44054006）。
+fields:
+  code: Cond-0050
+  category: problem-list-item

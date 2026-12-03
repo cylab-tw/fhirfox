@@ -1,0 +1,72 @@
+resourceType: hah-clinicalimpression
+name: HAH ClinicalImpression
+summary: 初訪臨床評估（賽道 4 LTC-415 選測）。
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  encounter:
+    definition: 初訪。
+    resourceTypes:
+      - hah-visit-encounter
+  assessor:
+    definition: 評估醫師。
+    resourceTypes:
+      - hah-practitioner
+  problem:
+    definition: 評估的問題。
+    resourceTypes:
+      - hah-condition
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-clinicalimpression.id
+    default: $concat("ci-", $id("hah-clinicalimpression"))
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-clinicalimpression.status
+    default: completed
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-clinicalimpression.patientId
+  - id: encounterId
+    definition: 初訪 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-clinicalimpression.encounterId
+  - id: effectiveDateTime
+    definition: 評估時間。
+    type: dateTime
+    required: true
+    path: hah-clinicalimpression.effectiveDateTime
+    default: $input()
+  - id: assessorId
+    definition: 評估醫師 ID。
+    type: reference
+    reference: assessor
+    required: true
+    path: hah-clinicalimpression.assessorId
+  - id: problemId
+    definition: 問題（診斷）ID。
+    type: reference
+    reference: problem
+    required: true
+    path: hah-clinicalimpression.problemId
+  - id: summary
+    definition: 評估結論。
+    type: string
+    required: true
+    path: hah-clinicalimpression.summary
+    default: 初訪評估：病情符合在宅急症收案條件，居家環境與照顧者可配合，決定收案。

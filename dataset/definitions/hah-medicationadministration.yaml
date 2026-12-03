@@ -1,0 +1,100 @@
+resourceType: hah-medicationadministration
+name: HAH MedicationAdministration
+summary: 在宅急症給藥紀錄（賽道 4 LTC-423，單次給藥）。
+
+bindings:
+  - route-codes
+  - unitsofmeasure
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  context:
+    definition: 給藥的訪視。
+    resourceTypes:
+      - hah-visit-encounter
+  medication:
+    definition: 藥品。
+    resourceTypes:
+      - hah-medication
+  performer:
+    definition: 給藥人員。
+    resourceTypes:
+      - hah-practitioner
+  request:
+    definition: 依據的醫囑。
+    resourceTypes:
+      - hah-medicationrequest
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-medicationadministration.id
+    default: $concat("ma-", $id("hah-medicationadministration"))
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-medicationadministration.status
+    default: completed
+  - id: medicationId
+    definition: 藥品 ID。
+    type: reference
+    reference: medication
+    required: true
+    path: hah-medicationadministration.medicationId
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-medicationadministration.patientId
+  - id: contextId
+    definition: 給藥的訪視 ID。
+    type: reference
+    reference: context
+    required: true
+    path: hah-medicationadministration.contextId
+  - id: effectiveDateTime
+    definition: 給藥時間。
+    type: dateTime
+    required: true
+    path: hah-medicationadministration.effectiveDateTime
+    default: $input()
+  - id: performerId
+    definition: 給藥人員 ID。
+    type: reference
+    reference: performer
+    required: true
+    path: hah-medicationadministration.performerId
+  - id: requestId
+    definition: 醫囑 ID。
+    type: reference
+    reference: request
+    required: true
+    path: hah-medicationadministration.requestId
+  - id: route
+    definition: 給藥途徑（26643006 口服）。
+    type: code
+    binding: route-codes
+    required: true
+    path: hah-medicationadministration.route
+    default: 26643006
+  - id: doseValue
+    definition: 劑量。
+    type: number
+    required: true
+    path: hah-medicationadministration.doseValue
+    default: 500
+  - id: doseUnit
+    definition: 劑量單位。
+    type: code
+    binding: unitsofmeasure
+    required: true
+    path: hah-medicationadministration.doseUnit
+    default: mg

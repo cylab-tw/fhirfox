@@ -1,0 +1,94 @@
+resourceType: hah-condition
+name: HAH Condition
+summary: 在宅急症診斷（賽道 4 LTC-415），要指向初訪並有記錄時間。
+
+bindings:
+  - condition-clinical
+  - condition-ver-status
+  - condition-category
+  - condition-code
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  encounter:
+    definition: 診斷的那一次訪視（初訪）。
+    resourceTypes:
+      - hah-visit-encounter
+  recorder:
+    definition: 把診斷記進系統的醫護人員。
+    resourceTypes:
+      - hah-practitioner
+  asserter:
+    definition: 做出診斷的醫師。
+    resourceTypes:
+      - hah-practitioner
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-condition.id
+    default: $concat("cond-", $id("hah-condition"))
+  - id: clinicalStatus
+    definition: 臨床狀態。
+    type: code
+    binding: condition-clinical
+    required: true
+    path: hah-condition.clinicalStatus
+    default: active
+  - id: verificationStatus
+    definition: 確認狀態。
+    type: code
+    binding: condition-ver-status
+    required: true
+    path: hah-condition.verificationStatus
+    default: confirmed
+  - id: category
+    definition: 類別。
+    type: code
+    binding: condition-category
+    required: true
+    path: hah-condition.category
+    default: encounter-diagnosis
+  - id: code
+    definition: 診斷代碼（fhirfox condition-code 來源代碼）。
+    type: code
+    binding: condition-code
+    required: true
+    path: hah-condition.code
+    default: Cond-0011
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-condition.patientId
+  - id: encounterId
+    definition: 初訪 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-condition.encounterId
+  - id: recorderId
+    definition: 記錄者 ID（選填）。
+    type: reference
+    reference: recorder
+    required: false
+    path: hah-condition.recorderId
+  - id: asserterId
+    definition: 診斷者 ID（選填）。
+    type: reference
+    reference: asserter
+    required: false
+    path: hah-condition.asserterId
+  - id: recordedDate
+    definition: 記錄時間。
+    type: dateTime
+    required: true
+    path: hah-condition.recordedDate
+    default: $input()

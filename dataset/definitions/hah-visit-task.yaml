@@ -1,0 +1,104 @@
+resourceType: hah-visit-task
+name: HAH Visit Task
+summary: 指派下一次訪視工作（賽道 4 LTC-433 選測）。
+
+bindings:
+  - hah-activity
+
+references:
+  for:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  encounter:
+    definition: 當次訪視。
+    resourceTypes:
+      - hah-visit-encounter
+  requester:
+    definition: 派工者（當次訪視人員）。
+    resourceTypes:
+      - hah-practitioner
+  owner:
+    definition: 預定執行人員。
+    resourceTypes:
+      - hah-practitioner
+  focus:
+    definition: 依據的照護計畫。
+    resourceTypes:
+      - hah-careplan
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-visit-task.id
+    default: $concat("task-", $id("hah-visit-task"))
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-visit-task.status
+    default: requested
+  - id: intent
+    definition: 意圖。
+    type: string
+    required: true
+    path: hah-visit-task.intent
+    default: order
+  - id: code
+    definition: 工作內容，固定 visit。
+    type: code
+    binding: hah-activity
+    required: true
+    path: hah-visit-task.code
+    default: visit
+  - id: focusId
+    definition: 照護計畫 ID。
+    type: reference
+    reference: focus
+    required: true
+    path: hah-visit-task.focusId
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: for
+    required: true
+    path: hah-visit-task.patientId
+  - id: encounterId
+    definition: 當次訪視 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-visit-task.encounterId
+  - id: authoredOn
+    definition: 開立時間。
+    type: dateTime
+    required: true
+    path: hah-visit-task.authoredOn
+    default: $input()
+  - id: requesterId
+    definition: 派工者 ID。
+    type: reference
+    reference: requester
+    required: true
+    path: hah-visit-task.requesterId
+  - id: ownerId
+    definition: 執行人員 ID。
+    type: reference
+    reference: owner
+    required: true
+    path: hah-visit-task.ownerId
+  - id: restrictionStart
+    definition: 預定時段開始。
+    type: dateTime
+    required: true
+    path: hah-visit-task.restrictionStart
+    default: $input()
+  - id: restrictionEnd
+    definition: 預定時段結束。
+    type: dateTime
+    required: true
+    path: hah-visit-task.restrictionEnd
+    default: $input()

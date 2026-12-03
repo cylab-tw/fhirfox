@@ -1,0 +1,5 @@
+id: hah.communication.physician-reply
+resourceType: hah-communication
+summary: 醫師回覆護理師的交班：看過檢驗結果，調整後續處置。
+fields:
+  payload: 【回覆】已看過檢驗結果：白血球 12.8 偏高、空腹血糖 7.9 mmol/L。【處置】Amoxicillin 繼續使用，Metformin 照常服用，體溫超過 38.5 度再給 Acetaminophen。【安排】3/12 護理師照常續訪，3/13 下午我到府複診評估是否結案。

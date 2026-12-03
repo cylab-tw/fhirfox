@@ -1,0 +1,194 @@
+id: SC1
+name: 初次訪視與收案
+summary: 在宅急症肺炎情境，涵蓋醫師到府初訪與收案，建立照護期、在宅住院與初訪診斷，驗證 EpisodeOfCare 與在宅住院 Encounter 的關聯。
+details: |
+  此情境用於驗證在宅急症初次訪視與收案時，照護期、在宅住院與初訪紀錄的建立與串接。
+
+  - 1 筆在宅急症照護期 EpisodeOfCare（acute-home）
+  - 1 筆在宅住院 Encounter（IMP）
+  - 1 次醫師到府初訪 Encounter（HH、in-person），partOf 指向在宅住院
+  - 5 筆初訪診斷 Condition：肺炎（主診斷），共病第二型糖尿病、高血壓、高脂血症、便秘；asserter 醫師診斷、recorder 護理師記錄
+  - 4 筆初訪生命徵象 Observation：體溫、心跳、呼吸、血氧
+  - 1 筆 ClinicalImpression
+
+  時間線（SC1～SC3 共用同一位病人、同一組醫療團隊）：
+  2026-03-10 09:00 醫師到府初訪 → 09:10 量生命徵象 → 09:40 診斷肺炎（合併糖尿病、高血壓、高脂血症、便秘） → 09:50 完成評估、決定收案（收案自初訪起算）
+level: 1
+scenarioType: inpatient
+# 病人、機構、醫事人員、照護期、在宅住院、初訪：SC1～SC3 要寫一模一樣的 inputs，
+# 而且出現順序要一樣（fhirfox 依「同類型第幾筆」配 ID / UUID），三個情境才會是同一個人、同一筆資料。
+resources:
+  - alias: hah-patient.current
+    resourceType: hah-patient
+    inputs:
+      name: 王佳君
+      idNumber: A223456781
+      gender: female
+      birthDate: "1944-12-15"
+      telecomValue: "0922333444"
+      address: 臺北市萬華區西園路二段100號3樓
+      contactName: 王美玲
+      contactTelecomValue: "0912345678"
+    as:
+      - subject
+  - alias: hah-organization.hah-hospital
+    resourceType: hah-organization
+    inputs:
+      identifierValue: "0132010014"
+      name: 臺北市立聯合醫院
+      telecomValue: "02-2555-3000"
+      address: 臺北市大同區鄭州路145號
+    as:
+      - provider
+  - alias: hah-practitioner.hah-physician
+    resourceType: hah-practitioner
+    inputs:
+      licenseNumber: 醫字第045678號
+      name: 陳建宏
+      telecomValue: "0911222333"
+      gender: male
+      birthDate: "1975-04-12"
+      qualificationCode: Qual-0001
+  - alias: hah-practitioner.hah-nurse
+    resourceType: hah-practitioner
+    inputs:
+      licenseNumber: 護字第012345號
+      name: 林雅婷
+      telecomValue: "0933444555"
+      gender: female
+      birthDate: "1990-08-20"
+      qualificationCode: Qual-0005
+  - alias: hah-practitionerrole.hah-physician
+    resourceType: hah-practitionerrole
+    references:
+      practitionerId: hah-practitioner.hah-physician
+    inputs:
+      roleCode: PR-0001
+      roleText: 在宅急症主治醫師
+      telecomValue: "0911222333"
+  - alias: hah-practitionerrole.hah-nurse
+    resourceType: hah-practitionerrole
+    references:
+      practitionerId: hah-practitioner.hah-nurse
+    inputs:
+      roleCode: PR-0035
+      roleText: 在宅急症護理師
+      telecomValue: "0933444555"
+  - alias: hah-episodeofcare.current
+    resourceType: hah-episodeofcare
+    inputs:
+      identifierValue: HAH-EP-2026-0001
+      periodStart: "2026-03-10T09:00:00+08:00"
+  - alias: hah-admission-encounter.current
+    resourceType: hah-admission-encounter
+    references:
+      episodeOfCareId: hah-episodeofcare.current
+      practitionerId: hah-practitioner.hah-physician
+    inputs:
+      periodStart: "2026-03-10T09:00:00+08:00"
+  - alias: hah-visit-encounter.initial
+    resourceType: hah-visit-encounter
+    references:
+      episodeOfCareId: hah-episodeofcare.current
+      partOfId: hah-admission-encounter.current
+      practitionerId: hah-practitioner.hah-physician
+    inputs:
+      periodStart: "2026-03-10T09:00:00+08:00"
+      periodEnd: "2026-03-10T10:00:00+08:00"
+  - alias: hah-condition.pneumonia
+    resourceType: hah-condition
+    references:
+      encounterId: hah-visit-encounter.initial
+      asserterId: hah-practitioner.hah-physician
+      recorderId: hah-practitioner.hah-nurse
+    inputs:
+      recordedDate: "2026-03-10T09:40:00+08:00"
+  - alias: hah-condition.type-2-diabetes
+    resourceType: hah-condition
+    references:
+      encounterId: hah-visit-encounter.initial
+      asserterId: hah-practitioner.hah-physician
+      recorderId: hah-practitioner.hah-nurse
+    inputs:
+      recordedDate: "2026-03-10T09:40:00+08:00"
+    with:
+      - hah.condition.type-2-diabetes
+  - alias: hah-condition.hypertension
+    resourceType: hah-condition
+    references:
+      encounterId: hah-visit-encounter.initial
+      asserterId: hah-practitioner.hah-physician
+      recorderId: hah-practitioner.hah-nurse
+    inputs:
+      recordedDate: "2026-03-10T09:40:00+08:00"
+    with:
+      - hah.condition.hypertension
+  - alias: hah-condition.hyperlipidemia
+    resourceType: hah-condition
+    references:
+      encounterId: hah-visit-encounter.initial
+      asserterId: hah-practitioner.hah-physician
+      recorderId: hah-practitioner.hah-nurse
+    inputs:
+      recordedDate: "2026-03-10T09:40:00+08:00"
+    with:
+      - hah.condition.hyperlipidemia
+  - alias: hah-condition.constipation
+    resourceType: hah-condition
+    references:
+      encounterId: hah-visit-encounter.initial
+      asserterId: hah-practitioner.hah-physician
+      recorderId: hah-practitioner.hah-nurse
+    inputs:
+      recordedDate: "2026-03-10T09:40:00+08:00"
+    with:
+      - hah.condition.constipation
+  # 初訪生命徵象：體溫 38.4、心跳 104、呼吸 24、血氧 92（發燒、喘、血氧偏低）
+  - alias: hah-vital-signs.initial-body-temperature
+    resourceType: hah-vital-signs
+    references:
+      encounterId: hah-visit-encounter.initial
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-10T09:10:00+08:00"
+      valueQuantity: 38.4
+    with:
+      - hah.vital.body-temperature
+  - alias: hah-vital-signs.initial-heart-rate
+    resourceType: hah-vital-signs
+    references:
+      encounterId: hah-visit-encounter.initial
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-10T09:10:00+08:00"
+      valueQuantity: 104
+    with:
+      - hah.vital.heart-rate
+  - alias: hah-vital-signs.initial-respiratory-rate
+    resourceType: hah-vital-signs
+    references:
+      encounterId: hah-visit-encounter.initial
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-10T09:10:00+08:00"
+      valueQuantity: 24
+    with:
+      - hah.vital.respiratory-rate
+  - alias: hah-vital-signs.initial-oxygen-saturation
+    resourceType: hah-vital-signs
+    references:
+      encounterId: hah-visit-encounter.initial
+      performerId: hah-practitioner.hah-nurse
+    inputs:
+      effectiveDateTime: "2026-03-10T09:10:00+08:00"
+      valueQuantity: 92
+    with:
+      - hah.vital.oxygen-saturation
+  - alias: hah-clinicalimpression.initial
+    resourceType: hah-clinicalimpression
+    references:
+      encounterId: hah-visit-encounter.initial
+      assessorId: hah-practitioner.hah-physician
+      problemId: hah-condition.pneumonia
+    inputs:
+      effectiveDateTime: "2026-03-10T09:50:00+08:00"

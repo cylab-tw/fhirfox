@@ -1,0 +1,88 @@
+resourceType: hah-observation-lab
+name: HAH Laboratory Observation
+summary: 在宅檢驗結果，這裡是空腹血糖（賽道 4 LTC-425 選測）。
+
+bindings:
+  - observation-category
+  - observation-laboratory-result-code
+  - unitsofmeasure
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  encounter:
+    definition: 當次訪視。
+    resourceTypes:
+      - hah-visit-encounter
+  performer:
+    definition: 採檢人員。
+    resourceTypes:
+      - hah-practitioner
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-observation-lab.id
+    default: $concat("lab-", $id("hah-observation-lab"))
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-observation-lab.status
+    default: final
+  - id: category
+    definition: 類別。
+    type: code
+    binding: observation-category
+    required: true
+    path: hah-observation-lab.category
+    default: laboratory
+  - id: code
+    definition: 檢驗項目（Lab-0007 空腹血糖）。
+    type: code
+    binding: observation-laboratory-result-code
+    required: true
+    path: hah-observation-lab.code
+    default: Lab-0007
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-observation-lab.patientId
+  - id: encounterId
+    definition: 當次訪視 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-observation-lab.encounterId
+  - id: effectiveDateTime
+    definition: 採檢時間。
+    type: dateTime
+    required: true
+    path: hah-observation-lab.effectiveDateTime
+    default: $input()
+  - id: performerId
+    definition: 採檢人員 ID。
+    type: reference
+    reference: performer
+    required: true
+    path: hah-observation-lab.performerId
+  - id: valueQuantity
+    definition: 數值（LOINC 14771-0 要用 mmol/L；fhirfox lab.blood-glucose 用 mg/dL 會被驗證器警告，所以不沿用）。
+    type: number
+    required: true
+    path: hah-observation-lab.valueQuantity
+    default: $random(5.3, 5.8, 7.9, 8.4)
+  - id: valueUnit
+    definition: 單位。
+    type: code
+    binding: unitsofmeasure
+    required: true
+    path: hah-observation-lab.valueUnit
+    default: mmol/L

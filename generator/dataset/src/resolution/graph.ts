@@ -47,7 +47,6 @@ export function orderGraphKeys(nodes: ResourceGraphNode[], edges: ResourceGraphE
 	return ordered;
 }
 
-
 function buildInstanceTree(nodes: ResourceGraphNode[], edges: ResourceGraphEdge[]): ResourceGraphTree[] {
 	const nodeByKey = new Map(nodes.map((node) => [node.key, node]));
 	const parentByKey = new Map<string, string | null>();
@@ -82,6 +81,22 @@ function buildInstanceTree(nodes: ResourceGraphNode[], edges: ResourceGraphEdge[
 				candidates.set(childKey, {
 					parentKey,
 					priority: rule.priority,
+				});
+			}
+		}
+
+		// HAH：訪視 Encounter 的 partOf 指向在宅住院 Encounter → 訪視掛在住院底下
+		// （兩邊都是 Encounter，上面的規則分不出誰是上層，所以另外處理：被指到的是上層）
+		if (
+			sameType(fromNode.resourceType, 'Encounter') &&
+			sameType(toNode.resourceType, 'Encounter') &&
+			fieldMatches(edge.field, 'partOf')
+		) {
+			const existing = candidates.get(edge.from);
+			if (!existing || 200 > existing.priority) {
+				candidates.set(edge.from, {
+					parentKey: edge.to,
+					priority: 200,
 				});
 			}
 		}
@@ -145,8 +160,31 @@ function normalizeComparableType(resourceType: string): string {
 		return 'observation';
 	}
 
-	return normalized;
+	return HAH_SOURCE_TYPE_TO_FHIR_TYPE[normalized] ?? normalized;
 }
+
+/** HAH（在宅急症）來源資料類型 → 對應的 FHIR 資源類型（小寫），讓樹狀結構照 FHIR 類型判斷上下層 */
+const HAH_SOURCE_TYPE_TO_FHIR_TYPE: Record<string, string> = {
+	'hah-patient': 'patient',
+	'hah-organization': 'organization',
+	'hah-practitioner': 'practitioner',
+	'hah-practitionerrole': 'practitionerrole',
+	'hah-medication': 'medication',
+	'hah-episodeofcare': 'episodeofcare',
+	'hah-admission-encounter': 'encounter',
+	'hah-visit-encounter': 'encounter',
+	'hah-condition': 'condition',
+	'hah-clinicalimpression': 'clinicalimpression',
+	'hah-vital-signs': 'observation',
+	'hah-observation-lab': 'observation',
+	'hah-diagnosticreport': 'diagnosticreport',
+	'hah-medicationrequest': 'medicationrequest',
+	'hah-medicationadministration': 'medicationadministration',
+	'hah-procedure': 'procedure',
+	'hah-careplan': 'careplan',
+	'hah-visit-task': 'task',
+	'hah-communication': 'communication',
+};
 
 function fieldMatches(actual: string | undefined, expected: string | undefined): boolean {
 	if (!expected) {
@@ -170,6 +208,46 @@ type DisplayParentRule = {
 };
 
 const DISPLAY_PARENT_RULES: DisplayParentRule[] = [
+	// ----- HAH（在宅急症）：病人 → 照護期 → 在宅住院 → 訪視（partOf 另外處理，見上方）-----
+	{
+		parentType: 'Patient',
+		childType: 'EpisodeOfCare',
+		fromType: 'EpisodeOfCare',
+		toType: 'Patient',
+		priority: 100,
+	},
+	{
+		parentType: 'EpisodeOfCare',
+		childType: 'Encounter',
+		fromType: 'Encounter',
+		toType: 'EpisodeOfCare',
+		field: 'episodeOfCare',
+		priority: 150,
+	},
+	{
+		parentType: 'Encounter',
+		childType: 'MedicationAdministration',
+		fromType: 'MedicationAdministration',
+		toType: 'Encounter',
+		field: 'context',
+		priority: 100,
+	},
+	{
+		parentType: 'CarePlan',
+		childType: 'Task',
+		fromType: 'Task',
+		toType: 'CarePlan',
+		field: 'focus',
+		priority: 100,
+	},
+	{
+		parentType: 'CarePlan',
+		childType: 'Communication',
+		fromType: 'Communication',
+		toType: 'CarePlan',
+		field: 'basedOn',
+		priority: 100,
+	},
 	{
 		parentType: 'Patient',
 		childType: 'Encounter',

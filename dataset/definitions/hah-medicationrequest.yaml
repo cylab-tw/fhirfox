@@ -1,0 +1,112 @@
+resourceType: hah-medicationrequest
+name: HAH MedicationRequest
+summary: 在宅急症用藥醫囑（賽道 4 LTC-423）。
+
+bindings:
+  - medicationrequest-route-code
+  - unitsofmeasure
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  encounter:
+    definition: 開立時的訪視。
+    resourceTypes:
+      - hah-visit-encounter
+  medication:
+    definition: 藥品。
+    resourceTypes:
+      - hah-medication
+  requester:
+    definition: 開立醫師。
+    resourceTypes:
+      - hah-practitioner
+  reasonReference:
+    definition: 開藥原因。
+    resourceTypes:
+      - hah-condition
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-medicationrequest.id
+    default: $concat("mr-", $id("hah-medicationrequest"))
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-medicationrequest.status
+    default: active
+  - id: intent
+    definition: 意圖。
+    type: string
+    required: true
+    path: hah-medicationrequest.intent
+    default: order
+  - id: medicationId
+    definition: 藥品 ID。
+    type: reference
+    reference: medication
+    required: true
+    path: hah-medicationrequest.medicationId
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-medicationrequest.patientId
+  - id: encounterId
+    definition: 訪視 ID。
+    type: reference
+    reference: encounter
+    required: true
+    path: hah-medicationrequest.encounterId
+  - id: authoredOn
+    definition: 開立時間。
+    type: dateTime
+    required: true
+    path: hah-medicationrequest.authoredOn
+    default: $input()
+  - id: requesterId
+    definition: 開立醫師 ID。
+    type: reference
+    reference: requester
+    required: true
+    path: hah-medicationrequest.requesterId
+  - id: reasonReferenceId
+    definition: 開藥原因 ID。
+    type: reference
+    reference: reasonReference
+    required: false
+    path: hah-medicationrequest.reasonReferenceId
+  - id: dosageText
+    definition: 用法文字。
+    type: string
+    required: true
+    path: hah-medicationrequest.dosageText
+    default: 500 mg 口服 每 8 小時一次
+  - id: route
+    definition: 給藥途徑（Route-0001 口服）。
+    type: code
+    binding: medicationrequest-route-code
+    required: true
+    path: hah-medicationrequest.route
+    default: Route-0001
+  - id: doseValue
+    definition: 每次劑量。
+    type: number
+    required: true
+    path: hah-medicationrequest.doseValue
+    default: 500
+  - id: doseUnit
+    definition: 劑量單位。
+    type: code
+    binding: unitsofmeasure
+    required: true
+    path: hah-medicationrequest.doseUnit
+    default: mg

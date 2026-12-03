@@ -1,0 +1,112 @@
+resourceType: hah-patient
+name: HAH Patient
+summary: 在宅急症病人（tw.iii.ltc HAHPatient）：比 TW Core 病人多了會員編號、緊急聯絡人與住址用途。
+
+bindings:
+  - administrative-gender
+  - contact-point-system
+  - contact-point-use
+  - patient-contact-relationship
+
+
+fields:
+  - id: id
+    definition: 病歷號，同時作為來源資料內部識別碼。
+    type: string
+    required: true
+    path: hah-patient.id
+    default: $concat("MR26", $id("hah-patient"))
+  - id: idSystem
+    definition: 病歷號所屬系統。
+    type: string
+    required: true
+    path: hah-patient.idSystem
+    default: "https://www.tph.mohw.gov.tw"
+  - id: idNumber
+    definition: 身分證字號。
+    type: string
+    required: true
+    path: hah-patient.idNumber
+    default: $input()
+  - id: memberNumber
+    definition: 在宅急症會員（收案）編號。
+    type: string
+    required: true
+    path: hah-patient.memberNumber
+    default: $concat("HAH2600", $id("hah-patient-member"))
+  - id: memberSystem
+    definition: 會員編號所屬系統。
+    type: string
+    required: true
+    path: hah-patient.memberSystem
+    default: "https://www.tph.mohw.gov.tw/resident"
+  - id: active
+    definition: 是否為有效紀錄。
+    type: boolean
+    required: true
+    path: hah-patient.active
+    default: true
+  - id: name
+    definition: 姓名。
+    type: string
+    required: true
+    path: hah-patient.name
+    default: $input()
+  - id: telecomSystem
+    definition: 聯絡方式種類。
+    type: code
+    binding: contact-point-system
+    required: true
+    path: hah-patient.telecomSystem
+    default: phone
+  - id: telecomUse
+    definition: 聯絡方式用途。
+    type: code
+    binding: contact-point-use
+    required: true
+    path: hah-patient.telecomUse
+    default: mobile
+  - id: telecomValue
+    definition: 電話。
+    type: string
+    required: true
+    path: hah-patient.telecomValue
+    default: $input()
+  - id: gender
+    definition: 性別。
+    type: code
+    binding: administrative-gender
+    required: true
+    path: hah-patient.gender
+    default: $input()
+  - id: birthDate
+    definition: 出生日期。
+    type: date
+    required: true
+    path: hah-patient.birthDate
+    default: $input()
+  - id: address
+    definition: 住址（在宅照護地點）。
+    type: string
+    required: true
+    path: hah-patient.address
+    default: $input()
+  - id: contactRelationship
+    definition: 緊急聯絡人關係（N 家屬）。
+    type: code
+    binding: patient-contact-relationship
+    required: true
+    path: hah-patient.contactRelationship
+    default: N
+  - id: contactName
+    definition: 緊急聯絡人姓名。
+    type: string
+    required: true
+    path: hah-patient.contactName
+    default: $input()
+  - id: contactTelecomValue
+    definition: 緊急聯絡人電話。
+    type: string
+    required: true
+    path: hah-patient.contactTelecomValue
+    default: $input()

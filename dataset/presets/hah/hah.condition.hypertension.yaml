@@ -1,0 +1,6 @@
+id: hah.condition.hypertension
+resourceType: hah-condition
+summary: 共病：原發性高血壓（SNOMED CT 59621000）
+fields:
+  code: Cond-0018
+  category: problem-list-item

@@ -1,0 +1,7 @@
+id: hah.lab.creatinine
+resourceType: hah-observation-lab
+summary: 在宅抽血肌酸酐（Lab-0015，LOINC 2160-0），數值由劇本 inputs.valueQuantity 給。
+fields:
+  code: Lab-0015
+  valueQuantity: $input()
+  valueUnit: mg/dL

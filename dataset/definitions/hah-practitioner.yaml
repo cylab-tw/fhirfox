@@ -1,0 +1,94 @@
+resourceType: hah-practitioner
+name: HAH Practitioner
+summary: 在宅急症醫事人員（tw.iii.ltc LTCPractitioner），醫師或護理師由劇本指定，大會預載。
+
+bindings:
+  - administrative-gender
+  - contact-point-system
+  - contact-point-use
+  - practitioner-qualification-code
+
+references:
+  qualificationIssuer:
+    key: provider
+    definition: 核發資格的機構。
+    resourceTypes:
+      - hah-organization
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-practitioner.id
+    default: $concat("prac-", $id("hah-practitioner"))
+  - id: licenseNumber
+    definition: 醫事人員證書號碼（醫字第…號、護字第…號）。
+    type: string
+    required: true
+    path: hah-practitioner.licenseNumber
+    default: $input()
+  - id: licenseSystem
+    definition: 證書號碼所屬系統。
+    type: string
+    required: true
+    path: hah-practitioner.licenseSystem
+    default: "https://www.tph.mohw.gov.tw/fhir/practitioner-license"
+  - id: active
+    definition: 是否使用中。
+    type: boolean
+    required: true
+    path: hah-practitioner.active
+    default: true
+  - id: name
+    definition: 姓名。
+    type: string
+    required: true
+    path: hah-practitioner.name
+    default: $input()
+  - id: telecomSystem
+    definition: 聯絡方式種類。
+    type: code
+    binding: contact-point-system
+    required: true
+    path: hah-practitioner.telecomSystem
+    default: phone
+  - id: telecomUse
+    definition: 聯絡方式用途。
+    type: code
+    binding: contact-point-use
+    required: true
+    path: hah-practitioner.telecomUse
+    default: work
+  - id: telecomValue
+    definition: 電話。
+    type: string
+    required: true
+    path: hah-practitioner.telecomValue
+    default: $input()
+  - id: gender
+    definition: 性別。
+    type: code
+    binding: administrative-gender
+    required: true
+    path: hah-practitioner.gender
+    default: $input()
+  - id: birthDate
+    definition: 出生日期。
+    type: date
+    required: true
+    path: hah-practitioner.birthDate
+    default: $input()
+  - id: qualificationCode
+    definition: 資格（Qual-0001 醫師、Qual-0005 護理師）。
+    type: code
+    binding: practitioner-qualification-code
+    required: true
+    path: hah-practitioner.qualificationCode
+    default: $input()
+  - id: qualificationIssuerId
+    definition: 核發資格的機構 ID。
+    type: reference
+    reference: qualificationIssuer
+    required: false
+    path: hah-practitioner.qualificationIssuerId

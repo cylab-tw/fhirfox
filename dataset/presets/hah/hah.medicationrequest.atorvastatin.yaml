@@ -1,0 +1,8 @@
+id: hah.medicationrequest.atorvastatin
+resourceType: hah-medicationrequest
+summary: Atorvastatin 20 mg tablet，20 mg 口服 一天一次 睡前（血脂續用）。
+fields:
+  dosageText: 20 mg 口服 一天一次 睡前（血脂續用）
+  route: Route-0001
+  doseValue: 20
+  doseUnit: mg

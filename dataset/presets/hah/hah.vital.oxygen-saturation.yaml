@@ -1,0 +1,7 @@
+id: hah.vital.oxygen-saturation
+resourceType: hah-vital-signs
+summary: 在宅訪視血氧（VS-0012，LOINC 59408-5），數值由劇本 inputs.valueQuantity 給。
+fields:
+  code: VS-0012
+  valueQuantity: $input()
+  valueUnit: "%"

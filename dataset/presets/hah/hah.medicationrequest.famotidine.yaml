@@ -1,0 +1,8 @@
+id: hah.medicationrequest.famotidine
+resourceType: hah-medicationrequest
+summary: Famotidine 20 mg tablet，20 mg 口服 一天兩次 早晚飯後（保護胃）。
+fields:
+  dosageText: 20 mg 口服 一天兩次 早晚飯後（保護胃）
+  route: Route-0001
+  doseValue: 20
+  doseUnit: mg

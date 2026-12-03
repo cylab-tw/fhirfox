@@ -1,0 +1,7 @@
+id: hah.lab.hba1c
+resourceType: hah-observation-lab
+summary: 在宅抽血糖化血色素（Lab-0008，LOINC 4548-4），數值由劇本 inputs.valueQuantity 給。
+fields:
+  code: Lab-0008
+  valueQuantity: $input()
+  valueUnit: "%"

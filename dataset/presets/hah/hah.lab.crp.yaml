@@ -1,0 +1,7 @@
+id: hah.lab.crp
+resourceType: hah-observation-lab
+summary: 在宅抽血C-反應蛋白（Lab-0021，LOINC 1988-5），數值由劇本 inputs.valueQuantity 給。
+fields:
+  code: Lab-0021
+  valueQuantity: $input()
+  valueUnit: mg/dL
