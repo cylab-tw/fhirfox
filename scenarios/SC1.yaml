@@ -1,18 +1,13 @@
 id: SC1
 name: 初次訪視與收案
-summary: 在宅急症肺炎情境，涵蓋醫師到府初訪與收案，建立照護期、在宅住院與初訪診斷，驗證 EpisodeOfCare 與在宅住院 Encounter 的關聯。
+summary: 在宅急症肺炎案例，醫師到府初訪並收案，驗證 EpisodeOfCare 與在宅住院 Encounter 的關聯。
 details: |
-  此情境用於驗證在宅急症初次訪視與收案時，照護期、在宅住院與初訪紀錄的建立與串接。
+  此情境用於驗證在宅急症收案時，照護期、在宅住院與初訪紀錄的串接。
 
-  - 1 筆在宅急症照護期 EpisodeOfCare（acute-home）
-  - 1 筆在宅住院 Encounter（IMP）
-  - 1 次醫師到府初訪 Encounter（HH、in-person），partOf 指向在宅住院
-  - 5 筆初訪診斷 Condition：肺炎（主診斷），共病第二型糖尿病、高血壓、高脂血症、便秘；asserter 醫師診斷、recorder 護理師記錄
-  - 4 筆初訪生命徵象 Observation：體溫、心跳、呼吸、血氧
-  - 1 筆 ClinicalImpression
-
-  時間線（SC1～SC3 共用同一位病人、同一組醫療團隊）：
-  2026-03-10 09:00 醫師到府初訪 → 09:10 量生命徵象 → 09:40 診斷肺炎（合併糖尿病、高血壓、高脂血症、便秘） → 09:50 完成評估、決定收案（收案自初訪起算）
+  - 在宅急症照護期與在宅住院
+  - 醫師到府初訪，partOf 指向在宅住院
+  - 初訪診斷肺炎，合併糖尿病、高血壓等共病
+  - 包含初訪生命徵象與臨床評估
 level: 1
 scenarioType: inpatient
 # 病人、機構、醫事人員、照護期、在宅住院、初訪：SC1～SC3 要寫一模一樣的 inputs，

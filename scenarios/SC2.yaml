@@ -1,24 +1,14 @@
 id: SC2
 name: 持續訪視與治療
-summary: 在宅急症肺炎合併糖尿病案例，加入初訪與續訪的生命徵象、5 種藥的處方與給藥、呼吸道抽痰與 3 項抽血檢驗，驗證訪視 Encounter 與臨床資料的關聯。
+summary: 在宅急症肺炎案例，護理師到府續訪，加入生命徵象、用藥、抽痰與檢驗報告。
 details: |
-  此情境用於驗證在宅急症持續訪視期間，生理量測、處方給藥、在宅處置與檢驗報告的轉出。
+  此情境延續 SC1，用於驗證訪視期間臨床資料與訪視 Encounter 的關聯。
 
-  - 2 次到府訪視 Encounter（醫師初訪、護理師持續訪視），皆屬於同一在宅住院
-  - 2 筆 Condition（肺炎、第二型糖尿病，與 SC1 的前兩筆相同）
-  - 5 筆生命徵象 Observation：初訪量體溫、心跳、呼吸、血氧（與 SC1 相同），續訪再量體溫（比初訪改善）
-  - 5 筆 Medication 與 5 筆 MedicationRequest（醫師初訪開立）：
-    - 肺炎用藥：Amoxicillin（抗生素）、Acetaminophen（退燒，需要時用）、Acetylcysteine（化痰）
-    - 糖尿病續用：Metformin、Sitagliptin
-  - 3 筆 MedicationAdministration：初訪給第一劑 Amoxicillin；續訪給 Amoxicillin，抽血後再給 Metformin
-  - 1 筆呼吸道抽痰 Procedure（SNOMED CT 230040009）
-  - 3 筆檢驗 Observation：空腹血糖、白血球、CRP
-  - 2 筆 DiagnosticReport：空腹血糖報告、CBC 報告（白血球）
-
-  時間線（接續 SC1）：
-  2026-03-10 09:10 初訪量生命徵象 → 09:40 診斷 → 09:55 醫師開立 5 種藥 → 09:58 給第一劑 Amoxicillin
-  2026-03-11 09:00 護理師到府續訪 → 09:10 量體溫 → 09:20 給 Amoxicillin → 09:30 抽痰
-            → 09:40 抽血（3 項檢驗）→ 09:45 給 Metformin（抽血後才給）→ 10:10 報告發出
+  - 醫師初訪與護理師續訪
+  - 包含體溫、心跳、呼吸與血氧
+  - 開立抗生素、退燒、化痰與糖尿病用藥，並記錄給藥
+  - 到府呼吸道抽痰
+  - 加入空腹血糖、白血球與 CRP 檢驗報告
 level: 2
 scenarioType: inpatient
 # 病人、機構、醫事人員、照護期、在宅住院、初訪、診斷：inputs 與出現順序要跟 SC1、SC3 一模一樣。
