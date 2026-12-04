@@ -14,6 +14,26 @@ import type { ResolutionContext } from './context.js';
 import type { ResourceFieldProvenance } from './types.js';
 import type { ScenarioResourceDefinition } from '#/scenario/index.js';
 
+/** Narrows a resolved field value to the `{ zh, en }` bilingual literal shape. */
+function isBilingualText(value: unknown): value is { zh: string; en: string } {
+	return (
+		typeof value === 'object' &&
+		value !== null &&
+		!Array.isArray(value) &&
+		typeof (value as Record<string, unknown>).zh === 'string' &&
+		typeof (value as Record<string, unknown>).en === 'string'
+	);
+}
+
+/** Picks the field value in the requested language; passes through any other value unchanged. */
+function resolveBilingualText(value: unknown, locale: 'zh' | 'en'): unknown {
+	if (!isBilingualText(value)) {
+		return value;
+	}
+
+	return locale === 'en' ? value.en : value.zh;
+}
+
 /** Inputs needed to emit one scenario resource as source JSON. */
 export interface MaterializeInput {
 	resource: ScenarioResourceDefinition;
@@ -80,8 +100,9 @@ export function materializeResource(input: MaterializeInput): MaterializedResour
 		};
 
 		if (plan.value !== undefined) {
-			values[field] = evaluateValue(plan.value, fieldContext, registry);
-			if (isGeneratorExpression(plan.value)) {
+			const resolvedValue = resolveBilingualText(plan.value, input.context.options.locale);
+			values[field] = evaluateValue(resolvedValue, fieldContext, registry);
+			if (isGeneratorExpression(resolvedValue)) {
 				provenanceEntries.push(provenance(field, 'generator', plan.from));
 			}
 			continue;
@@ -92,7 +113,11 @@ export function materializeResource(input: MaterializeInput): MaterializedResour
 				const generatorInput = plan.input ? [plan.input] : [];
 				const generatedValue = evaluateGenerator(plan.default, generatorInput, fieldContext, registry);
 				if (generatedValue !== undefined) {
-					values[field] = generatedValue;
+					// $case() 之類的查表產生器可能回傳 { zh, en } 這種雙語文字
+					// （查表內容直接取自 preset/generator-rule 裡寫的值），跟
+					// plan.value 那邊一樣要在這裡依 locale 選一種，不能把整個
+					// 物件原封不動塞進欄位值。
+					values[field] = resolveBilingualText(generatedValue, input.context.options.locale);
 				}
 				provenanceEntries.push(provenance(field, 'generator', plan.from));
 			} else {

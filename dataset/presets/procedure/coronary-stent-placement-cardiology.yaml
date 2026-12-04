@@ -3,7 +3,9 @@ resourceType: procedure
 summary: "Proc-0025: 冠狀動脈支架置放術"
 fields:
   procedureCode: Proc-0025
-  procedureText: 冠狀動脈支架置放術
+  procedureText:
+    zh: 冠狀動脈支架置放術
+    en: Coronary artery stent placement
   bodySite: coronary-artery
   category: "387713003"
   performerFunction: Perf-0014

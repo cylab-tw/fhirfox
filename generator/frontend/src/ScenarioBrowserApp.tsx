@@ -7,6 +7,9 @@ import { formatSourceDocumentResources } from './lib/source-resource-display.js'
 
 import { getBundlePreviewResourceItemsWithDisplays, getSourcePreviewResourceItems } from './lib/resource-preview.js';
 import { getEmptyPreviewMessage, getPreviewHelperText } from './lib/preview-panel.js';
+import { filterScenarioResult } from './lib/scenario-result-filter.js';
+import { localizeScenario } from './lib/scenario-translations.js';
+import { useI18n } from './i18n.js';
 
 import { PreviewPanel } from './components/PreviewPanel.js';
 
@@ -25,21 +28,29 @@ import type {
 	ResourceJumpContext,
 	ResourceJumpScrollBehavior,
 	ResourceJumpTarget,
-	ScenarioRecord,
 	ViewContext,
 } from './types.js';
 
 const manifest = appManifest as AppManifest;
 const defaultBackendSeed = manifest.dataSource.kind === 'backend' ? (manifest.dataSource.defaultSeed ?? '1234') : null;
 
-interface ScenarioBrowserAppProps {
-	/** 只顯示符合條件的情境（例如 HAH 分頁只顯示 HAH- 開頭的情境）。請傳固定的函式，避免每次重繪都重新載入。 */
-	scenarioFilter?: (scenario: ScenarioRecord) => boolean;
-	/** 拿掉「來源資料／FHIR 輸出」切換，只顯示來源資料（跟 Plugathon 版一樣） */
-	hideOutputTabs?: boolean;
-}
-
-export default function ScenarioBrowserApp({ scenarioFilter, hideOutputTabs = false }: ScenarioBrowserAppProps = {}) {
+export default function ScenarioBrowserApp({
+	showFhirOutput = true,
+	allowedScenarioIds,
+	excludedScenarioIds,
+	groupScenariosByLevel = true,
+	excludedSourceResourceTypes,
+	excludedSourceReferenceFields,
+}: {
+	showFhirOutput?: boolean;
+	allowedScenarioIds?: readonly string[];
+	/** 不顯示的情境（例如 Pre-Connectathon 分頁拿掉 HAH 的 SC1～SC3） */
+	excludedScenarioIds?: readonly string[];
+	groupScenariosByLevel?: boolean;
+	excludedSourceResourceTypes?: readonly string[];
+	excludedSourceReferenceFields?: Readonly<Record<string, readonly string[]>>;
+}) {
+	const { locale, t } = useI18n();
 	const dataSource = useMemo(() => createScenarioBrowserDataSource(manifest), []);
 	const [routeState, setRouteState] = useState(() =>
 		getScenarioRouteState(
@@ -74,14 +85,34 @@ export default function ScenarioBrowserApp({ scenarioFilter, hideOutputTabs = fa
 		scenarioError,
 		bundleError,
 		setSelectedScenarioId,
-	} = useScenarioBrowser(dataSource, routeState.scenarioId, scenarioSeed, activeTab === 'fhir', scenarioFilter);
+	} = useScenarioBrowser(
+		dataSource,
+		routeState.scenarioId,
+		scenarioSeed,
+		showFhirOutput && activeTab === 'fhir',
+		allowedScenarioIds,
+		locale === 'en' ? 'en' : 'zh',
+		excludedScenarioIds,
+	);
+	const localizedScenarios = useMemo(
+		() => scenarios.map((scenario) => localizeScenario(scenario, locale)),
+		[locale, scenarios],
+	);
+	const localizedSelectedScenario = useMemo(
+		() => (selectedScenario ? localizeScenario(selectedScenario, locale) : null),
+		[locale, selectedScenario],
+	);
+	const visibleScenarioResult = useMemo(
+		() => filterScenarioResult(selectedScenarioResult, excludedSourceResourceTypes, excludedSourceReferenceFields),
+		[selectedScenarioResult, excludedSourceResourceTypes, excludedSourceReferenceFields],
+	);
 	const sourcePreviewResources = useMemo(
-		() => getSourcePreviewResourceItems(selectedScenarioResult, sourceCodeDisplayMap),
-		[selectedScenarioResult, sourceCodeDisplayMap],
+		() => getSourcePreviewResourceItems(visibleScenarioResult, sourceCodeDisplayMap, locale),
+		[visibleScenarioResult, sourceCodeDisplayMap, locale],
 	);
 	const bundlePreviewResources = useMemo(
-		() => getBundlePreviewResourceItemsWithDisplays(selectedBundle, sourceCodeDisplayMap),
-		[selectedBundle, sourceCodeDisplayMap],
+		() => getBundlePreviewResourceItemsWithDisplays(selectedBundle, sourceCodeDisplayMap, locale),
+		[selectedBundle, sourceCodeDisplayMap, locale],
 	);
 	const isSourceTab = activeTab === 'simplified';
 	const previewMode = isSourceTab ? sourcePreviewMode : bundlePreviewMode;
@@ -93,13 +124,13 @@ export default function ScenarioBrowserApp({ scenarioFilter, hideOutputTabs = fa
 
 	const previewResources = isSourceTab ? sourcePreviewResources : bundlePreviewResources;
 	const previewOutput = isSourceTab
-		? selectedScenarioResult?.resources
-			? formatSourceDocumentResources(selectedScenarioResult.resources)
+		? visibleScenarioResult?.resources
+			? formatSourceDocumentResources(visibleScenarioResult.resources)
 			: undefined
 		: selectedBundle;
 	const previewDocsEnabled = isSourceTab;
-	const previewHelperText = getPreviewHelperText(activeTab, previewMode);
-	const emptyPreviewMessage = getEmptyPreviewMessage(activeTab, previewMode);
+	const previewHelperText = getPreviewHelperText(activeTab, previewMode, locale);
+	const emptyPreviewMessage = getEmptyPreviewMessage(activeTab, previewMode, locale);
 	const canJumpToResource = isResourceMode;
 	const resourceJumpScrollBehavior: ResourceJumpScrollBehavior =
 		resourceJumpContextRef.current?.activeTab === activeTab &&
@@ -110,22 +141,25 @@ export default function ScenarioBrowserApp({ scenarioFilter, hideOutputTabs = fa
 	const compactMeta = useMemo(
 		() =>
 			[
-				selectedScenarioResult ? `${selectedScenarioResult.meta.totalResources} source resources` : null,
-				selectedBundle ? `${selectedBundle.entry.length} FHIR entries` : null,
-				scenarioSeed ? `seed ${scenarioSeed}` : null,
-				selectedScenarioResult?.warnings?.length ? `${selectedScenarioResult.warnings.length} warnings` : null,
+				visibleScenarioResult ? t('sourceResources', { count: visibleScenarioResult.meta.totalResources }) : null,
+				showFhirOutput && selectedBundle ? t('fhirEntries', { count: selectedBundle.entry.length }) : null,
+				scenarioSeed ? t('seedMeta', { seed: scenarioSeed }) : null,
+				visibleScenarioResult?.warnings?.length
+					? t('warningCount', { count: visibleScenarioResult.warnings.length })
+					: null,
 			].filter((item): item is string => item !== null),
-		[selectedBundle, selectedScenarioResult, scenarioSeed],
+		[selectedBundle, scenarioSeed, showFhirOutput, t, visibleScenarioResult],
 	);
 	const scenarioPanelProps = {
 		levelDefinitions,
-		scenarios,
+		scenarios: localizedScenarios,
 		selectedScenarioId,
-		selectedScenario,
-		selectedScenarioResult,
+		selectedScenario: localizedSelectedScenario,
+		selectedScenarioResult: visibleScenarioResult,
 		sourceFieldDocs,
 		scenarioSeed,
 		seedEditable: manifest.dataSource.kind === 'backend',
+		groupScenariosByLevel,
 		onScenarioChange: handleScenarioChange,
 		onScenarioSeedChange: handleScenarioSeedChange,
 		onResourceTypeSelect: handleSourceResourceJump,
@@ -133,11 +167,11 @@ export default function ScenarioBrowserApp({ scenarioFilter, hideOutputTabs = fa
 		activeResourceType: isResourceMode ? activeResourceType : null,
 	};
 	const previewPanelProps = {
-		scenarioId: selectedScenario?.id,
-		scenarioName: selectedScenario?.displayName,
+		scenarioId: localizedSelectedScenario?.id,
+		scenarioName: localizedSelectedScenario?.displayName,
 		activeTab,
 		onTabChange: handleTabChange,
-		showOutputTabs: !hideOutputTabs,
+		showFhirOutput,
 		previewMode,
 		onPreviewModeChange: handlePreviewModeChange,
 		helperText: previewHelperText,
@@ -332,10 +366,7 @@ export default function ScenarioBrowserApp({ scenarioFilter, hideOutputTabs = fa
 		<div className="min-h-full bg-[#f5f7fb] text-slate-800 antialiased xl:h-full xl:overflow-hidden">
 			<main className="mx-auto flex min-h-full max-w-[1680px] flex-col gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-5 lg:px-8 xl:h-full xl:min-h-0">
 				{scenarioSource === 'missing' ? (
-					<StatusCard
-						title="No authored scenarios found"
-						message="No authored scenarios are currently available from the configured data source."
-					/>
+					<StatusCard title={t('noAuthoredScenarios')} message={t('noAuthoredScenariosMessage')} />
 				) : null}
 
 				<section className="flex flex-1 flex-col gap-3 sm:gap-4 xl:hidden">

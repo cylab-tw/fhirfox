@@ -12,6 +12,10 @@ import type {
 } from './types.js';
 import type { ScenarioBrowserDataSource, ScenarioLoadOptions } from './data-source.js';
 
+function resolveLocale(options?: ScenarioLoadOptions): 'zh' | 'en' {
+	return options?.locale === 'en' ? 'en' : 'zh';
+}
+
 export class GeneratedAssetScenarioBrowserDataSource implements ScenarioBrowserDataSource {
 	private readonly cache = new Map<string, Promise<unknown>>();
 
@@ -29,17 +33,19 @@ export class GeneratedAssetScenarioBrowserDataSource implements ScenarioBrowserD
 		return this.readJson(this.config.sourceCodeDisplayMapUrl);
 	}
 
-	loadScenario(scenarioId: string, _options?: ScenarioLoadOptions): Promise<ScenarioResultRecord> {
+	loadScenario(scenarioId: string, options?: ScenarioLoadOptions): Promise<ScenarioResultRecord> {
+		const locale = resolveLocale(options);
 		return Promise.all([
-			this.readJson<ScenarioResultRecord>(this.toScenarioAssetUrl(scenarioId, 'source.json')),
-			this.readJson<ScenarioResourceMappingRecord>(this.toScenarioAssetUrl(scenarioId, 'mapping.json')),
+			this.readJson<ScenarioResultRecord>(this.toScenarioAssetUrl(scenarioId, 'source.json', locale)),
+			this.readJson<ScenarioResourceMappingRecord>(this.toScenarioAssetUrl(scenarioId, 'mapping.json', 'zh')),
 		]).then(([result, mapping]) => attachScenarioResourceMapping(hydrateScenarioResultResourceTypes(result), mapping));
 	}
 
-	loadFhirBundle(scenarioId: string, _options?: ScenarioLoadOptions): Promise<FhirBundleRecord> {
+	loadFhirBundle(scenarioId: string, options?: ScenarioLoadOptions): Promise<FhirBundleRecord> {
+		const locale = resolveLocale(options);
 		return Promise.all([
-			this.readJson<FhirBundleRecord>(this.toScenarioAssetUrl(scenarioId, 'bundle.json')),
-			this.readJson<ScenarioResourceMappingRecord>(this.toScenarioAssetUrl(scenarioId, 'mapping.json')),
+			this.readJson<FhirBundleRecord>(this.toScenarioAssetUrl(scenarioId, 'bundle.json', locale)),
+			this.readJson<ScenarioResourceMappingRecord>(this.toScenarioAssetUrl(scenarioId, 'mapping.json', 'zh')),
 		]).then(([bundle, mapping]) => attachScenarioResourceMapping(bundle, mapping));
 	}
 
@@ -62,7 +68,11 @@ export class GeneratedAssetScenarioBrowserDataSource implements ScenarioBrowserD
 		return request;
 	}
 
-	private toScenarioAssetUrl(scenarioId: string, filename: 'source.json' | 'bundle.json' | 'mapping.json'): string {
-		return `${this.config.scenarioAssetBaseUrl}/${encodeURIComponent(scenarioId)}/${filename}`;
+	private toScenarioAssetUrl(
+		scenarioId: string,
+		filename: 'source.json' | 'bundle.json' | 'mapping.json',
+		locale: 'zh' | 'en',
+	): string {
+		return `${this.config.scenarioAssetBaseUrl[locale]}/${encodeURIComponent(scenarioId)}/${filename}`;
 	}
 }

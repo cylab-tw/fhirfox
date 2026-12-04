@@ -3,7 +3,11 @@ resourceType: condition
 summary: "Cond-0018: 高血壓追蹤"
 fields:
   conditionCode: Cond-0018
-  conditionText: 高血壓追蹤
+  conditionText:
+    zh: 高血壓追蹤
+    en: Hypertension follow-up
   category: problem-list-item
   severity: "6736007"
-  note: 血壓偏高，持續門診追蹤。
+  note:
+    zh: 血壓偏高，持續門診追蹤。
+    en: Elevated blood pressure; ongoing outpatient follow-up.

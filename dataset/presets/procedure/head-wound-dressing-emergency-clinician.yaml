@@ -3,7 +3,9 @@ resourceType: procedure
 summary: "Proc-0030: 頭部傷口換藥"
 fields:
   procedureCode: Proc-0030
-  procedureText: 頭部傷口換藥
+  procedureText:
+    zh: 頭部傷口換藥
+    en: Head wound dressing change
   bodySite: head
   category: "387713003"
   performerFunction: Perf-0007

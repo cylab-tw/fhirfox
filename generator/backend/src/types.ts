@@ -19,7 +19,12 @@ export interface SourceFieldDocRecord {
 	reference?: string | string[];
 }
 
-export type SourceCodeDisplayMap = Record<string, string>;
+export interface SourceCodeDisplayEntry {
+	zh: string;
+	en: string;
+}
+
+export type SourceCodeDisplayMap = Record<string, SourceCodeDisplayEntry>;
 
 export interface ScenarioRecord {
 	id: string;

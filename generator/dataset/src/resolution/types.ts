@@ -12,6 +12,8 @@ export interface ResolveScenarioOptions {
 	includeExplanation?: boolean;
 	/** Code mappings available to generators such as `$random({ binding })`. */
 	codeMappings?: CodeMappingDefinition[];
+	/** Language used to resolve bilingual preset field values (`{ zh, en }`). Defaults to `zh`. */
+	locale?: 'zh' | 'en';
 }
 
 /** Metadata copied from the scenario plus resolution run statistics. */

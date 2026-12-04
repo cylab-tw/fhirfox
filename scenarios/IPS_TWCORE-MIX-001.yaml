@@ -16,6 +16,8 @@ resources:
     inputs:
       birthDate:
         gt: 18
+    with:
+      - patient.name-usa
     as:
       - subject
   - alias: encounter.atrial-fibrillation-followup-visit-initial

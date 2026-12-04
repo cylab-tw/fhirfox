@@ -3,7 +3,11 @@ resourceType: condition
 summary: "Cond-0040: 腰痛"
 fields:
   conditionCode: Cond-0040
-  conditionText: 腰痛
+  conditionText:
+    zh: 腰痛
+    en: Low back pain
   category: encounter-diagnosis
   severity: "6736007"
-  note: 主訴腰痛一週，久坐後加劇。
+  note:
+    zh: 主訴腰痛一週，久坐後加劇。
+    en: Reports low back pain for one week, worsened by prolonged sitting.

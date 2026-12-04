@@ -8,6 +8,7 @@ import type {
 	SourceCodeDisplayMap,
 	SourceResourceRecord,
 } from '../types.js';
+import type { Locale } from '../i18n.js';
 
 type PreviewResourceDescriptor<TResource> = {
 	resource: TResource;
@@ -27,6 +28,7 @@ const BUNDLE_SOURCE_FIELD_ALIASES: Record<string, string> = {
 export function getSourcePreviewResourceItems(
 	scenarioResult: ScenarioResultRecord | null,
 	sourceCodeDisplayMap: SourceCodeDisplayMap = {},
+	locale: Locale = 'zh-TW',
 ): PreviewResourceItem[] {
 	if (!scenarioResult) {
 		return [];
@@ -44,7 +46,7 @@ export function getSourcePreviewResourceItems(
 				resourceType,
 				id,
 				sourceKey: orderedSourceKeys[resourceIndex] ?? `${resourceType.toLowerCase()}/${id}`,
-				subtitle: getSourceResourceSubtitle(resourceType, resource, sourceCodeDisplayMap),
+				subtitle: getSourceResourceSubtitle(resourceType, resource, sourceCodeDisplayMap, locale),
 			};
 		}),
 		'source',
@@ -58,6 +60,7 @@ export function getBundlePreviewResourceItems(bundle: FhirBundleRecord | null): 
 export function getBundlePreviewResourceItemsWithDisplays(
 	bundle: FhirBundleRecord | null,
 	sourceCodeDisplayMap: SourceCodeDisplayMap = {},
+	locale: Locale = 'zh-TW',
 ): PreviewResourceItem[] {
 	if (!bundle) {
 		return [];
@@ -80,7 +83,7 @@ export function getBundlePreviewResourceItemsWithDisplays(
 					resourceType,
 					id,
 					sourceKey,
-					subtitle: getBundleResourceSubtitle(resourceType, resource, sourceCodeDisplayMap),
+					subtitle: getBundleResourceSubtitle(resourceType, resource, sourceCodeDisplayMap, locale),
 				};
 			})
 			.sort(
@@ -96,12 +99,13 @@ function getSourceResourceSubtitle(
 	resourceType: string,
 	resource: SourceResourceRecord,
 	sourceCodeDisplayMap: SourceCodeDisplayMap,
+	locale: Locale,
 ): string | undefined {
 	switch (resourceType.toLowerCase()) {
 		case 'patient':
 			return joinParts([
 				readString(resource.name),
-				readSourceDisplay(resourceType, 'gender', resource.gender, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'gender', resource.gender, sourceCodeDisplayMap, locale),
 				readString(resource.birthday),
 			]);
 		case 'organization':
@@ -110,59 +114,59 @@ function getSourceResourceSubtitle(
 			return readString(resource.name);
 		case 'practitionerrole':
 			return joinParts([
-				readSourceDisplay(resourceType, 'roleCode', resource.roleCode, sourceCodeDisplayMap),
-				readSourceDisplay(resourceType, 'specialtyCode', resource.specialtyCode, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'roleCode', resource.roleCode, sourceCodeDisplayMap, locale),
+				readSourceDisplay(resourceType, 'specialtyCode', resource.specialtyCode, sourceCodeDisplayMap, locale),
 			]);
 		case 'encounter':
 			return joinParts([
-				readSourceDisplay(resourceType, 'serviceType', resource.serviceType, sourceCodeDisplayMap),
-				readSourceDisplay(resourceType, 'class', resource.class, sourceCodeDisplayMap),
-				readSourceDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'serviceType', resource.serviceType, sourceCodeDisplayMap, locale),
+				readSourceDisplay(resourceType, 'class', resource.class, sourceCodeDisplayMap, locale),
+				readSourceDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
 		case 'condition':
 			return joinParts([
 				readString(resource.conditionText),
-				readSourceDisplay(resourceType, 'conditionCode', resource.conditionCode, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'conditionCode', resource.conditionCode, sourceCodeDisplayMap, locale),
 			]);
 		case 'procedure':
 			return joinParts([
 				readString(resource.procedureText),
-				readSourceDisplay(resourceType, 'procedureCode', resource.procedureCode, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'procedureCode', resource.procedureCode, sourceCodeDisplayMap, locale),
 			]);
 		case 'diagnosticreport':
 			return joinParts([
-				readSourceDisplay(resourceType, 'reportCode', resource.reportCode, sourceCodeDisplayMap),
-				readSourceDisplay(resourceType, 'categoryCode', resource.categoryCode, sourceCodeDisplayMap),
-				readSourceDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'reportCode', resource.reportCode, sourceCodeDisplayMap, locale),
+				readSourceDisplay(resourceType, 'categoryCode', resource.categoryCode, sourceCodeDisplayMap, locale),
+				readSourceDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
 		case 'imagingstudy':
 			return joinParts([
 				readString(resource.studyDescription),
-				readSourceDisplay(resourceType, 'modalityCode', resource.modalityCode, sourceCodeDisplayMap),
-				readSourceDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'modalityCode', resource.modalityCode, sourceCodeDisplayMap, locale),
+				readSourceDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
 		case 'medication':
 			return joinParts([
 				readString(resource.display),
-				readSourceDisplay(resourceType, 'code', resource.code, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'code', resource.code, sourceCodeDisplayMap, locale),
 			]);
 		case 'medicationrequest':
 			return joinParts([
 				readString(resource.dosageText),
-				readMedicationDose(resource.doseValue, resource.doseCode, resourceType, sourceCodeDisplayMap),
-				readSourceDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap),
+				readMedicationDose(resource.doseValue, resource.doseCode, resourceType, sourceCodeDisplayMap, locale),
+				readSourceDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
 		case 'observation':
 		case 'observation-laboratory-result':
 		case 'observation-vital-signs':
 			return joinParts([
-				readSourceDisplay(resourceType, 'observationCode', resource.observationCode, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'observationCode', resource.observationCode, sourceCodeDisplayMap, locale),
 				readString(resource.valueQuantity),
 			]);
 		case 'allergyintolerance':
 			return joinParts([
-				readSourceDisplay(resourceType, 'allergyCode', resource.allergyCode, sourceCodeDisplayMap),
-				readSourceDisplay(resourceType, 'criticality', resource.criticality, sourceCodeDisplayMap),
+				readSourceDisplay(resourceType, 'allergyCode', resource.allergyCode, sourceCodeDisplayMap, locale),
+				readSourceDisplay(resourceType, 'criticality', resource.criticality, sourceCodeDisplayMap, locale),
 			]);
 		default:
 			return readString(resource.name) ?? readString(resource.type) ?? undefined;
@@ -173,12 +177,13 @@ function getBundleResourceSubtitle(
 	resourceType: string,
 	resource: Record<string, unknown>,
 	sourceCodeDisplayMap: SourceCodeDisplayMap,
+	locale: Locale,
 ): string | undefined {
 	switch (resourceType) {
 		case 'Patient':
 			return joinParts([
 				readHumanName(resource.name),
-				readBundleDisplay(resourceType, 'gender', resource.gender, sourceCodeDisplayMap),
+				readBundleDisplay(resourceType, 'gender', resource.gender, sourceCodeDisplayMap, locale),
 				readString(resource.birthDate),
 			]);
 		case 'Organization':
@@ -191,40 +196,40 @@ function getBundleResourceSubtitle(
 			return joinParts([
 				readCodeableConceptText(resource.serviceType),
 				readCodingText(resource.class),
-				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap),
+				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
 		case 'Condition':
 			return joinParts([readCodeableConceptText(resource.code), readCodeableConceptText(resource.severity)]);
 		case 'Procedure':
 			return joinParts([
 				readCodeableConceptText(resource.code),
-				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap),
+				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
 		case 'DiagnosticReport':
 			return joinParts([
 				readCodeableConceptText(resource.code),
 				readCodeableConceptText(resource.category),
-				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap),
+				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
 		case 'ImagingStudy':
 			return joinParts([
 				readString(resource.description),
 				readCodeableConceptText(resource.modality),
-				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap),
+				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
 		case 'Medication':
 			return readCodeableConceptText(resource.code);
 		case 'MedicationRequest':
 			return joinParts([
 				readDosageInstructionText(resource.dosageInstruction),
-				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap),
+				readBundleDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
 		case 'Observation':
 			return joinParts([readCodeableConceptText(resource.code), readObservationValue(resource.valueQuantity)]);
 		case 'AllergyIntolerance':
 			return joinParts([
 				readCodeableConceptText(resource.code),
-				readBundleDisplay(resourceType, 'criticality', resource.criticality, sourceCodeDisplayMap),
+				readBundleDisplay(resourceType, 'criticality', resource.criticality, sourceCodeDisplayMap, locale),
 			]);
 		default:
 			return (
@@ -238,8 +243,9 @@ function readSourceDisplay(
 	fieldName: string,
 	value: unknown,
 	sourceCodeDisplayMap: SourceCodeDisplayMap,
+	locale: Locale,
 ): string | undefined {
-	return readMappedDisplay(resourceType, fieldName, value, sourceCodeDisplayMap);
+	return readMappedDisplay(resourceType, fieldName, value, sourceCodeDisplayMap, locale);
 }
 
 function readBundleDisplay(
@@ -247,12 +253,14 @@ function readBundleDisplay(
 	fieldName: string,
 	value: unknown,
 	sourceCodeDisplayMap: SourceCodeDisplayMap,
+	locale: Locale,
 ): string | undefined {
 	return readMappedDisplay(
 		resourceType,
 		getBundleSourceFieldName(resourceType, fieldName),
 		value,
 		sourceCodeDisplayMap,
+		locale,
 	);
 }
 
@@ -265,6 +273,7 @@ function readMappedDisplay(
 	fieldName: string,
 	value: unknown,
 	sourceCodeDisplayMap: SourceCodeDisplayMap,
+	locale: Locale,
 ): string | undefined {
 	const rawValue = readString(value);
 
@@ -272,7 +281,10 @@ function readMappedDisplay(
 		return undefined;
 	}
 
-	return sourceCodeDisplayMap[`${resourceType.toLowerCase()}.${fieldName}:${rawValue}`] ?? rawValue;
+	const entry = sourceCodeDisplayMap[`${resourceType.toLowerCase()}.${fieldName}:${rawValue}`];
+	const localizedValue = entry ? (locale === 'en' ? entry.en : entry.zh) : undefined;
+
+	return localizedValue || rawValue;
 }
 
 function readMedicationDose(
@@ -280,9 +292,10 @@ function readMedicationDose(
 	doseCode: unknown,
 	resourceType: string,
 	sourceCodeDisplayMap: SourceCodeDisplayMap,
+	locale: Locale,
 ): string | undefined {
 	const value = readString(doseValue) ?? (typeof doseValue === 'number' ? String(doseValue) : undefined);
-	const unit = readSourceDisplay(resourceType, 'doseCode', doseCode, sourceCodeDisplayMap);
+	const unit = readSourceDisplay(resourceType, 'doseCode', doseCode, sourceCodeDisplayMap, locale);
 	if (value && unit) {
 		return `${value} ${unit}`;
 	}

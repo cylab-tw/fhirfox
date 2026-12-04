@@ -1,0 +1,6 @@
+id: patient.name-japan
+resourceType: patient
+summary: 覆寫病人姓名為日本漢字姓名（僅用於跨國範例展示）。
+fields:
+  name: 田中陽子
+  address: 日本東京都新宿区西新宿2丁目8番1号

@@ -216,6 +216,47 @@ const EXPECTED_SCENARIO_COUNTS: Record<string, Record<string, number>> = {
 		"medicationrequest": 1,
 		"medication": 1
 	},
+	"SC1": {
+		"hah-patient": 1,
+		"hah-organization": 1,
+		"hah-practitioner": 2,
+		"hah-practitionerrole": 2,
+		"hah-episodeofcare": 1,
+		"hah-admission-encounter": 1,
+		"hah-visit-encounter": 1,
+		"hah-condition": 5,
+		"hah-vital-signs": 4,
+		"hah-clinicalimpression": 1
+	},
+	"SC2": {
+		"hah-patient": 1,
+		"hah-organization": 1,
+		"hah-practitioner": 2,
+		"hah-practitionerrole": 2,
+		"hah-episodeofcare": 1,
+		"hah-admission-encounter": 1,
+		"hah-visit-encounter": 2,
+		"hah-condition": 2,
+		"hah-vital-signs": 5,
+		"hah-medication": 5,
+		"hah-medicationrequest": 5,
+		"hah-medicationadministration": 3,
+		"hah-procedure": 1,
+		"hah-observation-lab": 3,
+		"hah-diagnosticreport": 2
+	},
+	"SC3": {
+		"hah-patient": 1,
+		"hah-organization": 1,
+		"hah-practitioner": 2,
+		"hah-practitionerrole": 2,
+		"hah-episodeofcare": 1,
+		"hah-admission-encounter": 1,
+		"hah-visit-encounter": 2,
+		"hah-careplan": 2,
+		"hah-visit-task": 2,
+		"hah-communication": 2
+	},
 	"TWCORE-OPD-009": {
 		"patient": 1,
 		"organization": 1,

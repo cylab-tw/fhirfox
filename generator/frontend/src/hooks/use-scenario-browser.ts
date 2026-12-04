@@ -36,8 +36,12 @@ export function useScenarioBrowser(
 	preferredScenarioId?: string | null,
 	preferredScenarioSeed?: string | null,
 	loadBundle?: boolean,
-	scenarioFilter?: (scenario: ScenarioRecord) => boolean,
+	allowedScenarioIds?: readonly string[],
+	locale: 'zh' | 'en' = 'zh',
+	excludedScenarioIds?: readonly string[],
 ): ScenarioBrowserState {
+	const allowedScenarioIdsKey = allowedScenarioIds?.join('\u0000');
+	const excludedScenarioIdsKey = excludedScenarioIds?.join('\u0000');
 	const [scenarios, setScenarios] = useState<ScenarioRecord[]>([]);
 	const [scenarioSource, setScenarioSource] = useState<'authored' | 'backend' | 'missing'>('missing');
 	const [levelDefinitions, setLevelDefinitions] = useState<ScenarioLevelDefinition[]>([]);
@@ -73,11 +77,17 @@ export function useScenarioBrowser(
 					return;
 				}
 
-				const visibleScenarios = scenarioFilter ? index.scenarios.filter(scenarioFilter) : index.scenarios;
-				setScenarios(visibleScenarios);
+				const allowedScenarios = allowedScenarioIdsKey
+					? index.scenarios.filter((scenario) => allowedScenarioIdsKey.split('\u0000').includes(scenario.id))
+					: index.scenarios;
+				const availableScenarios = excludedScenarioIdsKey
+					? allowedScenarios.filter((scenario) => !excludedScenarioIdsKey.split('\u0000').includes(scenario.id))
+					: allowedScenarios;
+
+				setScenarios(availableScenarios);
 				setScenarioSource(index.scenarioSource);
 				setLevelDefinitions(index.levelDefinitions);
-				setSelectedScenarioId(resolveScenarioId(visibleScenarios, preferredScenarioId));
+				setSelectedScenarioId(resolveScenarioId(availableScenarios, preferredScenarioId));
 				setScenariosLoading(false);
 			} catch (loadError) {
 				if (!cancelled) {
@@ -92,7 +102,7 @@ export function useScenarioBrowser(
 		return () => {
 			cancelled = true;
 		};
-	}, [dataSource, scenarioFilter]);
+	}, [allowedScenarioIdsKey, excludedScenarioIdsKey, dataSource]);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -180,6 +190,7 @@ export function useScenarioBrowser(
 			try {
 				const scenarioResult = await dataSource.loadScenario(selectedScenarioId, {
 					seed: preferredScenarioSeed,
+					locale,
 				});
 
 				if (cancelled) {
@@ -204,7 +215,7 @@ export function useScenarioBrowser(
 		return () => {
 			cancelled = true;
 		};
-	}, [dataSource, preferredScenarioSeed, selectedScenarioId]);
+	}, [dataSource, preferredScenarioSeed, selectedScenarioId, locale]);
 
 	useEffect(() => {
 		if (!selectedScenarioId || !loadBundle) {
@@ -219,6 +230,7 @@ export function useScenarioBrowser(
 			try {
 				const bundle = await dataSource.loadFhirBundle(selectedScenarioId, {
 					seed: preferredScenarioSeed,
+					locale,
 				});
 
 				if (cancelled) {
@@ -241,7 +253,7 @@ export function useScenarioBrowser(
 		return () => {
 			cancelled = true;
 		};
-	}, [dataSource, preferredScenarioSeed, selectedScenarioId, loadBundle]);
+	}, [dataSource, preferredScenarioSeed, selectedScenarioId, loadBundle, locale]);
 
 	return {
 		scenarioSource,

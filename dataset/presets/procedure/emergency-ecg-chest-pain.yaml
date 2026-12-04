@@ -3,6 +3,8 @@ resourceType: procedure
 summary: "Proc-0016: 急診心電圖檢查"
 fields:
   procedureCode: Proc-0016
-  procedureText: 急診心電圖檢查
+  procedureText:
+    zh: 急診心電圖檢查
+    en: Emergency ECG examination
   performerFunction: Perf-0001
   reasonCode: Cond-0023

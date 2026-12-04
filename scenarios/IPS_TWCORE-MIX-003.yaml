@@ -17,6 +17,8 @@ resources:
     inputs:
       birthDate:
         gt: 18
+    with:
+      - patient.name-latin-america
     as:
       - subject
   - alias: encounter.coronary-artery-disease-stent-visit-initial

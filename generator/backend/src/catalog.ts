@@ -273,9 +273,12 @@ function buildSourceCodeDisplayMap(rows: Awaited<ReturnType<typeof loadConverter
 	const displayMap: SourceCodeDisplayMap = {};
 
 	for (const row of rows.codeMappings) {
-		const displayValue = row.displayZhTw ?? row.targetDisplay;
+		// 英文介面要用 target_display，中文介面才用 display_zh_tw——兩者各自
+		// 缺值時互相 fallback，避免某個 mapping 只填了一種語言就整個不顯示。
+		const zh = row.displayZhTw ?? row.targetDisplay;
+		const en = row.targetDisplay ?? row.displayZhTw;
 
-		if (!displayValue) {
+		if (!zh && !en) {
 			continue;
 		}
 
@@ -284,7 +287,7 @@ function buildSourceCodeDisplayMap(rows: Awaited<ReturnType<typeof loadConverter
 				continue;
 			}
 
-			displayMap[`${fieldPath}:${row.sourceCode}`] = displayValue;
+			displayMap[`${fieldPath}:${row.sourceCode}`] = { zh: zh ?? en ?? '', en: en ?? zh ?? '' };
 		}
 	}
 

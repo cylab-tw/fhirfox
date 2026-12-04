@@ -66,6 +66,12 @@ export async function buildGeneratedAssets(
 	assets.set(`${DATA_BASE_URL}/source-field-docs.json`, JSON.stringify(sourceFieldDocs));
 	assets.set(`${DATA_BASE_URL}/source-code-displays.json`, JSON.stringify(sourceCodeDisplayMap));
 
+	// 每個情境各產生中文、英文兩份 source/bundle——condition.conditionText 這類
+	// 自由文字是「建置時」寫進資料本身的，不是渲染時才決定的顯示字串，所以沒辦法
+	// 像 sourceCodeDisplayMap 那樣用單一份資料配渲染期的語言切換；mapping.json
+	// 只跟資源順序/交叉參照有關，跟文字語言無關，兩種語言共用同一份，不重複產生。
+	const LOCALES = ['zh', 'en'] as const;
+
 	if (scenarios.length > 0) {
 		const provider = createInMemoryDatasetProvider({
 			resourceTypeDefinitions,
@@ -76,12 +82,23 @@ export async function buildGeneratedAssets(
 		ruleSet.sourceFieldOrder = sourceFieldOrder;
 
 		for (const scenario of scenarios) {
-			const sourceResult = await buildScenarioSourceResult(provider, scenario, ruleSet, seed);
-			const { bundle, mapping } = buildScenarioBundle(sourceResult, ruleSet, igName, igVersion);
 			const encodedScenarioId = encodeURIComponent(scenario.id);
-			assets.set(`${DATA_BASE_URL}/scenarios/${encodedScenarioId}/source.json`, JSON.stringify(sourceResult));
-			assets.set(`${DATA_BASE_URL}/scenarios/${encodedScenarioId}/bundle.json`, JSON.stringify(bundle));
-			assets.set(`${DATA_BASE_URL}/scenarios/${encodedScenarioId}/mapping.json`, JSON.stringify(mapping));
+			let mappingWritten = false;
+
+			for (const locale of LOCALES) {
+				const sourceResult = await buildScenarioSourceResult(provider, scenario, ruleSet, seed, locale);
+				const { bundle, mapping } = buildScenarioBundle(sourceResult, ruleSet, igName, igVersion);
+				assets.set(`${DATA_BASE_URL}/${locale}/scenarios/${encodedScenarioId}/source.json`, JSON.stringify(sourceResult));
+				assets.set(`${DATA_BASE_URL}/${locale}/scenarios/${encodedScenarioId}/bundle.json`, JSON.stringify(bundle));
+
+				if (!mappingWritten) {
+					// data source 一律用 zh base 讀 mapping.json（見
+					// generated-asset-data-source.ts 的 toScenarioAssetUrl），
+					// 這裡要跟那邊的路徑對上。
+					assets.set(`${DATA_BASE_URL}/zh/scenarios/${encodedScenarioId}/mapping.json`, JSON.stringify(mapping));
+					mappingWritten = true;
+				}
+			}
 		}
 	}
 
@@ -93,25 +110,33 @@ export async function buildGeneratedAssets(
 				scenarioIndexUrl: toPublicUrl(appBaseUrl, `${DATA_BASE_URL}/scenario-index.json`),
 				sourceFieldDocsUrl: toPublicUrl(appBaseUrl, `${DATA_BASE_URL}/source-field-docs.json`),
 				sourceCodeDisplayMapUrl: toPublicUrl(appBaseUrl, `${DATA_BASE_URL}/source-code-displays.json`),
-				scenarioAssetBaseUrl: toPublicUrl(appBaseUrl, `${DATA_BASE_URL}/scenarios`),
+				scenarioAssetBaseUrl: {
+					zh: toPublicUrl(appBaseUrl, `${DATA_BASE_URL}/zh/scenarios`),
+					en: toPublicUrl(appBaseUrl, `${DATA_BASE_URL}/en/scenarios`),
+				},
 			},
 		},
 		assets,
 	};
 }
 
-function buildSourceCodeDisplayMap(ruleSetRows: Awaited<ReturnType<typeof loadConverterRows>>): Record<string, string> {
+function buildSourceCodeDisplayMap(
+	ruleSetRows: Awaited<ReturnType<typeof loadConverterRows>>,
+): Record<string, { zh: string; en: string }> {
 	const mappingKeyByField = new Map(
 		ruleSetRows.generatorRules.flatMap((row) =>
 			row.transformKind === 'code_map' && row.mappingKey ? [[row.path.toLowerCase(), row.mappingKey] as const] : [],
 		),
 	);
-	const displayMap: Record<string, string> = {};
+	const displayMap: Record<string, { zh: string; en: string }> = {};
 
 	for (const row of ruleSetRows.codeMappings) {
-		const displayValue = row.displayZhTw ?? row.targetDisplay;
+		// 英文介面要用 target_display，中文介面才用 display_zh_tw——兩者各自
+		// 缺值時互相 fallback，避免某個 mapping 只填了一種語言就整個不顯示。
+		const zh = row.displayZhTw ?? row.targetDisplay;
+		const en = row.targetDisplay ?? row.displayZhTw;
 
-		if (!displayValue) {
+		if (!zh && !en) {
 			continue;
 		}
 
@@ -120,7 +145,7 @@ function buildSourceCodeDisplayMap(ruleSetRows: Awaited<ReturnType<typeof loadCo
 				continue;
 			}
 
-			displayMap[`${fieldPath}:${row.sourceCode}`] = displayValue;
+			displayMap[`${fieldPath}:${row.sourceCode}`] = { zh: zh ?? en ?? '', en: en ?? zh ?? '' };
 		}
 	}
 
@@ -151,9 +176,11 @@ async function buildScenarioSourceResult(
 	scenario: ScenarioDefinition,
 	ruleSet: ConverterRuleSet,
 	seed: string,
+	locale: 'zh' | 'en',
 ): Promise<ScenarioResultRecord> {
 	const resolved = await resolveScenario(provider, scenario, {
 		seed,
+		locale,
 	});
 	const orderedResources = resolved.resources.map((resource) => {
 		const typedResource = attachInternalSourceResourceType(resource.resource, resource.resourceType);

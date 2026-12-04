@@ -3,8 +3,12 @@ resourceType: condition
 summary: "Cond-0014: 發燒與咳嗽"
 fields:
   conditionCode: Cond-0014
-  conditionText: 發燒與咳嗽
+  conditionText:
+    zh: 發燒與咳嗽
+    en: Fever and cough
   category: encounter-diagnosis
   severity: "6736007"
-  note: 主訴發燒、咳嗽。
+  note:
+    zh: 主訴發燒、咳嗽。
+    en: Reports fever and cough.
   verificationStatus: provisional
