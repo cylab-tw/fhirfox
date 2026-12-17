@@ -238,7 +238,6 @@ const EXPECTED_SCENARIO_COUNTS: Record<string, Record<string, number>> = {
 		"hah-visit-encounter": 2,
 		"hah-condition": 2,
 		"hah-vital-signs": 5,
-		"hah-medication": 5,
 		"hah-medicationrequest": 5,
 		"hah-medicationadministration": 3,
 		"hah-procedure": 1,

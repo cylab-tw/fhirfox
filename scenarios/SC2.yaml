@@ -169,48 +169,25 @@ resources:
       valueQuantity: 37.6
     with:
       - hah.vital.body-temperature
-  - alias: hah-medication.amoxicillin
-    resourceType: hah-medication
-    inputs:
-      code: Med-0001
-      display: Amoxicillin 500 mg capsule
-  - alias: hah-medication.acetaminophen
-    resourceType: hah-medication
-    inputs:
-      code: Med-0022
-      display: Acetaminophen 500 mg tablet
-  - alias: hah-medication.metformin
-    resourceType: hah-medication
-    inputs:
-      code: Med-0045
-      display: Metformin 500 mg tablet
-  - alias: hah-medication.acetylcysteine
-    resourceType: hah-medication
-    inputs:
-      code: Med-0072
-      display: Acetylcysteine 600 mg effervescent tablet
-  - alias: hah-medication.sitagliptin
-    resourceType: hah-medication
-    inputs:
-      code: Med-0052
-      display: Sitagliptin 100 mg tablet
   - alias: hah-medicationrequest.amoxicillin
     resourceType: hah-medicationrequest
     references:
       encounterId: hah-visit-encounter.initial
-      medicationId: hah-medication.amoxicillin
       requesterId: hah-practitioner.hah-physician
       reasonReferenceId: hah-condition.pneumonia
     inputs:
+      medicationCode: Med-0001
+      medicationDisplay: Amoxicillin 500 mg capsule
       authoredOn: "2026-03-10T09:55:00+08:00"
   - alias: hah-medicationrequest.acetaminophen
     resourceType: hah-medicationrequest
     references:
       encounterId: hah-visit-encounter.initial
-      medicationId: hah-medication.acetaminophen
       requesterId: hah-practitioner.hah-physician
       reasonReferenceId: hah-condition.pneumonia
     inputs:
+      medicationCode: Med-0022
+      medicationDisplay: Acetaminophen 500 mg tablet
       authoredOn: "2026-03-10T09:55:00+08:00"
     with:
       - hah.medicationrequest.acetaminophen-500-mg
@@ -218,10 +195,11 @@ resources:
     resourceType: hah-medicationrequest
     references:
       encounterId: hah-visit-encounter.initial
-      medicationId: hah-medication.metformin
       requesterId: hah-practitioner.hah-physician
       reasonReferenceId: hah-condition.type-2-diabetes
     inputs:
+      medicationCode: Med-0045
+      medicationDisplay: Metformin 500 mg tablet
       authoredOn: "2026-03-10T09:55:00+08:00"
     with:
       - hah.medicationrequest.metformin-500-mg
@@ -229,10 +207,11 @@ resources:
     resourceType: hah-medicationrequest
     references:
       encounterId: hah-visit-encounter.initial
-      medicationId: hah-medication.acetylcysteine
       requesterId: hah-practitioner.hah-physician
       reasonReferenceId: hah-condition.pneumonia
     inputs:
+      medicationCode: Med-0072
+      medicationDisplay: Acetylcysteine 600 mg effervescent tablet
       authoredOn: "2026-03-10T09:55:00+08:00"
     with:
       - hah.medicationrequest.acetylcysteine
@@ -240,10 +219,11 @@ resources:
     resourceType: hah-medicationrequest
     references:
       encounterId: hah-visit-encounter.initial
-      medicationId: hah-medication.sitagliptin
       requesterId: hah-practitioner.hah-physician
       reasonReferenceId: hah-condition.type-2-diabetes
     inputs:
+      medicationCode: Med-0052
+      medicationDisplay: Sitagliptin 100 mg tablet
       authoredOn: "2026-03-10T09:55:00+08:00"
     with:
       - hah.medicationrequest.sitagliptin
@@ -251,28 +231,31 @@ resources:
     resourceType: hah-medicationadministration
     references:
       contextId: hah-visit-encounter.initial
-      medicationId: hah-medication.amoxicillin
       performerId: hah-practitioner.hah-nurse
       requestId: hah-medicationrequest.amoxicillin
     inputs:
+      medicationCode: Med-0001
+      medicationDisplay: Amoxicillin 500 mg capsule
       effectiveDateTime: "2026-03-10T09:58:00+08:00"
   - alias: hah-medicationadministration.amoxicillin
     resourceType: hah-medicationadministration
     references:
       contextId: hah-visit-encounter.followup
-      medicationId: hah-medication.amoxicillin
       performerId: hah-practitioner.hah-nurse
       requestId: hah-medicationrequest.amoxicillin
     inputs:
+      medicationCode: Med-0001
+      medicationDisplay: Amoxicillin 500 mg capsule
       effectiveDateTime: "2026-03-11T09:20:00+08:00"
   - alias: hah-medicationadministration.metformin
     resourceType: hah-medicationadministration
     references:
       contextId: hah-visit-encounter.followup
-      medicationId: hah-medication.metformin
       performerId: hah-practitioner.hah-nurse
       requestId: hah-medicationrequest.metformin
     inputs:
+      medicationCode: Med-0045
+      medicationDisplay: Metformin 500 mg tablet
       effectiveDateTime: "2026-03-11T09:45:00+08:00"
     with:
       - hah.medicationadministration.metformin-500-mg

@@ -3,6 +3,7 @@ name: HAH MedicationAdministration
 summary: 在宅急症給藥紀錄（賽道 4 LTC-423，單次給藥）。
 
 bindings:
+  - medication-code
   - route-codes
   - unitsofmeasure
 
@@ -16,10 +17,6 @@ references:
     definition: 給藥的訪視。
     resourceTypes:
       - hah-visit-encounter
-  medication:
-    definition: 藥品。
-    resourceTypes:
-      - hah-medication
   performer:
     definition: 給藥人員。
     resourceTypes:
@@ -42,12 +39,19 @@ fields:
     required: true
     path: hah-medicationadministration.status
     default: completed
-  - id: medicationId
-    definition: 藥品 ID。
-    type: reference
-    reference: medication
+  - id: medicationCode
+    definition: 藥品代碼（來源代碼，Med-0001 = SNOMED 372687004 Amoxicillin）。
+    type: code
+    binding: medication-code
     required: true
-    path: hah-medicationadministration.medicationId
+    path: hah-medicationadministration.medicationCode
+    default: $input()
+  - id: medicationDisplay
+    definition: 藥名與規格。
+    type: string
+    required: true
+    path: hah-medicationadministration.medicationDisplay
+    default: $input()
   - id: patientId
     definition: 病人 ID。
     type: reference

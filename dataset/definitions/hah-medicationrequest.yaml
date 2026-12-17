@@ -3,6 +3,7 @@ name: HAH MedicationRequest
 summary: 在宅急症用藥醫囑（賽道 4 LTC-423）。
 
 bindings:
+  - medication-code
   - medicationrequest-route-code
   - unitsofmeasure
 
@@ -16,10 +17,6 @@ references:
     definition: 開立時的訪視。
     resourceTypes:
       - hah-visit-encounter
-  medication:
-    definition: 藥品。
-    resourceTypes:
-      - hah-medication
   requester:
     definition: 開立醫師。
     resourceTypes:
@@ -48,12 +45,19 @@ fields:
     required: true
     path: hah-medicationrequest.intent
     default: order
-  - id: medicationId
-    definition: 藥品 ID。
-    type: reference
-    reference: medication
+  - id: medicationCode
+    definition: 藥品代碼（來源代碼，Med-0001 = SNOMED 372687004 Amoxicillin）。
+    type: code
+    binding: medication-code
     required: true
-    path: hah-medicationrequest.medicationId
+    path: hah-medicationrequest.medicationCode
+    default: $input()
+  - id: medicationDisplay
+    definition: 藥名與規格。
+    type: string
+    required: true
+    path: hah-medicationrequest.medicationDisplay
+    default: $input()
   - id: patientId
     definition: 病人 ID。
     type: reference
