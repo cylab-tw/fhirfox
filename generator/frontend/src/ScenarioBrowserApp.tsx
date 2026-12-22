@@ -53,7 +53,7 @@ export default function ScenarioBrowserApp({
 	groupScenariosByLevel?: boolean;
 	excludedSourceResourceTypes?: readonly string[];
 	excludedSourceReferenceFields?: Readonly<Record<string, readonly string[]>>;
-	patientOptions?: readonly { id: string; name: string }[];
+	patientOptions?: readonly { id: string; name: string; organization?: string }[];
 	scenarioTab?: string;
 	/** 卡片標題顯示「資源類型/編號」（例如 Condition/1），編號依類型從 1 開始 */
 	numberTitles?: boolean;
@@ -73,7 +73,11 @@ export default function ScenarioBrowserApp({
 	const [resourceJumpTarget, setResourceJumpTarget] = useState<ResourceJumpTarget | null>(null);
 	const [activeResourceType, setActiveResourceType] = useState<string | null>(null);
 	const [viewContextEpoch, setViewContextEpoch] = useState(0);
-	const [patientId, setPatientId] = useState(patientOptions?.[0]?.id);
+	// 選過的病人記在瀏覽器，重新整理後不用再選
+	const [patientId, setPatientId] = useState(() => {
+		const saved = typeof window === 'undefined' ? null : window.localStorage.getItem('fhirfox-patient');
+		return patientOptions?.find((option) => option.id === saved)?.id ?? patientOptions?.[0]?.id;
+	});
 	const resourceJumpContextRef = useRef<ResourceJumpContext | null>(null);
 	const resourceJumpState = useRef<{ resourceType: string; ordinal: number } | null>(null);
 	const scenarioSeed = routeState.seed ?? defaultBackendSeed ?? '';
@@ -262,6 +266,13 @@ export default function ScenarioBrowserApp({
 	useEffect(() => {
 		resetResourceJumpState();
 	}, [selectedScenarioId]);
+
+	useEffect(() => {
+		// 其他分頁沒有病人選單，不可覆蓋已記住的病人
+		if (patientOptions && patientId) {
+			window.localStorage.setItem('fhirfox-patient', patientId);
+		}
+	}, [patientId]);
 
 	function handleTabChange(tab: OutputTab) {
 		if (tab === activeTab) {

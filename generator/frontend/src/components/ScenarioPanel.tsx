@@ -29,7 +29,7 @@ interface ScenarioPanelProps {
 	resourceSelectionEnabled: boolean;
 	activeResourceType?: string | null;
 	patientSelection?: {
-		options: readonly { id: string; name: string }[];
+		options: readonly { id: string; name: string; organization?: string }[];
 		patientId: string;
 		onChange: (id: string) => void;
 	};
@@ -167,8 +167,8 @@ function PatientSelectControl({ selection }: { selection: ScenarioPanelProps['pa
 				value={selection.patientId}
 				onChange={(event) => selection.onChange(event.target.value)}
 			>
-				{selection.options.map(({ id, name }) => (
-					<option key={id} value={id}>{id} · {name}</option>
+				{selection.options.map(({ id, name, organization }) => (
+					<option key={id} value={id}>{id} · {name}{organization ? ` · ${organization}` : ''}</option>
 				))}
 			</select>
 		</label>
