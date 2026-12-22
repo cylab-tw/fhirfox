@@ -31,7 +31,7 @@ resources:
   - alias: hah-organization.hah-hospital
     resourceType: hah-organization
     inputs:
-      identifierValue: "0132010014"
+      identifierValue: "0101090517"
       name: 臺北市立聯合醫院
       telecomValue: "02-2555-3000"
       address: 臺北市大同區鄭州路145號

@@ -59,7 +59,7 @@ const organization: SourceResource = {
 	id: '1',
 	resourceType: 'organization',
 	active: true,
-	identifierValue: '0132010014',
+	identifierValue: '0101090517',
 	idSystem: 'https://www.tph.mohw.gov.tw',
 	type: 'prov',
 	name: '台北範例醫院',
@@ -793,7 +793,7 @@ test('toFhirResource converts Organization with mapped codings and primitive arr
 	assert.equal(result.resourceType, 'Organization');
 	assertValidTwCoreOrganization(result);
 	assert.equal(result.alias, undefined);
-	assert.equal((result.identifier as Array<{ value?: string }>)?.[0]?.value, '0132010014');
+	assert.equal((result.identifier as Array<{ value?: string }>)?.[0]?.value, '0101090517');
 	assert.equal((result.identifier as Array<{ system?: string }>)?.[0]?.system, 'https://www.tph.mohw.gov.tw');
 	assert.equal((result.type as Array<{ coding?: Array<{ code?: string }> }>)?.[0]?.coding?.[0]?.code, 'prov');
 });
