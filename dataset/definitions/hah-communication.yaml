@@ -1,5 +1,5 @@
 resourceType: hah-communication
-name: HAH Communication
+name: ACAH Communication
 summary: 照護交班紀錄（賽道 4 LTC-435，category = handover）。
 
 bindings:

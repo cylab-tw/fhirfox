@@ -13,6 +13,52 @@ import {
 import { formatSourceResourceType } from '../src/lib/source-resource-display.js';
 import { attachScenarioResourceMapping } from '../src/resource-mapping.js';
 
+test('official ACAH card numbering follows each resource type and leaves source IDs intact', () => {
+	const orderedResources = [
+		{ id: 'episodeofcare-007', __resourceType: 'hah-episodeofcare' },
+		{ id: 'admission-encounter-007', __resourceType: 'hah-admission-encounter' },
+		{ id: 'visit-encounter-013', __resourceType: 'hah-visit-encounter' },
+		{ id: 'condition-086', __resourceType: 'hah-condition' },
+		{ id: 'vital-signs-081', __resourceType: 'hah-vital-signs' },
+		{ id: 'condition-089', __resourceType: 'hah-condition' },
+		{ id: 'vital-signs-084', __resourceType: 'hah-vital-signs' },
+		{ id: 'clinicalimpression-017', __resourceType: 'hah-clinicalimpression' },
+	];
+	const scenario = (records: typeof orderedResources) => ({
+		scenarioId: 'SC1',
+		resources: {},
+		orderedResources: records,
+		meta: { directMatchCount: records.length, expandedMatchCount: records.length, totalResources: records.length },
+	});
+	const initial = getSourcePreviewResourceItems(scenario(orderedResources), {}, 'zh-TW', true);
+	assert.deepEqual(initial.map(item => item.displayTitle), [
+		'EpisodeOfCare/1', 'Encounter/1', 'Encounter/2', 'Condition/1', 'Observation/1', 'Condition/2', 'Observation/2', 'ClinicalImpression/1',
+	]);
+	assert.deepEqual(initial.map(item => item.resource.id), orderedResources.map(resource => resource.id));
+	assert.equal(getSourcePreviewResourceItems(scenario([orderedResources[5]]), {}, 'zh-TW', true)[0].displayTitle, 'Condition/1');
+	assert.equal(getSourcePreviewResourceItems(scenario(orderedResources))[0].displayTitle, undefined);
+});
+
+test('ACAH Observation cards tell vital signs and laboratory apart in both languages', () => {
+	const orderedResources = [
+		{ id: 'vital-signs-001', __resourceType: 'hah-vital-signs' },
+		{ id: 'observation-lab-001', __resourceType: 'hah-observation-lab' },
+	];
+	const scenario = {
+		scenarioId: 'SC2',
+		resources: {},
+		orderedResources,
+		meta: { directMatchCount: 2, expandedMatchCount: 2, totalResources: 2 },
+	};
+	const zh = getSourcePreviewResourceItems(scenario, {}, 'zh-TW', true);
+	assert.deepEqual(zh.map(item => [item.displayTitle, item.subtitle]), [
+		['Observation/1', '生命徵象'],
+		['Observation/2', '檢驗'],
+	]);
+	const en = getSourcePreviewResourceItems(scenario, {}, 'en', true);
+	assert.deepEqual(en.map(item => item.subtitle), ['Vital signs', 'Laboratory']);
+});
+
 test('source preview items preserve explicit source mapping keys', () => {
 	const result = attachScenarioResourceMapping(
 		{

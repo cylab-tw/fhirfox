@@ -1,6 +1,6 @@
 resourceType: hah-patient
-name: HAH Patient
-summary: 在宅急症病人（tw.iii.ltc HAHPatient）：比 TW Core 病人多了會員編號、緊急聯絡人與住址用途。
+name: ACAH Patient
+summary: 在宅急症病人（ACAHPatient）：比 TW Core 病人多了會員編號、緊急聯絡人與住址用途。
 
 bindings:
   - administrative-gender
@@ -33,7 +33,7 @@ fields:
     type: string
     required: true
     path: hah-patient.memberNumber
-    default: $concat("HAH2600", $id("hah-patient-member"))
+    default: $concat("ACAH2600", $id("hah-patient-member"))
   - id: memberSystem
     definition: 會員編號所屬系統。
     type: string

@@ -1,5 +1,5 @@
 resourceType: hah-practitionerrole
-name: HAH PractitionerRole
+name: ACAH PractitionerRole
 summary: 在宅急症醫事人員在機構中的角色（tw.iii.ltc LTCPractitionerRole），大會預載。
 
 bindings:

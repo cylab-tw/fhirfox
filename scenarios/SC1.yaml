@@ -72,7 +72,7 @@ resources:
   - alias: hah-episodeofcare.current
     resourceType: hah-episodeofcare
     inputs:
-      identifierValue: HAH-EP-2026-0001
+      identifierValue: ACAH-EP-2026-0001
       periodStart: "2026-03-10T09:00:00+08:00"
   - alias: hah-admission-encounter.current
     resourceType: hah-admission-encounter
@@ -87,6 +87,7 @@ resources:
       episodeOfCareId: hah-episodeofcare.current
       partOfId: hah-admission-encounter.current
       practitionerId: hah-practitioner.hah-physician
+      coPractitionerId: hah-practitioner.hah-nurse
     inputs:
       periodStart: "2026-03-10T09:00:00+08:00"
       periodEnd: "2026-03-10T10:00:00+08:00"
@@ -138,47 +139,6 @@ resources:
       recordedDate: "2026-03-10T09:40:00+08:00"
     with:
       - hah.condition.constipation
-  # 初訪生命徵象：體溫 38.4、心跳 104、呼吸 24、血氧 92（發燒、喘、血氧偏低）
-  - alias: hah-vital-signs.initial-body-temperature
-    resourceType: hah-vital-signs
-    references:
-      encounterId: hah-visit-encounter.initial
-      performerId: hah-practitioner.hah-nurse
-    inputs:
-      effectiveDateTime: "2026-03-10T09:10:00+08:00"
-      valueQuantity: 38.4
-    with:
-      - hah.vital.body-temperature
-  - alias: hah-vital-signs.initial-heart-rate
-    resourceType: hah-vital-signs
-    references:
-      encounterId: hah-visit-encounter.initial
-      performerId: hah-practitioner.hah-nurse
-    inputs:
-      effectiveDateTime: "2026-03-10T09:10:00+08:00"
-      valueQuantity: 104
-    with:
-      - hah.vital.heart-rate
-  - alias: hah-vital-signs.initial-respiratory-rate
-    resourceType: hah-vital-signs
-    references:
-      encounterId: hah-visit-encounter.initial
-      performerId: hah-practitioner.hah-nurse
-    inputs:
-      effectiveDateTime: "2026-03-10T09:10:00+08:00"
-      valueQuantity: 24
-    with:
-      - hah.vital.respiratory-rate
-  - alias: hah-vital-signs.initial-oxygen-saturation
-    resourceType: hah-vital-signs
-    references:
-      encounterId: hah-visit-encounter.initial
-      performerId: hah-practitioner.hah-nurse
-    inputs:
-      effectiveDateTime: "2026-03-10T09:10:00+08:00"
-      valueQuantity: 92
-    with:
-      - hah.vital.oxygen-saturation
   - alias: hah-clinicalimpression.initial
     resourceType: hah-clinicalimpression
     references:

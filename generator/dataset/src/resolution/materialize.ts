@@ -40,6 +40,7 @@ export interface MaterializeInput {
 	definition: ResourceTypeDefinition;
 	presets: Preset[];
 	context: ResolutionContext;
+	fieldOverrides?: Readonly<Record<string, unknown>>;
 	ref(alias: string): string | undefined;
 	bindingRef(binding: string): string | undefined;
 }
@@ -94,6 +95,10 @@ export function materializeResource(input: MaterializeInput): MaterializedResour
 	};
 
 	for (const [field, plan] of plans) {
+		if (input.fieldOverrides && Object.hasOwn(input.fieldOverrides, field)) {
+			values[field] = input.fieldOverrides[field];
+			continue;
+		}
 		const fieldContext = {
 			...generatorContext,
 			field,

@@ -162,7 +162,7 @@ export function ResourcePreview({
 								>
 									<span className="min-w-0 text-[14px] leading-5 break-words text-slate-600 sm:truncate sm:text-[15px]">
 										<span className="font-semibold text-slate-950">
-											{formatPreviewResourceTitle(resource.resourceType, resource.title)}
+											{resource.displayTitle ?? formatPreviewResourceTitle(resource.resourceType, resource.title)}
 										</span>
 										{resource.subtitle ? <span className="ml-2 text-slate-500">{resource.subtitle}</span> : null}
 									</span>

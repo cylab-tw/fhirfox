@@ -1,5 +1,5 @@
 resourceType: hah-observation-lab
-name: HAH Laboratory Observation
+name: ACAH Laboratory Observation
 summary: 在宅檢驗結果，這裡是空腹血糖（賽道 4 LTC-425 選測）。
 
 bindings:

@@ -1,5 +1,5 @@
 resourceType: hah-practitioner
-name: HAH Practitioner
+name: ACAH Practitioner
 summary: 在宅急症醫事人員（tw.iii.ltc LTCPractitioner），醫師或護理師由劇本指定，大會預載。
 
 bindings:

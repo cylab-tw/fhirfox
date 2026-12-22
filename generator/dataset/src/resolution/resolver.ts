@@ -95,6 +95,7 @@ export async function resolveScenario(
 			definition,
 			presets,
 			context,
+			fieldOverrides: options.fieldOverrides?.[item.resource.alias],
 			ref: (alias) => resolved.get(alias)?.resource.id,
 			bindingRef: (binding) => {
 				const bindingAlias = bindingAliases.get(bindingKey(definition, binding));

@@ -25,8 +25,9 @@ export function getScenarioRouteState(pathname: string, search = '', defaultSeed
 	};
 }
 
-export function buildScenarioPath(basePath: string, scenarioId: string, seed?: string | null): string {
-	const query = normalizeScenarioSeed(seed);
+export function buildScenarioPath(basePath: string, scenarioId: string, seed?: string | null, tab?: string): string {
+	const seedQuery = normalizeScenarioSeed(seed);
+	const query = tab ? `${seedQuery || '?'}${seedQuery ? '&' : ''}tab=${encodeURIComponent(tab)}` : seedQuery;
 	return `${normalizeBasePath(basePath)}/scenarios/${encodeURIComponent(scenarioId)}${query}`.replace(/^\/\//u, '/');
 }
 

@@ -12,7 +12,13 @@ import {
 	orderSourceResourceFields,
 	readSourceResourceType,
 } from '@fhirfox/converter/browser';
-import { compileResourceDefinitions, createInMemoryDatasetProvider, resolveScenario } from '@fhirfox-generator/dataset';
+import {
+	compileResourceDefinitions,
+	createHahPatientOverrides,
+	createInMemoryDatasetProvider,
+	isHahPatientScenario,
+	resolveScenario,
+} from '@fhirfox-generator/dataset';
 
 import type {
 	BackendManifest,
@@ -30,7 +36,7 @@ import type {
 	SourceResource,
 	StaticConverterRows,
 } from '@fhirfox/converter/browser';
-import type { DatasetProvider, Preset, ResourceTypeDefinition, ScenarioDefinition } from '@fhirfox-generator/dataset';
+import type { DatasetProvider, HahPatient, Preset, ResourceTypeDefinition, ScenarioDefinition } from '@fhirfox-generator/dataset';
 
 const IG_NAME = 'tw.gov.mohw.twcore';
 const IG_VERSION = '1.0.0';
@@ -39,6 +45,8 @@ export interface BackendCatalog {
 	resourceTypeDefinitions: ResourceTypeDefinition[];
 	presets: Preset[];
 	scenarios: ScenarioDefinition[];
+	hahPatients: HahPatient[];
+	hahPatientOverrides: ReturnType<typeof createHahPatientOverrides>;
 	levelDefinitions: ScenarioLevelDefinition[];
 	sourceFieldDocs: Record<string, SourceFieldDocRecord>;
 	sourceCodeDisplayMap: SourceCodeDisplayMap;
@@ -54,6 +62,7 @@ export async function loadBackendCatalog(repoRoot: string): Promise<BackendCatal
 	const resourceTypeDefinitions = await loadResourceDefinitions(path.join(datasetRoot, 'definitions'));
 	const presets = await loadPresets(path.join(datasetRoot, 'presets'));
 	const scenarios = await loadScenarios(path.join(repoRoot, 'scenarios'));
+	const hahPatients = JSON.parse(await readFile(path.join(datasetRoot, 'scenarios', 'hah-patients.json'), 'utf8')) as HahPatient[];
 	const levelDefinitions = await loadScenarioLevelDefinitions(path.join(datasetRoot, 'scenarios', 'levels.json'));
 	const converterRows = await loadConverterRows(path.join(datasetRoot, 'converter'), IG_NAME);
 	const { docs: sourceFieldDocs, order: sourceFieldOrder } = buildSourceFieldDocs(resourceTypeDefinitions, {
@@ -74,6 +83,8 @@ export async function loadBackendCatalog(repoRoot: string): Promise<BackendCatal
 		resourceTypeDefinitions,
 		presets,
 		scenarios,
+		hahPatients,
+		hahPatientOverrides: createHahPatientOverrides(scenarios, hahPatients),
 		levelDefinitions,
 		sourceFieldDocs,
 		sourceCodeDisplayMap,
@@ -93,7 +104,7 @@ export async function loadBackendCatalog(repoRoot: string): Promise<BackendCatal
 export async function resolveBackendScenario(
 	catalog: BackendCatalog,
 	scenarioId: string,
-	options: { seed: string; generatedAt?: string; now?: Date },
+	options: { seed: string; generatedAt?: string; now?: Date; patientId?: string },
 ): Promise<ResolvedScenarioResponse> {
 	const scenario = catalog.scenarios.find((entry) => entry.id === scenarioId);
 
@@ -101,8 +112,15 @@ export async function resolveBackendScenario(
 		throw new Error(`Unknown scenario "${scenarioId}".`);
 	}
 
+	const patient = options.patientId && isHahPatientScenario(scenarioId)
+		? catalog.hahPatients.find(({ id }) => id === options.patientId)
+		: undefined;
+	if (options.patientId && !patient) {
+		throw new Error(`Unknown patient "${options.patientId}" for scenario "${scenarioId}".`);
+	}
 	const generatedAt = options.generatedAt ?? new Date().toISOString();
 	const resolved = await resolveScenario(catalog.provider, scenario, {
+		fieldOverrides: patient ? catalog.hahPatientOverrides(scenario, patient) : undefined,
 		seed: options.seed,
 		generatedAt,
 		now: options.now ?? new Date(generatedAt),

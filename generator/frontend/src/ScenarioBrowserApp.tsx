@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { manifest as appManifest } from 'virtual:fhirfox-manifest';
+import { isHahPatientScenario } from '@fhirfox-generator/dataset';
 
 import { buildScenarioPath, getScenarioRouteState, restoreRedirectedScenarioPath } from './lib/scenario-route.js';
 import { createScenarioBrowserDataSource } from './create-data-source.js';
@@ -41,6 +42,9 @@ export default function ScenarioBrowserApp({
 	groupScenariosByLevel = true,
 	excludedSourceResourceTypes,
 	excludedSourceReferenceFields,
+	patientOptions,
+	scenarioTab,
+	numberTitles = false,
 }: {
 	showFhirOutput?: boolean;
 	allowedScenarioIds?: readonly string[];
@@ -49,6 +53,10 @@ export default function ScenarioBrowserApp({
 	groupScenariosByLevel?: boolean;
 	excludedSourceResourceTypes?: readonly string[];
 	excludedSourceReferenceFields?: Readonly<Record<string, readonly string[]>>;
+	patientOptions?: readonly { id: string; name: string }[];
+	scenarioTab?: string;
+	/** 卡片標題顯示「資源類型/編號」（例如 Condition/1），編號依類型從 1 開始 */
+	numberTitles?: boolean;
 }) {
 	const { locale, t } = useI18n();
 	const dataSource = useMemo(() => createScenarioBrowserDataSource(manifest), []);
@@ -65,6 +73,7 @@ export default function ScenarioBrowserApp({
 	const [resourceJumpTarget, setResourceJumpTarget] = useState<ResourceJumpTarget | null>(null);
 	const [activeResourceType, setActiveResourceType] = useState<string | null>(null);
 	const [viewContextEpoch, setViewContextEpoch] = useState(0);
+	const [patientId, setPatientId] = useState(patientOptions?.[0]?.id);
 	const resourceJumpContextRef = useRef<ResourceJumpContext | null>(null);
 	const resourceJumpState = useRef<{ resourceType: string; ordinal: number } | null>(null);
 	const scenarioSeed = routeState.seed ?? defaultBackendSeed ?? '';
@@ -93,6 +102,7 @@ export default function ScenarioBrowserApp({
 		allowedScenarioIds,
 		locale === 'en' ? 'en' : 'zh',
 		excludedScenarioIds,
+		patientId,
 	);
 	const localizedScenarios = useMemo(
 		() => scenarios.map((scenario) => localizeScenario(scenario, locale)),
@@ -107,8 +117,8 @@ export default function ScenarioBrowserApp({
 		[selectedScenarioResult, excludedSourceResourceTypes, excludedSourceReferenceFields],
 	);
 	const sourcePreviewResources = useMemo(
-		() => getSourcePreviewResourceItems(visibleScenarioResult, sourceCodeDisplayMap, locale),
-		[visibleScenarioResult, sourceCodeDisplayMap, locale],
+		() => getSourcePreviewResourceItems(visibleScenarioResult, sourceCodeDisplayMap, locale, numberTitles),
+		[visibleScenarioResult, sourceCodeDisplayMap, locale, numberTitles],
 	);
 	const bundlePreviewResources = useMemo(
 		() => getBundlePreviewResourceItemsWithDisplays(selectedBundle, sourceCodeDisplayMap, locale),
@@ -161,6 +171,9 @@ export default function ScenarioBrowserApp({
 		seedEditable: manifest.dataSource.kind === 'backend',
 		groupScenariosByLevel,
 		onScenarioChange: handleScenarioChange,
+		patientSelection: patientOptions && patientId && isHahPatientScenario(selectedScenarioId)
+			? { options: patientOptions, patientId, onChange: setPatientId }
+			: undefined,
 		onScenarioSeedChange: handleScenarioSeedChange,
 		onResourceTypeSelect: handleSourceResourceJump,
 		resourceSelectionEnabled: canJumpToResource,
@@ -220,12 +233,12 @@ export default function ScenarioBrowserApp({
 			return;
 		}
 
-		const targetPath = buildScenarioPath(routeState.basePath, selectedScenarioId, scenarioSeed);
+		const targetPath = buildScenarioPath(routeState.basePath, selectedScenarioId, scenarioSeed, scenarioTab);
 
 		if (`${window.location.pathname}${window.location.search}` !== targetPath) {
 			window.history.replaceState(null, '', targetPath);
 		}
-	}, [routeState.basePath, scenarioSeed, selectedScenarioId]);
+	}, [routeState.basePath, scenarioSeed, scenarioTab, selectedScenarioId]);
 
 	useEffect(() => {
 		if (typeof document === 'undefined') {

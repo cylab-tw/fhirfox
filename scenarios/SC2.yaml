@@ -1,14 +1,16 @@
 id: SC2
 name: 持續訪視與治療
-summary: 在宅急症肺炎案例，護理師到府續訪，加入生命徵象、用藥、抽痰與檢驗報告。
+summary: 在宅急症肺炎案例，護理師到府續訪，記錄生命徵象、用藥、抽痰及檢驗結果。
 details: |
   此情境延續 SC1，用於驗證訪視期間臨床資料與訪視 Encounter 的關聯。
 
-  - 醫師與護理師到府初訪，護理師續訪
-  - 包含體溫、心跳、呼吸與血氧
-  - 開立抗生素、退燒、化痰與糖尿病用藥，並記錄給藥
-  - 到府呼吸道抽痰
-  - 加入空腹血糖、白血球與 CRP 檢驗報告
+  通過條件：須完成續訪與生理量測，並從「處方與給藥」或「在宅處置（抽痰）」中至少完成一組。
+
+  - 醫師與護理師到府初訪，護理師續訪。
+  - 初訪記錄體溫、心率、呼吸與血氧，續訪另有一筆體溫紀錄。
+  - 開立抗生素、退燒、化痰與糖尿病用藥，並記錄給藥。
+  - 到府執行呼吸道抽痰。
+  - 空腹血糖與白血球各附一份檢驗報告，CRP 提供檢驗數值。
 level: 2
 scenarioType: inpatient
 # 病人、機構、醫事人員、照護期、在宅住院、初訪、診斷：inputs 與出現順序要跟 SC1、SC3 一模一樣。
@@ -72,7 +74,7 @@ resources:
   - alias: hah-episodeofcare.current
     resourceType: hah-episodeofcare
     inputs:
-      identifierValue: HAH-EP-2026-0001
+      identifierValue: ACAH-EP-2026-0001
       periodStart: "2026-03-10T09:00:00+08:00"
   - alias: hah-admission-encounter.current
     resourceType: hah-admission-encounter
@@ -87,6 +89,7 @@ resources:
       episodeOfCareId: hah-episodeofcare.current
       partOfId: hah-admission-encounter.current
       practitionerId: hah-practitioner.hah-physician
+      coPractitionerId: hah-practitioner.hah-nurse
     inputs:
       periodStart: "2026-03-10T09:00:00+08:00"
       periodEnd: "2026-03-10T10:00:00+08:00"

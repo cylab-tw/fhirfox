@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { isHahPatientScenario } from '@fhirfox-generator/dataset';
 
 import type {
 	FhirBundleRecord,
@@ -39,6 +40,7 @@ export function useScenarioBrowser(
 	allowedScenarioIds?: readonly string[],
 	locale: 'zh' | 'en' = 'zh',
 	excludedScenarioIds?: readonly string[],
+	patientId?: string,
 ): ScenarioBrowserState {
 	const allowedScenarioIdsKey = allowedScenarioIds?.join('\u0000');
 	const excludedScenarioIdsKey = excludedScenarioIds?.join('\u0000');
@@ -48,6 +50,7 @@ export function useScenarioBrowser(
 	const [sourceFieldDocs, setSourceFieldDocs] = useState<Record<string, SourceFieldDocRecord>>({});
 	const [sourceCodeDisplayMap, setSourceCodeDisplayMap] = useState<SourceCodeDisplayMap>({});
 	const [selectedScenarioId, setSelectedScenarioId] = useState<string>('');
+	const selectedPatientId = isHahPatientScenario(selectedScenarioId) ? patientId : undefined;
 	const [selectedScenarioResult, setSelectedScenarioResult] = useState<ScenarioResultRecord | null>(null);
 	const [selectedBundle, setSelectedBundle] = useState<FhirBundleRecord | null>(null);
 	const [scenariosLoading, setScenariosLoading] = useState(true);
@@ -191,6 +194,7 @@ export function useScenarioBrowser(
 				const scenarioResult = await dataSource.loadScenario(selectedScenarioId, {
 					seed: preferredScenarioSeed,
 					locale,
+					patientId: selectedPatientId,
 				});
 
 				if (cancelled) {
@@ -215,7 +219,7 @@ export function useScenarioBrowser(
 		return () => {
 			cancelled = true;
 		};
-	}, [dataSource, preferredScenarioSeed, selectedScenarioId, locale]);
+	}, [dataSource, preferredScenarioSeed, selectedScenarioId, selectedPatientId, locale]);
 
 	useEffect(() => {
 		if (!selectedScenarioId || !loadBundle) {
@@ -231,6 +235,7 @@ export function useScenarioBrowser(
 				const bundle = await dataSource.loadFhirBundle(selectedScenarioId, {
 					seed: preferredScenarioSeed,
 					locale,
+					patientId: selectedPatientId,
 				});
 
 				if (cancelled) {
@@ -253,7 +258,7 @@ export function useScenarioBrowser(
 		return () => {
 			cancelled = true;
 		};
-	}, [dataSource, preferredScenarioSeed, selectedScenarioId, loadBundle, locale]);
+	}, [dataSource, preferredScenarioSeed, selectedScenarioId, selectedPatientId, loadBundle, locale]);
 
 	return {
 		scenarioSource,
@@ -263,7 +268,11 @@ export function useScenarioBrowser(
 		sourceCodeDisplayMap,
 		selectedScenarioId,
 		selectedScenario,
-		selectedScenarioResult,
+		selectedScenarioResult:
+			selectedScenarioResult?.scenarioId === selectedScenarioId &&
+			(!selectedPatientId || selectedScenarioResult.resources['hah-patient']?.[0]?.id === selectedPatientId)
+				? selectedScenarioResult
+				: null,
 		selectedBundle,
 		scenariosLoading,
 		sourceFieldDocsLoading,

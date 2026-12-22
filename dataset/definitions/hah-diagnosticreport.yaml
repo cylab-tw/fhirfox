@@ -1,5 +1,5 @@
 resourceType: hah-diagnosticreport
-name: HAH DiagnosticReport
+name: ACAH DiagnosticReport
 summary: 在宅檢驗報告（賽道 4 LTC-425 選測）。
 
 bindings:

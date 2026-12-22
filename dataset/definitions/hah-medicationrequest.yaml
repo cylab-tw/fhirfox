@@ -1,5 +1,5 @@
 resourceType: hah-medicationrequest
-name: HAH MedicationRequest
+name: ACAH MedicationRequest
 summary: 在宅急症用藥醫囑（賽道 4 LTC-423）。
 
 bindings:

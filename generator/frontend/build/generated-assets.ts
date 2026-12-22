@@ -7,8 +7,9 @@ import {
 	orderSourceResourceFields,
 	readSourceResourceType,
 } from '../../converter/src/browser.ts';
-import { createInMemoryDatasetProvider, resolveScenario } from '../../dataset/src/index.ts';
+import { createHahPatientOverrides, createInMemoryDatasetProvider, isHahPatientScenario, resolveScenario } from '../../dataset/src/index.ts';
 import path from 'node:path';
+import hahPatients from '../../../dataset/scenarios/hah-patients.json';
 
 import {
 	buildSourceFieldDocs,
@@ -21,7 +22,7 @@ import {
 } from './loaders.js';
 import { createSourceResourceKey } from '../src/resource-mapping.js';
 
-import type { DatasetProvider, ScenarioDefinition } from '../../dataset/src/index.ts';
+import type { DatasetProvider, HahPatient, ResolveScenarioOptions, ScenarioDefinition } from '../../dataset/src/index.ts';
 import type {
 	GeneratedAssetSet,
 	ScenarioIndexRecord,
@@ -81,22 +82,33 @@ export async function buildGeneratedAssets(
 		const ruleSet = normalizeRuleSet(converterRows, igName, igVersion);
 		ruleSet.sourceFieldOrder = sourceFieldOrder;
 
-		for (const scenario of scenarios) {
+		const patientOverrides = createHahPatientOverrides(scenarios, hahPatients);
+		async function writeScenario(scenario: ScenarioDefinition, patient?: HahPatient) {
 			const encodedScenarioId = encodeURIComponent(scenario.id);
+			const assetKey = patient ? `${encodedScenarioId}/patients/${encodeURIComponent(patient.id)}` : encodedScenarioId;
 			let mappingWritten = false;
+			const fieldOverrides = patient ? patientOverrides(scenario, patient) : undefined;
 
 			for (const locale of LOCALES) {
-				const sourceResult = await buildScenarioSourceResult(provider, scenario, ruleSet, seed, locale);
+				const sourceResult = await buildScenarioSourceResult(provider, scenario, ruleSet, { seed, locale, fieldOverrides });
 				const { bundle, mapping } = buildScenarioBundle(sourceResult, ruleSet, igName, igVersion);
-				assets.set(`${DATA_BASE_URL}/${locale}/scenarios/${encodedScenarioId}/source.json`, JSON.stringify(sourceResult));
-				assets.set(`${DATA_BASE_URL}/${locale}/scenarios/${encodedScenarioId}/bundle.json`, JSON.stringify(bundle));
+				assets.set(`${DATA_BASE_URL}/${locale}/scenarios/${assetKey}/source.json`, JSON.stringify(sourceResult));
+				assets.set(`${DATA_BASE_URL}/${locale}/scenarios/${assetKey}/bundle.json`, JSON.stringify(bundle));
 
 				if (!mappingWritten) {
 					// data source 一律用 zh base 讀 mapping.json（見
 					// generated-asset-data-source.ts 的 toScenarioAssetUrl），
 					// 這裡要跟那邊的路徑對上。
-					assets.set(`${DATA_BASE_URL}/zh/scenarios/${encodedScenarioId}/mapping.json`, JSON.stringify(mapping));
+					assets.set(`${DATA_BASE_URL}/zh/scenarios/${assetKey}/mapping.json`, JSON.stringify(mapping));
 					mappingWritten = true;
+				}
+			}
+		}
+		for (const scenario of scenarios) {
+			await writeScenario(scenario);
+			if (isHahPatientScenario(scenario.id)) {
+				for (const patient of hahPatients) {
+					await writeScenario(scenario, patient);
 				}
 			}
 		}
@@ -175,13 +187,9 @@ async function buildScenarioSourceResult(
 	provider: DatasetProvider,
 	scenario: ScenarioDefinition,
 	ruleSet: ConverterRuleSet,
-	seed: string,
-	locale: 'zh' | 'en',
+	options: ResolveScenarioOptions,
 ): Promise<ScenarioResultRecord> {
-	const resolved = await resolveScenario(provider, scenario, {
-		seed,
-		locale,
-	});
+	const resolved = await resolveScenario(provider, scenario, options);
 	const orderedResources = resolved.resources.map((resource) => {
 		const typedResource = attachInternalSourceResourceType(resource.resource, resource.resourceType);
 		return attachInternalSourceResourceType(orderSourceResourceFields(typedResource, ruleSet), resource.resourceType);

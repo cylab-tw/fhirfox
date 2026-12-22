@@ -1,5 +1,5 @@
 resourceType: hah-clinicalimpression
-name: HAH ClinicalImpression
+name: ACAH ClinicalImpression
 summary: 初訪臨床評估（賽道 4 LTC-415 選測）。
 
 references:

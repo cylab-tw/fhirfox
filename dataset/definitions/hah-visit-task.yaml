@@ -1,5 +1,5 @@
 resourceType: hah-visit-task
-name: HAH Visit Task
+name: ACAH Visit Task
 summary: 指派下一次訪視工作（賽道 4 LTC-433 選測）。
 
 bindings:

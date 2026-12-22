@@ -60,19 +60,11 @@ export class BackendScenarioBrowserDataSource implements ScenarioBrowserDataSour
 		options?: ScenarioLoadOptions,
 	): Promise<BackendScenarioResolveResponse> {
 		const seed = options?.seed ?? this.config.defaultSeed ?? '1234';
-		const cacheKey = `${scenarioId}::${seed}`;
-		const cached = this.cache.get(cacheKey);
-
-		if (cached) {
-			return cached as Promise<BackendScenarioResolveResponse>;
-		}
-
-		const request = this.readJson<BackendScenarioResolveResponse>(
-			this.toApiUrl(`/scenarios/${encodeURIComponent(scenarioId)}/resolve?seed=${encodeURIComponent(seed)}`),
+		const query = new URLSearchParams({ seed });
+		if (options?.patientId) query.set('patientId', options.patientId);
+		return this.readJson<BackendScenarioResolveResponse>(
+			this.toApiUrl(`/scenarios/${encodeURIComponent(scenarioId)}/resolve?${query}`),
 		);
-
-		this.cache.set(cacheKey, request);
-		return request;
 	}
 
 	private readJson<T>(url: string): Promise<T> {

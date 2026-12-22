@@ -65,6 +65,7 @@ export interface PreviewResourceItem {
 	resourceType: string;
 	sourceKey: string;
 	title: string;
+	displayTitle?: string;
 	subtitle?: string;
 	resource: Record<string, unknown>;
 }

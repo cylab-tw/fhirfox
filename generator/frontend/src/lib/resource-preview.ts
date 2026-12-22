@@ -1,5 +1,6 @@
 import { getBundleEntrySourceKeys, getOrderedSourceKeys, readScenarioResourceMapping } from '../resource-mapping.js';
 import { readSourceResourceType } from '@fhirfox/converter/browser';
+import { formatSourceResourceType } from './source-resource-display.js';
 
 import type {
 	FhirBundleRecord,
@@ -29,6 +30,7 @@ export function getSourcePreviewResourceItems(
 	scenarioResult: ScenarioResultRecord | null,
 	sourceCodeDisplayMap: SourceCodeDisplayMap = {},
 	locale: Locale = 'zh-TW',
+	numberTitles = false,
 ): PreviewResourceItem[] {
 	if (!scenarioResult) {
 		return [];
@@ -36,7 +38,7 @@ export function getSourcePreviewResourceItems(
 
 	const orderedSourceKeys = getOrderedSourceKeys(scenarioResult);
 
-	return buildPreviewItems(
+	const items = buildPreviewItems(
 		scenarioResult.orderedResources.map((resource, resourceIndex) => {
 			const resourceType = readSourceResourceType(resource);
 			const id = readString(resource.id) ?? `${resourceType}-${resourceIndex + 1}`;
@@ -51,6 +53,15 @@ export function getSourcePreviewResourceItems(
 		}),
 		'source',
 	);
+	if (!numberTitles) return items;
+	// 標題格式同預設的「Type/id」：Type 用 FHIR 資源名稱，id 改成各類型從 1 開始的編號（原始 ID 不變）
+	const counts = new Map<string, number>();
+	return items.map((item) => {
+		const fhirType = formatSourceResourceType(item.resourceType);
+		const ordinal = (counts.get(fhirType) ?? 0) + 1;
+		counts.set(fhirType, ordinal);
+		return { ...item, displayTitle: `${fhirType}/${ordinal}` };
+	});
 }
 
 export function getBundlePreviewResourceItems(bundle: FhirBundleRecord | null): PreviewResourceItem[] {
@@ -156,6 +167,11 @@ function getSourceResourceSubtitle(
 				readMedicationDose(resource.doseValue, resource.doseCode, resourceType, sourceCodeDisplayMap, locale),
 				readSourceDisplay(resourceType, 'status', resource.status, sourceCodeDisplayMap, locale),
 			]);
+		// ACAH 的 Observation 有兩種：標題都是 Observation/N，用副標分辨是生命徵象還是檢驗
+		case 'hah-vital-signs':
+			return locale === 'en' ? 'Vital signs' : '生命徵象';
+		case 'hah-observation-lab':
+			return locale === 'en' ? 'Laboratory' : '檢驗';
 		case 'observation':
 		case 'observation-laboratory-result':
 		case 'observation-vital-signs':

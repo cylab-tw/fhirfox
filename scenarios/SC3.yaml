@@ -70,7 +70,7 @@ resources:
   - alias: hah-episodeofcare.current
     resourceType: hah-episodeofcare
     inputs:
-      identifierValue: HAH-EP-2026-0001
+      identifierValue: ACAH-EP-2026-0001
       periodStart: "2026-03-10T09:00:00+08:00"
   - alias: hah-admission-encounter.current
     resourceType: hah-admission-encounter
@@ -85,6 +85,7 @@ resources:
       episodeOfCareId: hah-episodeofcare.current
       partOfId: hah-admission-encounter.current
       practitionerId: hah-practitioner.hah-physician
+      coPractitionerId: hah-practitioner.hah-nurse
     inputs:
       periodStart: "2026-03-10T09:00:00+08:00"
       periodEnd: "2026-03-10T10:00:00+08:00"

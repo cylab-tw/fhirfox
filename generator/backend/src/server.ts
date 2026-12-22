@@ -88,6 +88,7 @@ export async function startBackendServer(options: BackendServerOptions = {}): Pr
 				const generatedAt = new Date().toISOString();
 				const resolved = await resolveBackendScenario(catalog, scenarioId, {
 					seed,
+					patientId: url.searchParams.get('patientId') ?? undefined,
 					generatedAt,
 					now: new Date(generatedAt),
 				});

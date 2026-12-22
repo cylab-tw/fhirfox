@@ -10,6 +10,8 @@ export { resolveScenario } from './resolution/index.js';
 export { validatePresets } from './preset/index.js';
 export { validateResourceDefinitions } from './model/index.js';
 export { validateScenario } from './scenario/index.js';
+export { createHahPatientOverrides, isHahPatientScenario } from './scenario/hah-patient.js';
+export type { HahPatient } from './scenario/hah-patient.js';
 export {
 	buildSourceAuthoringSchema,
 	deriveResourceLinks,

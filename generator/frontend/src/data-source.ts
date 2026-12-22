@@ -16,6 +16,7 @@ export interface ScenarioBrowserDataSource {
 
 export interface ScenarioLoadOptions {
 	seed?: string | null;
+	patientId?: string;
 	/** Language used to resolve bilingual free-text source fields. Defaults to `zh`. */
 	locale?: 'zh' | 'en';
 }

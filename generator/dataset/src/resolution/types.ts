@@ -14,6 +14,8 @@ export interface ResolveScenarioOptions {
 	codeMappings?: CodeMappingDefinition[];
 	/** Language used to resolve bilingual preset field values (`{ zh, en }`). Defaults to `zh`. */
 	locale?: 'zh' | 'en';
+	/** Literal field values to set on specific scenario resource aliases before resolving references. */
+	fieldOverrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 }
 
 /** Metadata copied from the scenario plus resolution run statistics. */

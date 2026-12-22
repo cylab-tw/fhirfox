@@ -1,5 +1,5 @@
 resourceType: hah-medicationadministration
-name: HAH MedicationAdministration
+name: ACAH MedicationAdministration
 summary: 在宅急症給藥紀錄（賽道 4 LTC-423，單次給藥）。
 
 bindings:

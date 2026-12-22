@@ -1,5 +1,5 @@
 resourceType: hah-visit-encounter
-name: HAH Visit Encounter
+name: ACAH Visit Encounter
 summary: 在宅訪視：住院期間每一次到府或遠距訪視（賽道 4 LTC-413、LTC-421）。
 
 bindings:
@@ -81,6 +81,12 @@ fields:
     reference: practitioner
     required: true
     path: hah-visit-encounter.practitionerId
+  - id: coPractitionerId
+    definition: 共同參與本次訪視的醫事人員 ID。
+    type: reference
+    reference: practitioner
+    required: false
+    path: hah-visit-encounter.coPractitionerId
   - id: periodStart
     definition: 訪視開始時間。
     type: dateTime

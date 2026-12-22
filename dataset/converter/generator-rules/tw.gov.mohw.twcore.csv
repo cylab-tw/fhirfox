@@ -303,7 +303,8 @@ tw.gov.mohw.twcore,1.0.0,hah-visit-encounter,hah-visit-encounter.periodStart,Enc
 tw.gov.mohw.twcore,1.0.0,hah-visit-encounter,hah-visit-encounter.periodEnd,Encounter.period.end,dateTime,true,copy,,,90,true
 tw.gov.mohw.twcore,1.0.0,hah-visit-encounter,hah-visit-encounter.serviceProviderId,Encounter.serviceProvider.reference,string,true,build_reference,,Organization,100,true
 tw.gov.mohw.twcore,1.0.0,hah-visit-encounter,hah-visit-encounter.partOfId,Encounter.partOf.reference,string,true,build_reference,,Encounter,110,true
-tw.gov.mohw.twcore,1.0.0,hah-visit-encounter,hah-visit-encounter.id,Encounter.extension[0].url,string,false,constant,http://ltc-ig.fhir.tw/StructureDefinition/ExtHAHVisitMode,,120,true
+tw.gov.mohw.twcore,1.0.0,hah-visit-encounter,hah-visit-encounter.id,Encounter.extension[0].url,string,false,constant,https://ig.fhir.tw/homecare/StructureDefinition/ExtACAHVisitMode,,120,true
+tw.gov.mohw.twcore,1.0.0,hah-visit-encounter,hah-visit-encounter.coPractitionerId,Encounter.participant[1].individual.reference,string,false,build_reference,,Practitioner,125,true
 tw.gov.mohw.twcore,1.0.0,hah-condition,hah-condition.clinicalStatus,Condition.clinicalStatus.coding[0].code,string,true,code_map,condition-clinical,,10,true
 tw.gov.mohw.twcore,1.0.0,hah-condition,hah-condition.verificationStatus,Condition.verificationStatus.coding[0].code,string,true,code_map,condition-ver-status,,20,true
 tw.gov.mohw.twcore,1.0.0,hah-condition,hah-condition.category,Condition.category[0].coding[0].code,string,true,code_map,condition-category,,30,true
@@ -397,7 +398,7 @@ tw.gov.mohw.twcore,1.0.0,hah-careplan,hah-careplan.activityDescription,CarePlan.
 tw.gov.mohw.twcore,1.0.0,hah-careplan,hah-careplan.activityStart,CarePlan.activity[0].detail.scheduledPeriod.start,dateTime,true,copy,,,100,true
 tw.gov.mohw.twcore,1.0.0,hah-careplan,hah-careplan.activityEnd,CarePlan.activity[0].detail.scheduledPeriod.end,dateTime,true,copy,,,110,true
 tw.gov.mohw.twcore,1.0.0,hah-careplan,hah-careplan.activityPerformerId,CarePlan.activity[0].detail.performer[0].reference,string,true,build_reference,,Practitioner,120,true
-tw.gov.mohw.twcore,1.0.0,hah-careplan,hah-careplan.id,CarePlan.extension[0].url,string,false,constant,http://ltc-ig.fhir.tw/StructureDefinition/ExtHAHEpisode,,130,true
+tw.gov.mohw.twcore,1.0.0,hah-careplan,hah-careplan.id,CarePlan.extension[0].url,string,false,constant,https://ig.fhir.tw/homecare/StructureDefinition/ExtACAHEpisode,,130,true
 tw.gov.mohw.twcore,1.0.0,hah-careplan,hah-careplan.id,CarePlan.category[0].coding[0].system,string,false,constant,https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/careplan-category-tw,,140,true
 tw.gov.mohw.twcore,1.0.0,hah-careplan,hah-careplan.id,CarePlan.category[0].coding[0].code,string,false,constant,assess-plan,,150,true
 tw.gov.mohw.twcore,1.0.0,hah-visit-task,hah-visit-task.status,Task.status,string,true,copy,,,10,true

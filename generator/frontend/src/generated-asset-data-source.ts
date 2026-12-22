@@ -36,16 +36,16 @@ export class GeneratedAssetScenarioBrowserDataSource implements ScenarioBrowserD
 	loadScenario(scenarioId: string, options?: ScenarioLoadOptions): Promise<ScenarioResultRecord> {
 		const locale = resolveLocale(options);
 		return Promise.all([
-			this.readJson<ScenarioResultRecord>(this.toScenarioAssetUrl(scenarioId, 'source.json', locale)),
-			this.readJson<ScenarioResourceMappingRecord>(this.toScenarioAssetUrl(scenarioId, 'mapping.json', 'zh')),
+			this.readJson<ScenarioResultRecord>(this.toScenarioAssetUrl(scenarioId, 'source.json', locale, options?.patientId)),
+			this.readJson<ScenarioResourceMappingRecord>(this.toScenarioAssetUrl(scenarioId, 'mapping.json', 'zh', options?.patientId)),
 		]).then(([result, mapping]) => attachScenarioResourceMapping(hydrateScenarioResultResourceTypes(result), mapping));
 	}
 
 	loadFhirBundle(scenarioId: string, options?: ScenarioLoadOptions): Promise<FhirBundleRecord> {
 		const locale = resolveLocale(options);
 		return Promise.all([
-			this.readJson<FhirBundleRecord>(this.toScenarioAssetUrl(scenarioId, 'bundle.json', locale)),
-			this.readJson<ScenarioResourceMappingRecord>(this.toScenarioAssetUrl(scenarioId, 'mapping.json', 'zh')),
+			this.readJson<FhirBundleRecord>(this.toScenarioAssetUrl(scenarioId, 'bundle.json', locale, options?.patientId)),
+			this.readJson<ScenarioResourceMappingRecord>(this.toScenarioAssetUrl(scenarioId, 'mapping.json', 'zh', options?.patientId)),
 		]).then(([bundle, mapping]) => attachScenarioResourceMapping(bundle, mapping));
 	}
 
@@ -72,7 +72,9 @@ export class GeneratedAssetScenarioBrowserDataSource implements ScenarioBrowserD
 		scenarioId: string,
 		filename: 'source.json' | 'bundle.json' | 'mapping.json',
 		locale: 'zh' | 'en',
+		patientId?: string,
 	): string {
-		return `${this.config.scenarioAssetBaseUrl[locale]}/${encodeURIComponent(scenarioId)}/${filename}`;
+		const patientPath = patientId ? `/patients/${encodeURIComponent(patientId)}` : '';
+		return `${this.config.scenarioAssetBaseUrl[locale]}/${encodeURIComponent(scenarioId)}${patientPath}/${filename}`;
 	}
 }

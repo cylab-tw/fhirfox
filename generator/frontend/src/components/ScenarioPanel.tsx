@@ -28,6 +28,11 @@ interface ScenarioPanelProps {
 	onResourceTypeSelect: (resourceType: string) => void;
 	resourceSelectionEnabled: boolean;
 	activeResourceType?: string | null;
+	patientSelection?: {
+		options: readonly { id: string; name: string }[];
+		patientId: string;
+		onChange: (id: string) => void;
+	};
 }
 
 export function ScenarioPanel(props: ScenarioPanelProps) {
@@ -49,6 +54,7 @@ export function ScenarioPanel(props: ScenarioPanelProps) {
 						groupScenariosByLevel={props.groupScenariosByLevel}
 						onScenarioChange={props.onScenarioChange}
 					/>
+					<PatientSelectControl selection={props.patientSelection} />
 					{props.seedEditable ? (
 						<SeedControl scenarioSeed={props.scenarioSeed} onScenarioSeedChange={props.onScenarioSeedChange} />
 					) : null}
@@ -85,6 +91,7 @@ export function ScenarioMobileHeader(props: ScenarioPanelProps) {
 					groupScenariosByLevel={props.groupScenariosByLevel}
 					onScenarioChange={props.onScenarioChange}
 				/>
+				<PatientSelectControl selection={props.patientSelection} />
 				{props.seedEditable ? (
 					<SeedControl scenarioSeed={props.scenarioSeed} onScenarioSeedChange={props.onScenarioSeedChange} />
 				) : null}
@@ -146,6 +153,25 @@ export function ScenarioMobileDetails(props: ScenarioPanelProps) {
 				onClose={() => setIsLevelModalOpen(false)}
 			/>
 		</>
+	);
+}
+
+function PatientSelectControl({ selection }: { selection: ScenarioPanelProps['patientSelection'] }) {
+	const { t } = useI18n();
+	if (!selection) return null;
+	return (
+		<label className="mt-4 grid gap-2 text-sm font-semibold text-slate-900">
+			<span>{t('selectPatient')}</span>
+			<select
+				className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 font-medium text-slate-800"
+				value={selection.patientId}
+				onChange={(event) => selection.onChange(event.target.value)}
+			>
+				{selection.options.map(({ id, name }) => (
+					<option key={id} value={id}>{id} · {name}</option>
+				))}
+			</select>
+		</label>
 	);
 }
 

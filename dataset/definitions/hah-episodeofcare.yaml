@@ -1,5 +1,5 @@
 resourceType: hah-episodeofcare
-name: HAH EpisodeOfCare
+name: ACAH EpisodeOfCare
 summary: 在宅急症照護期：一位病人「這一次」在宅急症，從收案到結案（賽道 4 LTC-411）。
 
 bindings:
@@ -29,7 +29,7 @@ fields:
     type: string
     required: true
     path: hah-episodeofcare.idSystem
-    default: "https://www.tph.mohw.gov.tw/hah/episode"
+    default: "https://www.tph.mohw.gov.tw/acah/episode"
   - id: identifierValue
     definition: 照護期編號。
     type: identifier

@@ -1,5 +1,5 @@
 resourceType: hah-procedure
-name: HAH Procedure
+name: ACAH Procedure
 summary: 在宅處置，指定案例為呼吸道抽痰（賽道 4 LTC-427）。
 
 bindings:
@@ -34,12 +34,12 @@ fields:
     path: hah-procedure.status
     default: completed
   - id: code
-    definition: 處置代碼（HAH-Proc-0001 呼吸道抽痰）。
+    definition: 處置代碼（ACAH-Proc-0001 呼吸道抽痰）。
     type: code
     binding: hah-procedure-code
     required: true
     path: hah-procedure.code
-    default: HAH-Proc-0001
+    default: ACAH-Proc-0001
   - id: patientId
     definition: 病人 ID。
     type: reference

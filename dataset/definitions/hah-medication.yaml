@@ -1,5 +1,5 @@
 resourceType: hah-medication
-name: HAH Medication
+name: ACAH Medication
 summary: 在宅急症用藥品項：代碼與藥名都由劇本指定，避免 fhirfox 原本 Med-0001 藥名寫成 Acetaminophen 的問題。
 
 bindings:
