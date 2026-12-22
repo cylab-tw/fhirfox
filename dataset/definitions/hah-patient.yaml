@@ -33,7 +33,7 @@ fields:
     type: string
     required: true
     path: hah-patient.memberNumber
-    default: $concat("ACAH2600", $id("hah-patient-member"))
+    default: $concat("ACAH26000", $id("hah-patient-member"))
   - id: memberSystem
     definition: 會員編號所屬系統。
     type: string
