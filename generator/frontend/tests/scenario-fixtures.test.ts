@@ -226,7 +226,6 @@ const EXPECTED_SCENARIO_COUNTS: Record<string, Record<string, number>> = {
 		"hah-admission-encounter": 1,
 		"hah-visit-encounter": 1,
 		"hah-condition": 5,
-		"hah-vital-signs": 4,
 		"hah-clinicalimpression": 1
 	},
 	"SC2": {
@@ -238,7 +237,7 @@ const EXPECTED_SCENARIO_COUNTS: Record<string, Record<string, number>> = {
 		"hah-admission-encounter": 1,
 		"hah-visit-encounter": 2,
 		"hah-condition": 2,
-		"hah-vital-signs": 5,
+		"hah-vital-signs": 1,
 		"hah-medicationrequest": 5,
 		"hah-medicationadministration": 3,
 		"hah-procedure": 1,

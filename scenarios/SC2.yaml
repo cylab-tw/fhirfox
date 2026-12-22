@@ -7,7 +7,7 @@ details: |
   通過條件：須完成續訪與生理量測，並從「處方與給藥」或「在宅處置（抽痰）」中至少完成一組。
 
   - 醫師與護理師到府初訪，護理師續訪。
-  - 初訪記錄體溫、心率、呼吸與血氧，續訪另有一筆體溫紀錄。
+  - 續訪記錄體溫。
   - 開立抗生素、退燒、化痰與糖尿病用藥，並記錄給藥。
   - 到府執行呼吸道抽痰。
   - 空腹血糖與白血球各附一份檢驗報告，CRP 提供檢驗數值。
@@ -120,47 +120,6 @@ resources:
       recordedDate: "2026-03-10T09:40:00+08:00"
     with:
       - hah.condition.type-2-diabetes
-  # 初訪生命徵象：體溫 38.4、心跳 104、呼吸 24、血氧 92（發燒、喘、血氧偏低）
-  - alias: hah-vital-signs.initial-body-temperature
-    resourceType: hah-vital-signs
-    references:
-      encounterId: hah-visit-encounter.initial
-      performerId: hah-practitioner.hah-nurse
-    inputs:
-      effectiveDateTime: "2026-03-10T09:10:00+08:00"
-      valueQuantity: 38.4
-    with:
-      - hah.vital.body-temperature
-  - alias: hah-vital-signs.initial-heart-rate
-    resourceType: hah-vital-signs
-    references:
-      encounterId: hah-visit-encounter.initial
-      performerId: hah-practitioner.hah-nurse
-    inputs:
-      effectiveDateTime: "2026-03-10T09:10:00+08:00"
-      valueQuantity: 104
-    with:
-      - hah.vital.heart-rate
-  - alias: hah-vital-signs.initial-respiratory-rate
-    resourceType: hah-vital-signs
-    references:
-      encounterId: hah-visit-encounter.initial
-      performerId: hah-practitioner.hah-nurse
-    inputs:
-      effectiveDateTime: "2026-03-10T09:10:00+08:00"
-      valueQuantity: 24
-    with:
-      - hah.vital.respiratory-rate
-  - alias: hah-vital-signs.initial-oxygen-saturation
-    resourceType: hah-vital-signs
-    references:
-      encounterId: hah-visit-encounter.initial
-      performerId: hah-practitioner.hah-nurse
-    inputs:
-      effectiveDateTime: "2026-03-10T09:10:00+08:00"
-      valueQuantity: 92
-    with:
-      - hah.vital.oxygen-saturation
   # 續訪體溫 37.6（比初訪 38.4 改善）
   - alias: hah-vital-signs.followup-body-temperature
     resourceType: hah-vital-signs
@@ -276,6 +235,9 @@ resources:
       performerId: hah-practitioner.hah-nurse
     inputs:
       effectiveDateTime: "2026-03-11T09:40:00+08:00"
+      valueQuantity: 7.9
+    with:
+      - hah.lab.fasting-glucose
   - alias: hah-observation-lab.white-blood-cell
     resourceType: hah-observation-lab
     references:

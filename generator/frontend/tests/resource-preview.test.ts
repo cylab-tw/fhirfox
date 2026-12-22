@@ -235,10 +235,10 @@ test('source preview subtitles prefer display text and dedupe repeated values', 
 	);
 
 	const items = getSourcePreviewResourceItems(result, {
-		'patient.gender:male': '男性',
-		'encounter.serviceType:emergency': '急診',
-		'encounter.class:EMER': '急診',
-		'encounter.status:finished': '已完成',
+		'patient.gender:male': { zh: '男性', en: '男性' },
+		'encounter.serviceType:emergency': { zh: '急診', en: '急診' },
+		'encounter.class:EMER': { zh: '急診', en: '急診' },
+		'encounter.status:finished': { zh: '已完成', en: '已完成' },
 	});
 
 	assert.equal(items[0]?.title, '3');
@@ -333,14 +333,14 @@ test('source preview subtitles cover medication and report resources', () => {
 	);
 
 	const items = getSourcePreviewResourceItems(result, {
-		'medication.code:Med-0001': 'Acetaminophen 500 mg',
-		'medicationrequest.doseCode:{tbl}': 'tablet',
-		'medicationrequest.status:active': 'Active',
-		'diagnosticreport.reportCode:Rep-0007': 'Chest imaging report',
-		'diagnosticreport.categoryCode:RAD': 'Radiology',
-		'diagnosticreport.status:final': 'Final',
-		'imagingstudy.modalityCode:DX': 'Digital Radiography',
-		'imagingstudy.status:available': 'Available',
+		'medication.code:Med-0001': { zh: 'Acetaminophen 500 mg', en: 'Acetaminophen 500 mg' },
+		'medicationrequest.doseCode:{tbl}': { zh: 'tablet', en: 'tablet' },
+		'medicationrequest.status:active': { zh: 'Active', en: 'Active' },
+		'diagnosticreport.reportCode:Rep-0007': { zh: 'Chest imaging report', en: 'Chest imaging report' },
+		'diagnosticreport.categoryCode:RAD': { zh: 'Radiology', en: 'Radiology' },
+		'diagnosticreport.status:final': { zh: 'Final', en: 'Final' },
+		'imagingstudy.modalityCode:DX': { zh: 'Digital Radiography', en: 'Digital Radiography' },
+		'imagingstudy.status:available': { zh: 'Available', en: 'Available' },
 	});
 
 	assert.equal(items[0]?.subtitle, 'Acetaminophen 500 mg');
@@ -374,8 +374,8 @@ test('bundle preview subtitles prefer display text for scalar coded fields', () 
 	);
 
 	const items = getBundlePreviewResourceItemsWithDisplays(bundle, {
-		'patient.gender:male': '男性',
-		'encounter.status:finished': '已完成',
+		'patient.gender:male': { zh: '男性', en: '男性' },
+		'encounter.status:finished': { zh: '已完成', en: '已完成' },
 	});
 
 	assert.equal(items[0]?.title, '3');

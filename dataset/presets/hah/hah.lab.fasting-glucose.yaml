@@ -1,0 +1,5 @@
+id: hah.lab.fasting-glucose
+resourceType: hah-observation-lab
+summary: 空腹血糖（LOINC 14771-0），數值由劇本 inputs.valueQuantity 給。
+fields:
+  valueQuantity: $input()
