@@ -254,7 +254,8 @@ const EXPECTED_SCENARIO_COUNTS: Record<string, Record<string, number>> = {
 		"hah-visit-encounter": 2,
 		"hah-careplan": 2,
 		"hah-visit-task": 2,
-		"hah-communication": 2
+		"hah-communication": 2,
+		"hah-goal": 1
 	},
 	"TWCORE-OPD-009": {
 		"patient": 1,

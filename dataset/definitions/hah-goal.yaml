@@ -1,0 +1,52 @@
+resourceType: hah-goal
+name: ACAH Goal
+summary: 在宅照護目標（ACAHGoal）。
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  episode:
+    definition: 所屬照護期。
+    resourceTypes:
+      - hah-episodeofcare
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-goal.id
+    default: $concat("goal-", $id("hah-goal"))
+  - id: episodeId
+    definition: 所屬照護期 ID（extension[episode]）。
+    type: reference
+    reference: episode
+    required: true
+    path: hah-goal.episodeId
+  - id: lifecycleStatus
+    definition: 目標狀態。
+    type: string
+    required: true
+    path: hah-goal.lifecycleStatus
+    default: active
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-goal.patientId
+  - id: description
+    definition: 照護目標敘述。
+    type: string
+    required: true
+    path: hah-goal.description
+    default: $input()
+  - id: dueDate
+    definition: 預定達成日期。
+    type: date
+    required: true
+    path: hah-goal.dueDate
+    default: $input()

@@ -33,6 +33,8 @@ tw.gov.mohw.twcore,1.0.0,hah-admission-encounter,https://ig.fhir.tw/homecare/Str
 tw.gov.mohw.twcore,1.0.0,hah-visit-encounter,https://ig.fhir.tw/homecare/StructureDefinition/ACAHVisitEncounter,,,true
 tw.gov.mohw.twcore,1.0.0,hah-condition,https://ig.fhir.tw/homecare/StructureDefinition/ACAHCondition,,,true
 tw.gov.mohw.twcore,1.0.0,hah-clinicalimpression,https://ig.fhir.tw/homecare/StructureDefinition/ACAHClinicalImpression,,,true
+tw.gov.mohw.twcore,1.0.0,hah-questionnaireresponse,https://ig.fhir.tw/homecare/StructureDefinition/ACAHAssessmentResponse,,,true
+tw.gov.mohw.twcore,1.0.0,hah-consent,https://ig.fhir.tw/homecare/StructureDefinition/ACAHConsent,,,true
 tw.gov.mohw.twcore,1.0.0,hah-vital-signs,http://ltc-ig.fhir.tw/StructureDefinition/LTCObservationVitalSigns,,,true
 tw.gov.mohw.twcore,1.0.0,hah-medicationrequest,https://ig.fhir.tw/homecare/StructureDefinition/ACAHMedicationRequest,,,true
 tw.gov.mohw.twcore,1.0.0,hah-medicationadministration,https://ig.fhir.tw/homecare/StructureDefinition/ACAHMedicationAdministration,,,true
@@ -41,4 +43,5 @@ tw.gov.mohw.twcore,1.0.0,hah-observation-lab,https://ig.fhir.tw/homecare/Structu
 tw.gov.mohw.twcore,1.0.0,hah-diagnosticreport,https://ig.fhir.tw/homecare/StructureDefinition/ACAHDiagnosticReport,,,true
 tw.gov.mohw.twcore,1.0.0,hah-careplan,https://ig.fhir.tw/homecare/StructureDefinition/ACAHCarePlan,,,true
 tw.gov.mohw.twcore,1.0.0,hah-visit-task,https://ig.fhir.tw/homecare/StructureDefinition/ACAHVisitTask,,,true
+tw.gov.mohw.twcore,1.0.0,hah-goal,https://ig.fhir.tw/homecare/StructureDefinition/ACAHGoal,,,true
 tw.gov.mohw.twcore,1.0.0,hah-communication,https://ig.fhir.tw/homecare/StructureDefinition/ACAHCommunication,,,true

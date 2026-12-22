@@ -7,6 +7,7 @@ details: |
   - 護理師每日續訪與醫師到府複診兩份照護計畫
   - 依照護計畫派工下次訪視
   - 護理師交班給醫師，醫師回覆後續處置
+  - 照護目標（Goal）為大會預載資料，參測者不需建立，CarePlan 需要時直接引用
 level: 3
 scenarioType: inpatient
 # 病人、機構、醫事人員、照護期、在宅住院、兩次訪視：inputs 與出現順序要跟 SC1、SC2 一模一樣。
@@ -98,6 +99,14 @@ resources:
     inputs:
       periodStart: "2026-03-11T09:00:00+08:00"
       periodEnd: "2026-03-11T10:00:00+08:00"
+  - alias: hah-goal.current
+    resourceType: hah-goal
+    references:
+      episodeId: hah-episodeofcare.current
+      patientId: hah-patient.current
+    inputs:
+      description: 三日內退燒，呼吸喘改善，可由照顧者協助完成居家量測
+      dueDate: "2026-03-14"
   - alias: hah-careplan.followup
     resourceType: hah-careplan
     references:

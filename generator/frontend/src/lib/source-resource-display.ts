@@ -34,6 +34,9 @@ const sourceResourceTypeDisplayNames: Record<string, string> = {
 	'hah-careplan': 'CarePlan',
 	'hah-visit-task': 'Task',
 	'hah-communication': 'Communication',
+	'hah-questionnaireresponse': 'QuestionnaireResponse',
+	'hah-consent': 'Consent',
+	'hah-goal': 'Goal',
 };
 
 const sourceResourceTypePluralNames: Record<string, string> = {

@@ -184,6 +184,9 @@ const HAH_SOURCE_TYPE_TO_FHIR_TYPE: Record<string, string> = {
 	'hah-careplan': 'careplan',
 	'hah-visit-task': 'task',
 	'hah-communication': 'communication',
+	'hah-questionnaireresponse': 'questionnaireresponse',
+	'hah-consent': 'consent',
+	'hah-goal': 'goal',
 };
 
 function fieldMatches(actual: string | undefined, expected: string | undefined): boolean {

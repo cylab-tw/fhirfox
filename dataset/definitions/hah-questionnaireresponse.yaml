@@ -1,0 +1,80 @@
+resourceType: hah-questionnaireresponse
+name: ACAH QuestionnaireResponse
+summary: 收案評估問卷回覆（ACAHAssessmentResponse）。
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  episode:
+    definition: 所屬照護期。
+    resourceTypes:
+      - hah-episodeofcare
+  author:
+    definition: 評估人員。
+    resourceTypes:
+      - hah-practitioner
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-questionnaireresponse.id
+    default: $concat("qr-", $id("hah-questionnaireresponse"))
+  - id: episodeId
+    definition: 所屬照護期 ID（extension[episode]）。
+    type: reference
+    reference: episode
+    required: true
+    path: hah-questionnaireresponse.episodeId
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-questionnaireresponse.status
+    default: completed
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-questionnaireresponse.patientId
+  - id: authored
+    definition: 評估時間。
+    type: dateTime
+    required: true
+    path: hah-questionnaireresponse.authored
+    default: $input()
+  - id: authorId
+    definition: 評估人員 ID。
+    type: reference
+    reference: author
+    required: true
+    path: hah-questionnaireresponse.authorId
+  - id: criteria
+    definition: 評估依據的計畫名稱與版本。
+    type: string
+    required: true
+    path: hah-questionnaireresponse.criteria
+    default: $input()
+  - id: homeSafety
+    definition: 居家環境與設備可行性。
+    type: string
+    required: true
+    path: hah-questionnaireresponse.homeSafety
+    default: $input()
+  - id: caregiverSupport
+    definition: 照顧者支援與照護能力。
+    type: string
+    required: true
+    path: hah-questionnaireresponse.caregiverSupport
+    default: $input()
+  - id: decision
+    definition: 收案建議（eligible 建議收案／ineligible 不建議／pending 待確認）。
+    type: string
+    required: true
+    path: hah-questionnaireresponse.decision
+    default: eligible

@@ -1,0 +1,74 @@
+resourceType: hah-consent
+name: ACAH Consent
+summary: 在宅急症照護同意（ACAHConsent）。
+
+references:
+  subject:
+    key: subject
+    definition: 病人。
+    resourceTypes:
+      - hah-patient
+  episode:
+    definition: 所屬照護期。
+    resourceTypes:
+      - hah-episodeofcare
+  organization:
+    definition: 保存同意的機構。
+    resourceTypes:
+      - hah-organization
+
+fields:
+  - id: id
+    definition: 來源資料內部識別碼，用於資源關聯。
+    type: string
+    required: true
+    path: hah-consent.id
+    default: $concat("consent-", $id("hah-consent"))
+  - id: episodeId
+    definition: 所屬照護期 ID（extension[episode]）。
+    type: reference
+    reference: episode
+    required: true
+    path: hah-consent.episodeId
+  - id: status
+    definition: 狀態。
+    type: string
+    required: true
+    path: hah-consent.status
+    default: active
+  - id: patientId
+    definition: 病人 ID。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-consent.patientId
+  - id: dateTime
+    definition: 簽署時間。
+    type: dateTime
+    required: true
+    path: hah-consent.dateTime
+    default: $input()
+  - id: performerId
+    definition: 簽署人 ID（病人本人）。
+    type: reference
+    reference: subject
+    required: true
+    path: hah-consent.performerId
+  - id: organizationId
+    definition: 機構 ID。
+    type: reference
+    reference: organization
+    required: true
+    path: hah-consent.organizationId
+  - id: sourceTitle
+    definition: 同意書名稱。
+    type: string
+    required: true
+    path: hah-consent.sourceTitle
+    default: 在宅急症照護同意書
+  - id: periodStart
+    definition: 同意生效時間。
+    type: dateTime
+    required: true
+    path: hah-consent.periodStart
+    default: $input()
