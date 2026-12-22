@@ -1,6 +1,6 @@
 resourceType: hah-careplan
 name: ACAH CarePlan
-summary: 在宅後續照護計畫，用 activity.detail 寫出下次訪視（賽道 4 LTC-431）。
+summary: 在宅後續照護計畫，用 activity.detail 寫出下次訪視（賽道 4 ACAH-431）。
 
 references:
   subject:

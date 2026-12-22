@@ -1,6 +1,6 @@
 resourceType: hah-medicationrequest
 name: ACAH MedicationRequest
-summary: 在宅急症用藥醫囑（賽道 4 LTC-423）。
+summary: 在宅急症用藥醫囑（賽道 4 ACAH-423）。
 
 bindings:
   - medication-code

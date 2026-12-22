@@ -1,6 +1,6 @@
 resourceType: hah-communication
 name: ACAH Communication
-summary: 照護交班紀錄（賽道 4 LTC-435，category = handover）。
+summary: 照護交班紀錄（賽道 4 ACAH-435，category = handover）。
 
 bindings:
   - hah-activity

@@ -1,6 +1,6 @@
 resourceType: hah-procedure
 name: ACAH Procedure
-summary: 在宅處置，指定案例為呼吸道抽痰（賽道 4 LTC-427）。
+summary: 在宅處置，指定案例為呼吸道抽痰（賽道 4 ACAH-427）。
 
 bindings:
   - hah-procedure-code

@@ -1,6 +1,6 @@
 resourceType: hah-episodeofcare
 name: ACAH EpisodeOfCare
-summary: 在宅急症照護期：一位病人「這一次」在宅急症，從收案到結案（賽道 4 LTC-411）。
+summary: 在宅急症照護期：一位病人「這一次」在宅急症，從收案到結案（賽道 4 ACAH-411）。
 
 bindings:
   - hah-activity

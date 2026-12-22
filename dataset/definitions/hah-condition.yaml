@@ -1,6 +1,6 @@
 resourceType: hah-condition
 name: ACAH Condition
-summary: 在宅急症診斷（賽道 4 LTC-415），要指向初訪並有記錄時間。
+summary: 在宅急症診斷（賽道 4 ACAH-415），要指向初訪並有記錄時間。
 
 bindings:
   - condition-clinical

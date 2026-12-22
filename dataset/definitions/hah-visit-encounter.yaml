@@ -1,6 +1,6 @@
 resourceType: hah-visit-encounter
 name: ACAH Visit Encounter
-summary: 在宅訪視：住院期間每一次到府或遠距訪視（賽道 4 LTC-413、LTC-421）。
+summary: 在宅訪視：住院期間每一次到府或遠距訪視（賽道 4 ACAH-413、ACAH-421）。
 
 bindings:
   - v3-ActCode

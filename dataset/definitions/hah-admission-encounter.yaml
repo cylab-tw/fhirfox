@@ -1,6 +1,6 @@
 resourceType: hah-admission-encounter
 name: ACAH Admission Encounter
-summary: 在宅住院：「在家住院」這件事本身，所有訪視都屬於它（賽道 4 LTC-411）。
+summary: 在宅住院：「在家住院」這件事本身，所有訪視都屬於它（賽道 4 ACAH-411）。
 
 bindings:
   - v3-ActCode

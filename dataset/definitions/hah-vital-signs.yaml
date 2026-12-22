@@ -1,6 +1,6 @@
 resourceType: hah-vital-signs
 name: ACAH Vital Signs
-summary: 訪視時量的生命徵象，這裡是體溫（賽道 4 LTC-421，LOINC 8310-5）。
+summary: 訪視時量的生命徵象，這裡是體溫（賽道 4 ACAH-421，LOINC 8310-5）。
 
 bindings:
   - observation-category

@@ -1,6 +1,6 @@
 resourceType: hah-medicationadministration
 name: ACAH MedicationAdministration
-summary: 在宅急症給藥紀錄（賽道 4 LTC-423，單次給藥）。
+summary: 在宅急症給藥紀錄（賽道 4 ACAH-423，單次給藥）。
 
 bindings:
   - medication-code
